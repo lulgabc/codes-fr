@@ -57,20 +57,16 @@ jobs:
 
   workspace-b-formal-and-dashboard:
     name: Workspace B (Prolog + Lean 4 + Publicodes) & Live Dashboard API
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install SWI-Prolog (>= 10 with scasp)
+      - name: Install SWI-Prolog (Homebrew with built-in scasp)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y software-properties-common
-          sudo add-apt-repository -y ppa:swi-prolog/devel
-          sudo apt-get update
-          sudo apt-get install -y swi-prolog
+          brew install swi-prolog
           swipl --version
-          swipl -g "use_module(library(scasp)), halt." || swipl -g "pack_install(scasp, [interactive(false)]), halt." && swipl -g "use_module(library(scasp)), halt."
+          swipl -g "use_module(library(scasp)), halt."
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
