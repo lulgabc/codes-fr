@@ -62,10 +62,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install SWI-Prolog (Homebrew with built-in scasp)
+      - name: Install SWI-Prolog (>= 10 + scasp)
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           brew install swi-prolog
           swipl --version
+          swipl -g "use_module(library(scasp)), halt." || swipl -g "pack_install(scasp, [interactive(false)]), halt."
           swipl -g "use_module(library(scasp)), halt."
 
       - name: Setup Node.js 22
