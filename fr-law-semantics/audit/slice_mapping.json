@@ -1,0 +1,236 @@
+{
+  "slice_name": "indemnite_legale_licenciement",
+  "t0_date": "2026-11-08",
+  "code_cid": "LEGITEXT000006072050",
+  "code_title": "Code du travail",
+  "articles": [
+    {
+      "legi_id": "LEGIARTI000035644154",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154",
+      "raw_num": "L1234-9",
+      "norm_level": "L",
+      "canon_num": "1234-9",
+      "etat": "VIGUEUR",
+      "date_debut": "2017-09-24",
+      "date_fin": "2999-01-01",
+      "contenu_text": "Le salarié titulaire d'un contrat de travail à durée indéterminée, licencié alors qu'il compte 8 mois d'ancienneté ininterrompus au service du même employeur, a droit, sauf en cas de faute grave, à une indemnité de licenciement. Les modalités de calcul de cette indemnité sont fonction de la rémunération brute dont le salarié bénéficiait antérieurement à la rupture du contrat de travail. Ce taux et ces modalités sont déterminés par voie réglementaire."
+    },
+    {
+      "legi_id": "LEGIARTI000035644687",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687",
+      "raw_num": "R1234-1",
+      "norm_level": "R",
+      "canon_num": "1234-1",
+      "etat": "VIGUEUR",
+      "date_debut": "2017-09-27",
+      "date_fin": "2999-01-01",
+      "contenu_text": "L'indemnité de licenciement prévue à l'article L. 1234-9 ne peut être inférieure à une somme calculée par année de service dans l'entreprise et tenant compte des mois de service accomplis au-delà des années pleines. En cas d'année incomplète, l'indemnité est calculée proportionnellement au nombre de mois complets."
+    },
+    {
+      "legi_id": "LEGIARTI000035644692",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692",
+      "raw_num": "R1234-2",
+      "norm_level": "R",
+      "canon_num": "1234-2",
+      "etat": "VIGUEUR",
+      "date_debut": "2017-09-27",
+      "date_fin": "2999-01-01",
+      "contenu_text": "L'indemnité de licenciement ne peut être inférieure aux montants suivants : 1° Un quart de mois de salaire par année d'ancienneté pour les années jusqu'à dix ans ; 2° Un tiers de mois de salaire par année d'ancienneté pour les années à partir de dix ans."
+    },
+    {
+      "legi_id": "LEGIARTI000035644695",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644695",
+      "raw_num": "R1234-4",
+      "norm_level": "R",
+      "canon_num": "1234-4",
+      "etat": "VIGUEUR",
+      "date_debut": "2017-09-27",
+      "date_fin": "2999-01-01",
+      "contenu_text": "Le salaire à prendre en considération pour le calcul de l'indemnité de licenciement est, selon la formule la plus avantageuse pour le salarié : 1° Soit la moyenne mensuelle des douze derniers mois précédant le licenciement, ou lorsque la durée de service du salarié est inférieure à douze mois, la moyenne mensuelle de la rémunération de l'ensemble des mois précédant le licenciement ; 2° Soit le tiers des trois derniers mois. Dans ce cas, toute prime ou gratification de caractère annuel ou exceptionnel, versée au salarié pendant cette période, n'est prise en compte que dans la limite d'un montant calculé à due proportion."
+    }
+  ],
+  "repealed_in_range": [
+    {
+      "legi_id": "LEGIARTI000018537566",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018537566",
+      "raw_num": "R1234-3",
+      "etat": "ABROGE",
+      "date_debut": "2008-05-01",
+      "date_fin": "2008-07-20",
+      "contenu_text": "Dans le cas d'un licenciement pour motif économique, l'indemnité de licenciement ne peut être inférieure à deux dixièmes de mois de salaire par année d'ancienneté. A partir de dix ans d'ancienneté, cette indemnité minimum est de deux dixièmes de mois de salaire plus deux quinzièmes de mois par année d'ancienneté au-delà de dix ans.",
+      "note": "R. 1234-3 was repealed on 2008-07-20 (Décret n° 2008-715) and is not in force at T0."
+    }
+  ],
+  "historical_pre2017_reference": {
+    "reform_authority": "Ordonnance n° 2017-1387 du 22 septembre 2017 & Décret n° 2017-1398 du 25 septembre 2017",
+    "articles": [
+      {
+        "legi_id": "LEGIARTI000019071120",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019071120",
+        "raw_num": "L1234-9",
+        "etat": "MODIFIE",
+        "date_debut": "2008-06-27",
+        "date_fin": "2017-09-24",
+        "contenu_text": "Le salarié titulaire d'un contrat de travail à durée indéterminée, licencié alors qu'il compte une année d'ancienneté ininterrompue au service du même employeur, a droit, sauf en cas de faute grave, à une indemnité de licenciement. Les modalités de calcul de cette indemnité sont fonction de la rémunération brute dont le salarié bénéficiait antérieurement à la rupture du contrat de travail. Ce taux et ces modalités sont déterminés par voie réglementaire."
+      },
+      {
+        "legi_id": "LEGIARTI000019225838",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019225838",
+        "raw_num": "R1234-2",
+        "etat": "MODIFIE",
+        "date_debut": "2008-07-20",
+        "date_fin": "2017-09-27",
+        "contenu_text": "L'indemnité de licenciement ne peut être inférieure à un cinquième de mois de salaire par année d'ancienneté, auquel s'ajoutent deux quinzièmes de mois par année au-delà de dix ans d'ancienneté."
+      },
+      {
+        "legi_id": "LEGIARTI000018537564",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018537564",
+        "raw_num": "R1234-4",
+        "etat": "MODIFIE",
+        "date_debut": "2008-05-01",
+        "date_fin": "2017-09-27",
+        "contenu_text": "Le salaire à prendre en considération pour le calcul de l'indemnité de licenciement est, selon la formule la plus avantageuse pour le salarié : 1° Soit le douzième de la rémunération des douze derniers mois précédant le licenciement ; 2° Soit le tiers des trois derniers mois. Dans ce cas, toute prime ou gratification de caractère annuel ou exceptionnel, versée au salarié pendant cette période, n'est prise en compte que dans la limite d'un montant calculé à due proportion."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "ELIG_CDI",
+      "article_ref": "L. 1234-9",
+      "legi_id": "LEGIARTI000035644154",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154",
+      "char_start": 11,
+      "char_end": 65,
+      "quoted_text": "titulaire d'un contrat de travail à durée indéterminée",
+      "rule_kind": "ELIGIBILITY_PRECONDITION",
+      "formal_spec": "contract_type == ContractType.CDI"
+    },
+    {
+      "rule_id": "ELIG_SENIORITY_8M",
+      "article_ref": "L. 1234-9",
+      "legi_id": "LEGIARTI000035644154",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154",
+      "char_start": 88,
+      "char_end": 157,
+      "quoted_text": "compte 8 mois d'ancienneté ininterrompus au service du même employeur",
+      "rule_kind": "ELIGIBILITY_PRECONDITION",
+      "formal_spec": "eligibility_months >= 8 (measured at dismissal letter dispatch date)"
+    },
+    {
+      "rule_id": "EXEMPT_FAUTE_GRAVE",
+      "article_ref": "L. 1234-9",
+      "legi_id": "LEGIARTI000035644154",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154",
+      "char_start": 168,
+      "char_end": 194,
+      "quoted_text": "sauf en cas de faute grave",
+      "rule_kind": "DEFEASIBLE_EXEMPTION",
+      "formal_spec": "fault_level == FaultLevel.FAUTE_GRAVE -> ineligible (overrides positive entitlement)"
+    },
+    {
+      "rule_id": "EXEMPT_FAUTE_LOURDE",
+      "article_ref": "L. 1234-9",
+      "legi_id": "LEGIARTI000035644154",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154",
+      "char_start": 168,
+      "char_end": 194,
+      "quoted_text": "sauf en cas de faute grave",
+      "rule_kind": "DEFEASIBLE_EXEMPTION",
+      "formal_spec": "fault_level == FaultLevel.FAUTE_LOURDE -> ineligible (settled Cour de cassation a fortiori subsumption under faute grave)",
+      "jurisprudential_a_fortiori_of": "EXEMPT_FAUTE_GRAVE"
+    },
+    {
+      "rule_id": "CALC_PROPORTIONAL_MONTHS",
+      "article_ref": "R. 1234-1",
+      "legi_id": "LEGIARTI000035644687",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687",
+      "char_start": 216,
+      "char_end": 315,
+      "quoted_text": "En cas d'année incomplète, l'indemnité est calculée proportionnellement au nombre de mois complets.",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "Each complete month contributes 1/12 of the applicable annual bracket rate (measured on calculation_months at end of notice period)."
+    },
+    {
+      "rule_id": "RATE_UP_TO_10Y",
+      "article_ref": "R. 1234-2 1°",
+      "legi_id": "LEGIARTI000035644692",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692",
+      "char_start": 76,
+      "char_end": 161,
+      "quoted_text": "1° Un quart de mois de salaire par année d'ancienneté pour les années jusqu'à dix ans",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "For m1 = min(calculation_months, 120): multiplier_1 = m1 * (1/4) / 12 = m1 / 48."
+    },
+    {
+      "rule_id": "RATE_ABOVE_10Y",
+      "article_ref": "R. 1234-2 2°",
+      "legi_id": "LEGIARTI000035644692",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644692",
+      "char_start": 164,
+      "char_end": 254,
+      "quoted_text": "2° Un tiers de mois de salaire par année d'ancienneté pour les années à partir de dix ans.",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "For m2 = max(calculation_months - 120, 0): multiplier_2 = m2 * (1/3) / 12 = m2 / 36."
+    },
+    {
+      "rule_id": "REF_SAL_MAX_ADVANTAGEOUS",
+      "article_ref": "R. 1234-4",
+      "legi_id": "LEGIARTI000035644695",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644695",
+      "char_start": 89,
+      "char_end": 141,
+      "quoted_text": "selon la formule la plus avantageuse pour le salarié",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "ref_salary = max(formula_12m, formula_3m) in exact rationals."
+    },
+    {
+      "rule_id": "REF_SAL_12M_OR_ALL_WORKED",
+      "article_ref": "R. 1234-4 1°",
+      "legi_id": "LEGIARTI000035644695",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644695",
+      "char_start": 144,
+      "char_end": 383,
+      "quoted_text": "1° Soit la moyenne mensuelle des douze derniers mois précédant le licenciement, ou lorsque la durée de service du salarié est inférieure à douze mois, la moyenne mensuelle de la rémunération de l'ensemble des mois précédant le licenciement",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "If service_months_12m_window < 12 (8..11 months), divide total remuneration over those N worked months by N (NOT by 12); otherwise divide last-12-month total by 12."
+    },
+    {
+      "rule_id": "REF_SAL_3M_WITH_BONUS_PRORATA",
+      "article_ref": "R. 1234-4 2°",
+      "legi_id": "LEGIARTI000035644695",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644695",
+      "char_start": 386,
+      "char_end": 627,
+      "quoted_text": "2° Soit le tiers des trois derniers mois. Dans ce cas, toute prime ou gratification de caractère annuel ou exceptionnel, versée au salarié pendant cette période, n'est prise en compte que dans la limite d'un montant calculé à due proportion.",
+      "rule_kind": "FORMULA_RULE",
+      "formal_spec": "formula_3m = (last_3m_regular_salary_cents + (3/12) * last_3m_annual_bonus_cents) / 3."
+    }
+  ],
+  "domain_boundary_model": {
+    "dual_seniority_dates": {
+      "eligibility_months": "Uninterrupted complete months of seniority at dismissal letter dispatch date (used strictly for >= 8 months gate under L. 1234-9).",
+      "calculation_months": "Complete months of seniority at end of notice period (used for R. 1234-1 / R. 1234-2 piecewise calculation; invariant calculation_months >= eligibility_months)."
+    },
+    "reference_salary_inputs": {
+      "service_months_count": "Number of worked months in the 12-month lookback window (between 1 and 12; when eligibility_months < 12, equals worked months prior to dismissal per R. 1234-4 1°).",
+      "last_n_months_total_cents": "Total gross remuneration (integer euro-cents) over the min(12, service_months_count) months preceding dismissal.",
+      "last_3m_regular_cents": "Gross regular monthly salaries (excluding annual/exceptional bonuses) over the last 3 months (integer euro-cents).",
+      "last_3m_annual_bonus_cents": "Gross annual or exceptional bonuses paid during the last 3 months (integer euro-cents), prorated by 3/12 per R. 1234-4 2°."
+    },
+    "numeric_representation": {
+      "internal": "Exact rational numbers (no Float anywhere in Prolog or Lean 4).",
+      "cli_output": "Outputs exact rational (exact_num, exact_den) AND exact round-half-up integer euro-cents: (2 * num + den) // (2 * den)."
+    }
+  },
+  "scope_exclusions": [
+    "L. 1226-14 / L. 1226-15: Doubled severance for occupational accident/disease inaptitude.",
+    "L. 3123-5: Pro-rata adjustment for alternating full-time / part-time work periods.",
+    "Convention collective / contrat de travail: More favorable contractual or branch severance overrides (left outside statutory floor slice).",
+    "L. 1234-9 unenumerated suspension periods (e.g. parental leave half-crediting rules under L. 1225-54) are assumed already reflected in the integer seniority month inputs."
+  ],
+  "external_oracle": {
+    "package": "@socialgouv/modeles-social",
+    "engine": "publicodes",
+    "rationale": "Official Ministry of Labour Code du travail numérique calculation model."
+  }
+}

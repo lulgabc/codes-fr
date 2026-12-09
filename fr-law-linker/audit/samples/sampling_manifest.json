@@ -1,0 +1,56 @@
+{
+  "seed": 20261212,
+  "total_samples": 140,
+  "f1_total": 80,
+  "f2_total": 60,
+  "f1_strata": {
+    "SINGLE_EXPLICIT": {
+      "pool_total": 193194,
+      "sampled": 20,
+      "uncovered_in_sample": 20
+    },
+    "RANGE_EXPANSION": {
+      "pool_total": 10714,
+      "sampled": 20,
+      "uncovered_in_sample": 20
+    },
+    "ANAPHORA": {
+      "pool_total": 24491,
+      "sampled": 20,
+      "uncovered_in_sample": 20
+    },
+    "COMPOUND_LIST": {
+      "pool_total": 23365,
+      "sampled": 20,
+      "uncovered_in_sample": 20
+    }
+  },
+  "f2_strata": {
+    "EU_LAW": {
+      "pool_total": 65,
+      "sampled": 7
+    },
+    "INTERNATIONAL_TREATY": {
+      "pool_total": 38,
+      "sampled": 6
+    },
+    "REPEALED_OLD_CODE": {
+      "pool_total": 2,
+      "sampled": 2
+    },
+    "UNCLASSIFIED": {
+      "pool_total": 136,
+      "sampled": 9
+    },
+    "UNCONSOLIDATED_JORF": {
+      "pool_total": 497,
+      "sampled": 19
+    },
+    "UNLINKED_KNOWN_CODE": {
+      "pool_total": 447,
+      "sampled": 17
+    }
+  },
+  "gold_to_review_csv": "audit/samples/gold_to_review.csv",
+  "gold_to_review_sha256": "7be9ab2509627df1ce54e9fa416224f2d425e276e33b5d25620d9ee8e919a181"
+}

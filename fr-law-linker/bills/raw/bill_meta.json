@@ -1,0 +1,19 @@
+{
+  "bill_id": "SENAT-PJL-26-192",
+  "title": "Projet de loi portant diverses dispositions d'adaptation au droit de l'Union européenne en matière économique, financière, énergétique, de consommation, de santé et de travail",
+  "senat_num": "192 (2026-2027)",
+  "tabled_date": "2026-11-25",
+  "t0_snapshot_date": "2026-11-08",
+  "source_url": "https://www.senat.fr/leg/pjl26-192.html",
+  "dossier_url": "https://www.senat.fr/dossier-legislatif/pjl26-192.html",
+  "html_filename": "pjl26-192.html",
+  "html_sha256": "047430c609611da4e895c8ad7a3d6af071219661b5ffd9fd7827590ec84b66c5",
+  "selected_bill_articles": [
+    "Article 10",
+    "Article 26",
+    "Article 28",
+    "Article 34",
+    "Article 51"
+  ],
+  "selection_rationale": "Five complete, unmodified bill articles from pending DDADUE bill n° 192 (tabled 17 days after T0=2026-11-08) spanning 6 French codes + 2 uncodified laws, containing whole-article RepealArticle, InsertArticle, ReplaceArticle, and complex UnparsedClause operations."
+}

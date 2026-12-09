@@ -1,0 +1,8 @@
+{
+  "checkpoint_id": "HUMAN_CHECKPOINT_1",
+  "status": "APPROVED",
+  "reviewer": "Lulgabc",
+  "reviewed_at": "2026-12-09T14:15:00Z",
+  "artifact_sha256": "260ffefe0dbf081b43a760791992a5ca3fdb8970b6a06a2465af50b63ad6e1e6",
+  "notes": "Reviewed 140 gold samples (80 F1 + 60 F2)."
+}

@@ -1,0 +1,25 @@
+name = "fr_law"
+defaultTargets = ["FrLaw", "severance-eval", "inaptitude-eval"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "FrLaw"
+roots = [
+  "FrLaw.DefaultLogic",
+  "FrLaw.Domain",
+  "FrLaw.SeveranceSlice",
+  "FrLaw.Theorems",
+  "FrLaw.InaptitudeSlice",
+  "FrLaw.InaptitudeTheorems",
+]
+
+[[lean_exe]]
+name = "severance-eval"
+root = "Main"
+
+[[lean_exe]]
+name = "inaptitude-eval"
+root = "InaptitudeMain"

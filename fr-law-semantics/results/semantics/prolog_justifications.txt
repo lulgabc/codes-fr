@@ -1,0 +1,49 @@
+# SWI-Prolog CLP(Q) + s(CASP) Verification & Justification Trees
+# Provenance: Code du travail L.1234-9 (LEGIARTI000035644154), R.1234-1 (LEGIARTI000035644687), R.1234-2 (LEGIARTI000035644692), R.1234-4 (LEGIARTI000035644695)
+
+=== CLP(Q) Cliff & Continuity Analysis ===
+- Statutory Cliff Located: 7m -> 8m (at 3,000.00 EUR/month ref salary):
+* 7 months: status=ineligible (INSUFFICIENT_SENIORITY), amount=0 cents
+* 8 months: status=eligible, exact=50000/1 cents (50000 cents = 500.00 EUR)
+- 10-Year Boundary Continuity (119m -> 120m -> 121m at 3,000.00 EUR):
+* 119 months: 743750/1 cents
+* 120 months: 750000/1 cents (exact 2.5x ref salary, no downward jump)
+* 121 months: 2275000/3 cents (slope steps smoothly from 1/48 to 1/36)
+- Monotonicity check across all M in [8..240]: PASSED (zero inversions)
+
+--- Profile 1: Eligible 8-month CDI (< 12m average rule, R.1234-4 1°) ---
+Status: eligible (OK) | Exact: 50000/1 cents | Half-up: 50000 cents
+   the employee is eligible for statutory severance under art. L. 1234-9 (contract='CDI', fault='NONE', seniority=8m), because
+      the employee holds a permanent CDI contract ('CDI') [LEGIARTI000035644154], and
+      continuous seniority 8 months meets the 8-month statutory threshold [LEGIARTI000035644154], and
+      there is no evidence that dismissal is grounded on 'NONE', defeating statutory severance [LEGIARTI000035644154]
+
+
+--- Profile 2: Ineligible 7-month CDI (statutory cliff under L.1234-9) ---
+Status: ineligible (INSUFFICIENT_SENIORITY) | Exact: 0/1 cents | Half-up: 0 cents
+   the employee is ineligible for statutory severance under art. L. 1234-9 (reason='INSUFFICIENT_SENIORITY'), because
+      the employee holds a permanent CDI contract ('CDI') [LEGIARTI000035644154], and
+      there is no evidence that dismissal is grounded on 'NONE', defeating statutory severance [LEGIARTI000035644154], and
+      continuous seniority 7 months is below the 8-month statutory threshold [LEGIARTI000035644154]
+
+
+--- Profile 3: Eligible 10y5m (125m) CDI with 3m annual bonus prorated 3/12 ---
+Status: eligible (OK) | Exact: 9500000/9 cents | Half-up: 1055556 cents
+   the employee is eligible for statutory severance under art. L. 1234-9 (contract='CDI', fault='NONE', seniority=123m), because
+      the employee holds a permanent CDI contract ('CDI') [LEGIARTI000035644154], and
+      continuous seniority 123 months meets the 8-month statutory threshold [LEGIARTI000035644154], and
+      there is no evidence that dismissal is grounded on 'NONE', defeating statutory severance [LEGIARTI000035644154]
+
+
+--- Profile 4: Defeated by faute grave (L.1234-9 exception override) ---
+Status: ineligible (FAUTE_GRAVE) | Exact: 0/1 cents | Half-up: 0 cents
+   the employee is ineligible for statutory severance under art. L. 1234-9 (reason='FAUTE_GRAVE'), because
+      the employee holds a permanent CDI contract ('CDI') [LEGIARTI000035644154]
+
+
+--- Profile 5: Defeated by faute lourde (a fortiori under faute grave) ---
+Status: ineligible (FAUTE_LOURDE) | Exact: 0/1 cents | Half-up: 0 cents
+   the employee is ineligible for statutory severance under art. L. 1234-9 (reason='FAUTE_LOURDE'), because
+      the employee holds a permanent CDI contract ('CDI') [LEGIARTI000035644154]
+
+

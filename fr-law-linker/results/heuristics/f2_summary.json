@@ -1,0 +1,11 @@
+{
+  "total_external_missing": 1185,
+  "by_category": {
+    "EU_LAW": 65,
+    "INTERNATIONAL_TREATY": 38,
+    "REPEALED_OLD_CODE": 2,
+    "UNCLASSIFIED": 136,
+    "UNCONSOLIDATED_JORF": 497,
+    "UNLINKED_KNOWN_CODE": 447
+  }
+}

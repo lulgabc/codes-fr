@@ -1,0 +1,37 @@
+# Heavy raw corpus archives & derived databases
+*.tar.gz
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.duckdb
+*.duckdb.wal
+
+# Generated Soufflé intermediate facts & CSV dumps
+fr-law-linker/datalog/facts/
+fr-law-linker/datalog/out/
+
+# Large (>10 MB) deterministically reproducible CSV dumps
+fr-law-linker/results/heuristics/f1_plaintext.csv
+fr-law-linker/results/datalog/fault_blame.csv
+fr-law-linker/results/datalog/internal_dangling.csv
+
+# Python / uv / pytest
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Node.js
+node_modules/
+**/node_modules/
+
+# Lean 4 Lake build artifacts
+fr-law-semantics/lean/.lake/
+
+# OS & logs
+.DS_Store
+**/.DS_Store
+*.log

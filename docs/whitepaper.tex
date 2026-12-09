@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\title{\textbf{From Citation Graphs to Zero-Axiom Proofs:\\
+A Dual-Workspace Static Analysis and Formal Verification Architecture\\
+for French Codified Law}}
+
+\author{Codes-FR Project \\ \small Native macOS \texttt{arm64} Artifact ($\text{DILA LEGI Snapshot } T_0 = 2026\text{-}11\text{-}08$)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Legal informatics architectures frequently conflate heuristic corpus mining with formal statutory semantics, undermining both whole-corpus scalability and mathematical trustworthiness. We present \textbf{Codes-FR}, a reproducible dual-workspace system separating macro citation static analysis (\texttt{fr-law-linker}) from closed-domain formal verification (\texttt{fr-law-semantics}) under explicit epistemic tiers. Over the complete DILA LEGI snapshot locked at $T_0 = 2026\text{-}11\text{-}08$ (\textbf{77} texts, \textbf{165,470} active articles, \textbf{1,050,212} XML cross-links), Souffl\'e Datalog audits the corpus in \textbf{1.047\,s}, uncovering \textbf{45,013} internal dangling citations, \textbf{4,287} abrogated targets, \textbf{1,074} normative hierarchy debts, and \textbf{75} strongly connected cycle components. Compiled into an article-level legislative CI linter on real pending S\'enat bill \emph{PJL 26-192} (426 clauses), the system detects both a live parliamentary drafting defect (\texttt{L. 624-,6}) and \textbf{34} impacted active articles across \textbf{6} codes in \textbf{0.5577\,s}. Complementarily, we formalize French statutory severance and occupational-inaptitude compensation (\emph{Code du travail} \texttt{L. 1234-9}, \texttt{R. 1234-1..4}, \texttt{L. 1226-14}, \texttt{L. 1234-1/5}) across SWI-Prolog (\texttt{s(CASP)+CLP(Q)}) and Lean~4 (\texttt{v4.35.0}, exact \texttt{QRat}, zero Mathlib). Across \textbf{15,000} differential test vectors against the government engine \texttt{@socialgouv/modeles-social} (Publicodes), Prolog and Lean achieve \textbf{100.00\%} exact parity (\texttt{INTERNAL\_DRIFT=0}) while exposing two systematic Publicodes rounding artifacts (\textbf{23} IEEE-754 $.5$-cent midpoint errors and \textbf{775} pre-rounding-before-doubling errors), backed by \textbf{14} zero-\texttt{sorryAx} Lean~4 theorems depending solely on \texttt{[propext, Quot.sound]}.
+\end{abstract}
+
+\section{Introduction and Epistemic Separation}
+
+Codes-FR enforces strict physical and epistemic boundaries between two complementary tasks: (1) high-recall static graph analysis over all 77 active French legal texts (\texttt{fr-law-linker}), and (2) exact rational formal verification over closed statutory slices of labor law (\texttt{fr-law-semantics}). Table~\ref{tab:tiers} summarizes the verification tiers assigned to each subsystem.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Epistemic Tier} & \textbf{Mechanism} & \textbf{Scope} & \textbf{Workspace} \\
+\midrule
+\texttt{DETERMINISTIC\_DATALOG} & Closed-world Souffl\'e 2.5 over normalized XML & Graph defects \& bill CI (\texttt{A1,A2,A4}) & \texttt{fr-law-linker} \\
+\texttt{AUTOMATED\_SILVER} & DuckDB $T_0$ cross-check + 3 subagent audits & Plain-text recovery (\texttt{A3}); non-lawyer & \texttt{fr-law-linker} \\
+\texttt{HUMAN\_CHECKPOINT\_2} & Signed text-to-AST provenance (\texttt{Lulgabc}) & Statutory span anchoring (\texttt{B0}) & \texttt{fr-law-semantics} \\
+\texttt{KERNEL\_VERIFIED\_LEAN4} & Lean 4.35.0 \texttt{[propext, Quot.sound]} + 15k diff & 14 universal theorems (\texttt{B1--B5}) & \texttt{fr-law-semantics} \\
+\bottomrule
+\end{tabular}
+\caption{Explicit epistemic tiers separating heuristic recall from kernel-verified mathematical proof.}
+\label{tab:tiers}
+\end{table}
+
+\section{Whole-Corpus Static Analysis at $T_0 = 2026\text{-}11\text{-}08$}
+
+Ingestion of \texttt{Freemium\_legi\_global\_20261108-140000.tar.gz} (\texttt{SHA-256: 90c9dc4a...}, 1.26\,GB) via \texttt{libarchive} produces a DuckDB snapshot with \textbf{77} texts, \textbf{165,470} $T_0$-active articles (\texttt{160,127} \texttt{VIGUEUR}, \texttt{5,343} \texttt{ABROGE\_DIFF}), and \textbf{1,050,212} XML citation edges. Running \texttt{datalog/audit.dl} in \textbf{1.047\,s} yields the counts in Table~\ref{tab:datalog}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Relation} & \textbf{Count} & \textbf{Prose / Table Split} & \textbf{Notes} \\
+\midrule
+\texttt{internal\_dangling} & 45,013 & 43,179 / 1,834 & Highest: \emph{Code du travail} (5,178), \emph{Transports} (4,610) \\
+\texttt{abrogated\_targets} & 4,287 & 4,266 / 21 & Highest: \emph{Code rural} (492), \emph{S\'ecurit\'e sociale} (490) \\
+\texttt{hierarchy\_debt} & 1,074 & --- & 1,014 reg$\to$abrogated $L$, 60 statute$\to$lower reg \\
+\texttt{external\_missing} & 1,185 & --- & 339 \texttt{UNCONSOLIDATED\_JORF}, 846 \texttt{UNKNOWN} \\
+\texttt{citation\_cycles} & 174 & --- & Spanning 75 strongly connected components \\
+\texttt{fault\_blame} & 49,693 & --- & 45,522 dangling + 4,171 abrogated blame edges \\
+\bottomrule
+\end{tabular}
+\caption{Deterministic whole-corpus Souffl\'e Datalog audit outputs across 77 French legal texts.}
+\label{tab:datalog}
+\end{table}
+
+\paragraph{Plain-Text Recovery and Silver Audit (Phase A3).} Regex/context recovery (\texttt{analyzers/f1\_plaintext.py}) extracts \textbf{251,764} citations (\textbf{132,495} uncovered by \texttt{xml\_links}), while \texttt{analyzers/f2\_classify\_ext.py} partitions all \textbf{1,185} external links into \texttt{UNCONSOLIDATED\_JORF} (497), \texttt{UNLINKED\_KNOWN\_CODE} (447), \texttt{UNCLASSIFIED} (136), \texttt{EU\_LAW} (65), \texttt{INTERNATIONAL\_TREATY} (38), and \texttt{REPEALED\_OLD\_CODE} (2). Across 140 frozen stratified samples (\texttt{seed=20261212}), three independent read-only verifier passes measured \textbf{F1 = 80/80 (100.00\%)} and \textbf{F2 = 55/60 (91.67\%)}, explicitly flagging \texttt{UNCLASSIFIED} (\texttt{4/9 = 44.44\%}) as \texttt{weak\_class} with \texttt{human\_expert\_verified: false}.
+
+\section{Legislative Patch CI on Pending S\'enat Bill \emph{PJL 26-192}}
+
+Using a 4-operation AST (\texttt{RepealArticle}, \texttt{InsertArticle}, \texttt{ReplaceArticle}, \texttt{UnparsedClause}) coupled to Souffl\'e \texttt{bills/patch\_ci.dl}, we evaluated pending DDADUE bill \emph{PJL 26-192} (tabled 2026-11-25, \texttt{SHA-256: 047430c6...}) in both an audited 5-article slice (65 clauses, 16 whole-article ops, \textbf{0.4926\,s}) and full 52-article mode (426 clauses, 29 whole-article ops, \textbf{0.5577\,s}). Two real defects were surfaced:
+\begin{enumerate}
+  \item \textbf{Drafting Typo at L1:} \texttt{Article 34 II. 3°} literally contains \texttt{L. 624-,6}; preserving raw tokens detects \texttt{ANCHOR\_NOT\_FOUND} and points drafters to \texttt{L. 624-6} (\texttt{LEGIARTI000037201782}).
+  \item \textbf{Cross-Code Repeal Cascade at L3:} Via \texttt{LOGICAL\_ARTICLE\_ALIAS} resolution in Datalog, repealing \emph{Code de la sant\'e publique} \texttt{L. 1111-24} impacts \textbf{32} active articles across \textbf{4} codes (creating \textbf{29} new regulatory hierarchy debts); full 52-article analysis adds \emph{Code des douanes} \texttt{L. 542-1 $\to$ L. 222-2} (total \textbf{34} impacted articles across \textbf{6} codes).
+\end{enumerate}
+
+\section{Formal Verification \& 3-Way Differential Testing (\emph{Code du travail})}
+
+Slice~1 (\texttt{L. 1234-9}, \texttt{R. 1234-1..4}) and Slice~2 (\texttt{L. 1226-14}, \texttt{L. 1234-1}, \texttt{L. 1234-5}) are formalized identically in SWI-Prolog (\texttt{CLP(Q)}) and Lean~4 (\texttt{QRat}, Catala-style \texttt{DefaultLogic}, zero Mathlib). Differential execution across \textbf{10,000} Slice~1 and \textbf{5,000} Slice~2 inputs against \texttt{@socialgouv/modeles-social} (Publicodes) establishes:
+\begin{itemize}
+  \item \textbf{Dual-Model Exact Parity:} \textbf{15,000 / 15,000 (100.00\%)} agreement between Prolog and Lean (\texttt{INTERNAL\_DRIFT=0}, \texttt{MODEL\_BUG=0}).
+  \item \textbf{Oracle IEEE-754 Midpoint Rounding (Slice~1):} All \textbf{23} cent-level differences (`-1`\,c) occur on exact $.5$-cent rationals (\texttt{exact\_den = 2}, odd \texttt{exact\_num}) lost to JS binary float representation inside Publicodes.
+  \item \textbf{Oracle Pre-Rounding Before Doubling (Slice~2):} All \textbf{775} cent diffs across \textbf{2,697} in-scope vectors (\textbf{766} pure pre-rounding + \textbf{9} compound $.5$-cent float; \textbf{0} status or notice diffs) arise because Publicodes applies 2-decimal rounding to \texttt{r\'esultat l\'egal} \emph{before} doubling it for \texttt{L. 1226-14} (e.g.\ at 121m and 3,000\,EUR/mo: exact \texttt{15,166.67\,EUR} vs.\ Publicodes \texttt{2 * 7,583.33 = 15,166.66\,EUR}).
+\end{itemize}
+
+Finally, \textbf{14} universal theorems verified by Lean~4 depending strictly on \texttt{[propext, Quot.sound]} establish conflict-freedom, exhaustiveness, euro-cent monotonicity, 10-year continuity (\texttt{factor(120) = 5/2}), \texttt{L. 1226-14} dominance ($\ge 2\times$ ordinary severance), notice monotonicity, and universal non-regression of the September 2017 Macron reform:
+\[
+\forall e \in \mathrm{EmployeeCase},\quad \mathrm{severance}_{\mathrm{pre2017}}(e) \le \mathrm{severance}_{\mathrm{post2017}}(e).
+\]
+
+\section{Limitations and Reproducibility}
+
+Remaining limitations include sub-article legislative edit synthesis (\texttt{317/426} \texttt{SUB\_ARTICLE\_EDIT} clauses in \emph{PJL 26-192}), absence of lawyer gold review for Phase~A3 (\texttt{AUTOMATED\_SILVER}), and intentional exclusion of sectoral collective bargaining schedules. All gates and the interactive web dashboard reproduce via \texttt{make verify-all} and \texttt{make dashboard}.
+
+\end{document}

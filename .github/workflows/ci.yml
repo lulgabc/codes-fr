@@ -1,0 +1,116 @@
+name: Codes-FR Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  workspace-a-unit-and-docs:
+    name: Workspace A Unit Tests & Snapshot Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+
+      - name: Sync fr-law-linker dependencies
+        run: uv --project fr-law-linker sync --frozen
+
+      - name: Run Workspace A offline unit tests (103 tests)
+        run: uv --project fr-law-linker run pytest -q fr-law-linker/etl/test_normalize.py fr-law-linker/analyzers/test_analyzers.py
+
+      - name: Verify dashboard prebuilt JSON & whitepaper LaTeX balance
+        run: |
+          PYTHONPATH=. uv --project fr-law-linker run pytest -q dashboard/test_dashboard.py -k test_prebuilt_data_snapshot_integrity
+          uv --project fr-law-linker run python -c '
+          from pathlib import Path
+          import re
+          for name in ("WHITEPAPER.md", "whitepaper.tex"):
+              txt = (Path("docs") / name).read_text(encoding="utf-8")
+              for tok in ("165,470", "45,013", "4,287", "1,074", "75", "L. 624-,6", "10,000", "5,000", "766", "14"):
+                  assert tok in txt, f"{name} missing {tok}"
+          tex = Path("docs/whitepaper.tex").read_text(encoding="utf-8")
+          depth, i = 0, 0
+          while i < len(tex):
+              if tex[i] == "\\":
+                  i += 2
+                  continue
+              if tex[i] == "{": depth += 1
+              elif tex[i] == "}": depth -= 1
+              assert depth >= 0
+              i += 1
+          assert depth == 0
+          stack = []
+          for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", tex):
+              if kind == "begin": stack.append(env)
+              else:
+                  assert stack and stack[-1] == env
+                  stack.pop()
+          assert not stack
+          print("Docs consistency PASSED")
+          '
+
+  workspace-b-formal-and-dashboard:
+    name: Workspace B (Prolog + Lean 4 + Publicodes) & Live Dashboard API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Publicodes npm oracle
+        working-directory: fr-law-semantics
+        run: npm ci
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 & verify zero-axiom proofs
+        working-directory: fr-law-semantics/lean
+        run: |
+          lake build
+          lake env lean scripts/check_axioms.lean > ../results/semantics/lean_axioms_report.txt
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+
+      - name: Sync Workspace A/B Python environments
+        run: |
+          uv --project fr-law-linker sync --frozen
+          uv --project fr-law-semantics sync --frozen
+
+      - name: Verify Lean axioms & Prolog plunit suites
+        working-directory: fr-law-semantics
+        run: |
+          uv run python lean/scripts/verify_axioms.py
+          swipl -p library=prolog -g "run_tests, halt(0)" -t "halt(1)" prolog/test_severance.pl
+          swipl -p library=prolog -g "run_tests, halt(0)" -t "halt(1)" prolog/test_inaptitude.pl
+
+      - name: Run 15,000-vector 3-way differential suites
+        working-directory: fr-law-semantics
+        run: |
+          uv run pytest -q diff/test_boundary_parity.py
+          uv run python -m diff.three_way_diff --count 10000 --seed 20261209
+          uv run python diff/verify_gate_b3.py
+          uv run python -m diff.three_way_inaptitude --count 5000 --seed 20261209
+
+      - name: Run live 3-engine Dashboard integration tests
+        run: PYTHONPATH=. uv --project fr-law-linker run pytest -q dashboard/test_dashboard.py

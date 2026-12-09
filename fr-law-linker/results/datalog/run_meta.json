@@ -1,0 +1,36 @@
+{
+  "t0_date": "2026-11-08",
+  "mode": "all",
+  "souffle_seconds": 1.047,
+  "counts": {
+    "internal_dangling": 45013,
+    "abrogated_targets": 4287,
+    "hierarchy_debt": 1074,
+    "external_missing": 1185,
+    "citation_cycles": 174,
+    "fault_blame": 49693
+  },
+  "splits": {
+    "internal_dangling": {
+      "prose": 43179,
+      "table": 1834
+    },
+    "abrogated_targets": {
+      "prose": 4266,
+      "table": 21
+    },
+    "hierarchy_debt_by_kind": {
+      "REG_CITES_ABROGATED_STATUTE": 1014,
+      "STATUTE_CITES_LOWER_REG": 60
+    },
+    "external_missing_by_scope": {
+      "UNCONSOLIDATED_JORF": 339,
+      "UNKNOWN": 846
+    },
+    "citation_cycles_sccs": 75,
+    "fault_blame_by_kind": {
+      "ABROGATED_TARGET": 4171,
+      "INTERNAL_DANGLING": 45522
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "audit_tier": "AUTOMATED_SILVER",
+  "human_expert_verified": false,
+  "sampling_seed": 20261212,
+  "gold_csv_sha256": "7be9ab2509627df1ce54e9fa416224f2d425e276e33b5d25620d9ee8e919a181",
+  "silver_csv_sha256": "c36f6204ec7372101de9c98ba6a2bc903718b22923a5fe4aa8ea7869f4e20fa2",
+  "verifier_report": "audit/phase_a3_silver_verifier_report.md",
+  "epistemic_disclaimer": "Automated silver-standard audit (DuckDB T0 cross-check + independent read-only [VERIFIER] subagent) approved by non-lawyer project owner; NOT a human French-law expert gold standard.",
+  "f1": {
+    "tp": 80,
+    "total": 80,
+    "precision": 1.0,
+    "passed_95pct_gate": true,
+    "by_stratum": {
+      "ANAPHORA": {
+        "tp": 20,
+        "total": 20,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "COMPOUND_LIST": {
+        "tp": 20,
+        "total": 20,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "RANGE_EXPANSION": {
+        "tp": 20,
+        "total": 20,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "SINGLE_EXPLICIT": {
+        "tp": 20,
+        "total": 20,
+        "precision": 1.0,
+        "weak_class": false
+      }
+    }
+  },
+  "f2": {
+    "tp": 55,
+    "total": 60,
+    "precision": 0.9167,
+    "weak_classes": [
+      "UNCLASSIFIED"
+    ],
+    "by_stratum": {
+      "EU_LAW": {
+        "tp": 7,
+        "total": 7,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "INTERNATIONAL_TREATY": {
+        "tp": 6,
+        "total": 6,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "REPEALED_OLD_CODE": {
+        "tp": 2,
+        "total": 2,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "UNCLASSIFIED": {
+        "tp": 4,
+        "total": 9,
+        "precision": 0.4444,
+        "weak_class": true
+      },
+      "UNCONSOLIDATED_JORF": {
+        "tp": 19,
+        "total": 19,
+        "precision": 1.0,
+        "weak_class": false
+      },
+      "UNLINKED_KNOWN_CODE": {
+        "tp": 17,
+        "total": 17,
+        "precision": 1.0,
+        "weak_class": false
+      }
+    }
+  }
+}

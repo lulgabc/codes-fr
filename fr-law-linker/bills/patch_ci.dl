@@ -1,0 +1,199 @@
+// Soufflé Datalog incremental legislative patch linter (Phase A4 / F5: L2 & L3).
+
+.decl patched_active_article(
+    legi_id: symbol,
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    etat: symbol
+)
+.input patched_active_article
+
+.decl patched_known_article(
+    legi_id: symbol,
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    etat: symbol
+)
+.input patched_known_article
+
+.decl citation_resolved(
+    src_id: symbol,
+    dst_id: symbol,
+    dst_parent_cid: symbol,
+    dst_norm_level: symbol,
+    dst_canon_num: symbol,
+    in_table: symbol,
+    dst_titre: symbol
+)
+.input citation_resolved
+
+.decl repealed_target(
+    op_id: symbol,
+    legi_id: symbol,
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol
+)
+.input repealed_target
+
+.decl inserted_citation(
+    op_id: symbol,
+    new_label: symbol,
+    target_parent_cid: symbol,
+    target_norm_level: symbol,
+    target_canon_num: symbol,
+    raw_match: symbol
+)
+.input inserted_citation
+
+// --- L2: Citation validity for InsertArticle / ReplaceArticle bodies ---
+
+.decl active_target_hit(
+    parent_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    legi_id: symbol
+)
+active_target_hit(parent_cid, norm_level, canon_num, legi_id) :-
+    inserted_citation(_, _, parent_cid, norm_level, canon_num, _),
+    patched_active_article(legi_id, _, parent_cid, norm_level, canon_num, _).
+
+.decl active_target_exists(parent_cid: symbol, norm_level: symbol, canon_num: symbol)
+active_target_exists(parent_cid, norm_level, canon_num) :-
+    active_target_hit(parent_cid, norm_level, canon_num, _).
+
+.decl bill_repealed_hit(
+    parent_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    legi_id: symbol
+)
+bill_repealed_hit(parent_cid, norm_level, canon_num, legi_id) :-
+    inserted_citation(_, _, parent_cid, norm_level, canon_num, _),
+    repealed_target(_, legi_id, _, parent_cid, norm_level, canon_num).
+
+.decl bill_repealed_exists(parent_cid: symbol, norm_level: symbol, canon_num: symbol)
+bill_repealed_exists(parent_cid, norm_level, canon_num) :-
+    bill_repealed_hit(parent_cid, norm_level, canon_num, _).
+
+.decl abrogated_t0_hit(
+    parent_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    legi_id: symbol
+)
+abrogated_t0_hit(parent_cid, norm_level, canon_num, legi_id) :-
+    inserted_citation(_, _, parent_cid, norm_level, canon_num, _),
+    patched_known_article(legi_id, _, parent_cid, norm_level, canon_num, etat),
+    (etat = "ABROGE" ; etat = "PERIME"),
+    !repealed_target(_, legi_id, _, _, _, _).
+
+.decl abrogated_t0_exists(parent_cid: symbol, norm_level: symbol, canon_num: symbol)
+abrogated_t0_exists(parent_cid, norm_level, canon_num) :-
+    abrogated_t0_hit(parent_cid, norm_level, canon_num, _).
+
+.decl l2_citation_result(
+    op_id: symbol,
+    new_label: symbol,
+    target_parent_cid: symbol,
+    target_norm_level: symbol,
+    target_canon_num: symbol,
+    raw_match: symbol,
+    status: symbol,
+    resolved_legi_id: symbol
+)
+.output l2_citation_result
+
+l2_citation_result(op_id, new_label, p_cid, lvl, num, raw_match, "VALID_ACTIVE", lid) :-
+    inserted_citation(op_id, new_label, p_cid, lvl, num, raw_match),
+    active_target_hit(p_cid, lvl, num, lid).
+
+l2_citation_result(op_id, new_label, p_cid, lvl, num, raw_match, "CITES_REPEALED_IN_BILL", lid) :-
+    inserted_citation(op_id, new_label, p_cid, lvl, num, raw_match),
+    !active_target_exists(p_cid, lvl, num),
+    bill_repealed_hit(p_cid, lvl, num, lid).
+
+l2_citation_result(op_id, new_label, p_cid, lvl, num, raw_match, "CITES_ABROGATED_T0", lid) :-
+    inserted_citation(op_id, new_label, p_cid, lvl, num, raw_match),
+    !active_target_exists(p_cid, lvl, num),
+    !bill_repealed_exists(p_cid, lvl, num),
+    abrogated_t0_hit(p_cid, lvl, num, lid).
+
+l2_citation_result(op_id, new_label, p_cid, lvl, num, raw_match, "TARGET_NOT_FOUND", "") :-
+    inserted_citation(op_id, new_label, p_cid, lvl, num, raw_match),
+    !active_target_exists(p_cid, lvl, num),
+    !bill_repealed_exists(p_cid, lvl, num),
+    !abrogated_t0_exists(p_cid, lvl, num).
+
+// --- L3: Full 77-text repeal impact across T0 XML citation graph ---
+
+.decl reg_level(lvl: symbol)
+reg_level("R").
+reg_level("R*").
+reg_level("D").
+reg_level("A").
+
+.decl stat_level(lvl: symbol)
+stat_level("L").
+stat_level("LO").
+
+.decl raw_l3_impact(
+    op_id: symbol,
+    match_mode: symbol,
+    repealed_legi_id: symbol,
+    repealed_code_cid: symbol,
+    repealed_level: symbol,
+    repealed_num: symbol,
+    citing_legi_id: symbol,
+    citing_code_cid: symbol,
+    citing_level: symbol,
+    citing_num: symbol,
+    xml_dst_id: symbol,
+    in_table: symbol
+)
+
+raw_l3_impact(op_id, "DIRECT_LEGI_ID", rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl) :-
+    repealed_target(op_id, rep_id, rep_cid, _, rep_lvl, rep_num),
+    citation_resolved(src_id, dst_id, _, _, _, in_tbl, _),
+    dst_id = rep_id,
+    patched_active_article(src_id, src_cid, _, src_lvl, src_num, _).
+
+raw_l3_impact(op_id, "LOGICAL_ARTICLE_ALIAS", rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl) :-
+    repealed_target(op_id, rep_id, rep_cid, rep_pcid, rep_lvl, rep_num),
+    citation_resolved(src_id, dst_id, dst_pcid, dst_lvl, dst_num, in_tbl, _),
+    dst_id != rep_id,
+    dst_pcid = rep_pcid,
+    dst_lvl = rep_lvl,
+    dst_num = rep_num,
+    patched_active_article(src_id, src_cid, _, src_lvl, src_num, _).
+
+.decl l3_impact(
+    op_id: symbol,
+    match_mode: symbol,
+    repealed_legi_id: symbol,
+    repealed_code_cid: symbol,
+    repealed_level: symbol,
+    repealed_num: symbol,
+    citing_legi_id: symbol,
+    citing_code_cid: symbol,
+    citing_level: symbol,
+    citing_num: symbol,
+    xml_dst_id: symbol,
+    in_table: symbol,
+    creates_hierarchy_debt: symbol
+)
+.output l3_impact
+
+l3_impact(op_id, mode, rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl, "true") :-
+    raw_l3_impact(op_id, mode, rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl),
+    reg_level(src_lvl),
+    stat_level(rep_lvl).
+
+l3_impact(op_id, mode, rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl, "false") :-
+    raw_l3_impact(op_id, mode, rep_id, rep_cid, rep_lvl, rep_num, src_id, src_cid, src_lvl, src_num, dst_id, in_tbl),
+    (!reg_level(src_lvl) ; !stat_level(rep_lvl)).

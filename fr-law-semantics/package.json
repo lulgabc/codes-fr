@@ -1,0 +1,9 @@
+{
+  "name": "fr-law-semantics",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@socialgouv/modeles-social": "latest",
+    "publicodes": "latest"
+  }
+}

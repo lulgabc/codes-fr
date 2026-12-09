@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codes-FR: French Law Static Analysis &amp; Formal Verification</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to audit workspace</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Codes-FR</h1>
+        <p class="brand-subtitle">French codified law static analysis and formal verification</p>
+      </div>
+      <dl class="header-meta">
+        <div class="meta-pair">
+          <dt>Snapshot T0</dt>
+          <dd id="meta-t0" class="mono">2026-11-08</dd>
+        </div>
+        <div class="meta-pair">
+          <dt>Active texts</dt>
+          <dd id="meta-texts" class="num">77</dd>
+        </div>
+        <div class="meta-pair">
+          <dt>Engines</dt>
+          <dd id="engine-health" class="engine-status" aria-live="polite">Checking evaluators</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Audit views">
+        <button type="button" role="tab" id="tab-macro" aria-selected="true" focusgroupstart>Macro code audit</button>
+        <button type="button" role="tab" id="tab-ci">Legislative CI: PJL 26-192</button>
+        <button type="button" role="tab" id="tab-lab">Live severance &amp; inaptitude lab</button>
+        <button type="button" role="tab" id="tab-proofs">Formal proofs &amp; 3-way diff</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <div id="global-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+    <div class="panels-stack">
+      <!-- PANEL 1: MACRO CODE AUDIT -->
+      <div role="tabpanel" id="panel-macro" aria-labelledby="tab-macro" tabindex="0">
+        <div class="panel-body">
+          <section aria-labelledby="macro-kpis-heading" class="section-block">
+            <div class="section-head">
+              <h2 id="macro-kpis-heading">Whole-corpus Datalog audit (77 texts)</h2>
+              <span class="tier-tag">Tier: DETERMINISTIC_DATALOG (Soufflé 1.047s)</span>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <h3 class="kpi-label">T0-active articles</h3>
+                <p class="kpi-value num" id="kpi-active-articles">165,470</p>
+                <p class="kpi-note">76 active codes + 1958 Constitution; 1,050,212 XML links</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Internal dangling links</h3>
+                <p class="kpi-value num tone-crimson" id="kpi-dangling">45,013</p>
+                <p class="kpi-note" id="kpi-dangling-split">43,179 prose / 1,834 table</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Abrogated targets</h3>
+                <p class="kpi-value num tone-amber" id="kpi-abrogated">4,287</p>
+                <p class="kpi-note" id="kpi-abrogated-split">4,266 prose / 21 table</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Hierarchy debt &amp; cycles</h3>
+                <p class="kpi-value num tone-cobalt" id="kpi-hierarchy">1,074 / 75 SCCs</p>
+                <p class="kpi-note" id="kpi-hierarchy-split">1,014 reg-&gt;abrogated / 60 statute-&gt;reg</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="macro-chart-heading" class="section-block chart-and-heuristics">
+            <div class="card">
+              <div class="card-head">
+                <h2 id="macro-chart-heading">Top 12 most affected codes</h2>
+                <div class="control-group" role="group" aria-label="Select chart metric">
+                  <label for="chart-metric" class="visually-hidden">Metric</label>
+                  <select id="chart-metric" class="select-input">
+                    <option value="internal_dangling">Internal dangling links</option>
+                    <option value="abrogated_targets">Abrogated targets</option>
+                    <option value="hierarchy_debt">Hierarchy debt</option>
+                    <option value="dangling_per_1k">Dangling per 1,000 articles</option>
+                  </select>
+                </div>
+              </div>
+              <div id="top-codes-chart" class="svg-chart-host"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 id="heuristics-heading">Phase A3 plain-text &amp; external audit</h2>
+                <span class="tier-tag tier-silver">Tier: AUTOMATED_SILVER</span>
+              </div>
+              <p class="disclosure-note">
+                <strong>Epistemic disclosure:</strong> Precision figures below were audited via automated DuckDB T0 cross-checks and 3 independent read-only verifier subagent passes (<code>seed=20261212</code>), not a French-lawyer gold review (<code>human_expert_verified: false</code>).
+              </p>
+              <div class="split-metrics">
+                <div class="mini-stat">
+                  <span class="mini-label">F1 plain-text extractions</span>
+                  <strong class="mini-val num" id="f1-total">251,764</strong>
+                  <span class="mini-sub" id="f1-prec">132,495 uncovered by XML / Silver TP 80/80 (100.0%)</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">F2 external citations</span>
+                  <strong class="mini-val num" id="f2-total">1,185</strong>
+                  <span class="mini-sub" id="f2-prec">Silver TP 55/60 (91.67%); UNCLASSIFIED 4/9 weak class</span>
+                </div>
+              </div>
+              <ul class="f2-breakdown" id="f2-breakdown-list"></ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="codes-table-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="codes-table-caption">All 77 texts sorted &amp; searchable</h2>
+              <div class="control-group">
+                <label for="code-filter" class="inline-label">Filter by title or CID</label>
+                <input id="code-filter" type="search" class="text-input" placeholder="e.g. Code du travail">
+              </div>
+            </div>
+            <div id="codes-sort-status" class="visually-hidden" role="status"></div>
+            <div tabindex="0" role="region" aria-labelledby="codes-table-caption" class="table-wrapper">
+              <table id="codes-table" class="data-table sortable-codes-table">
+                <caption class="visually-hidden">Per-code static analysis defect counts across all 77 texts</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="text"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Code title<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Active articles<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Internal dangling<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Abrogated targets<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Hierarchy debt<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="codes-table" command="--sort" aria-description="Sortable">Dangling / 1k<span class="sort-icon" aria-hidden="true"></span></button></th>
+                  </tr>
+                </thead>
+                <tbody id="codes-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="scc-table-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="scc-table-caption">Citation cycle components (75 SCCs, 174 articles)</h2>
+              <div class="control-group">
+                <label class="checkbox-inline"><input type="checkbox" id="scc-cross-only"> Cross-code cycles only</label>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="scc-table-caption" class="table-wrapper compact-wrapper">
+              <table id="scc-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">SCC ID</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Codes involved</th>
+                    <th scope="col">Member articles (Légifrance links)</th>
+                  </tr>
+                </thead>
+                <tbody id="scc-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- PANEL 2: LEGISLATIVE CI (PJL 26-192) -->
+      <div role="tabpanel" id="panel-ci" aria-labelledby="tab-ci" hidden="until-found">
+        <div class="panel-body">
+          <section aria-labelledby="ci-heading" class="section-block">
+            <div class="section-head">
+              <h2 id="ci-heading">Pending Sénat bill CI: PJL 26-192 (DDADUE, 2026-11-25)</h2>
+              <div class="segmented" role="group" aria-label="Bill scope selection">
+                <button type="button" id="bill-scope-full52" class="seg-btn active" aria-pressed="true">Full 52 articles (426 clauses)</button>
+                <button type="button" id="bill-scope-slice5" class="seg-btn" aria-pressed="false">Audited 5-article slice (65 clauses)</button>
+              </div>
+            </div>
+
+            <div class="findings-banner">
+              <article class="finding-card finding-defect">
+                <h3>Flagged at L1: Sénat drafting defect in Article 34 II. 3°</h3>
+                <p>Clause verbatim text reads <code>Après l'article L. 624-,6 est inséré un article L. 624-7</code> (stray comma inside identifier). L1 flagged <code>ANCHOR_NOT_FOUND</code> and identified the intended target <code>L. 624-6</code> (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037201782" target="_blank" rel="noopener">LEGIARTI000037201782</a>).</p>
+              </article>
+              <article class="finding-card finding-impact">
+                <h3>Flagged at L3: Cross-code impact of repealing L. 1111-24</h3>
+                <p>Repealing <em>Code de la santé publique</em> <code>L. 1111-24</code> (<a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051288322" target="_blank" rel="noopener">LEGIARTI000051288322</a>) impacts <strong>32</strong> T0-active articles across 4 codes (creating <strong>29</strong> new regulatory hierarchy debts) via historical <code>LOGICAL_ARTICLE_ALIAS</code> resolution in Soufflé.</p>
+              </article>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <h3 class="kpi-label">Bill clauses parsed</h3>
+                <p class="kpi-value num" id="ci-kpi-clauses">426</p>
+                <p class="kpi-note" id="ci-kpi-ops">29 whole-article ops (8 Repeal, 13 Insert, 8 Replace)</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">L1 target &amp; anchor checks</h3>
+                <p class="kpi-value num" id="ci-kpi-l1">28 OK / 1 Defect</p>
+                <p class="kpi-note" id="ci-kpi-l1-note">29 whole-article targets checked against T0 index</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">L2 new-text citations</h3>
+                <p class="kpi-value num" id="ci-kpi-l2">22 / 24 VALID</p>
+                <p class="kpi-note" id="ci-kpi-l2-note">2 TARGET_NOT_FOUND refer to Art. 48 structural insertions</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">L3 impacted articles</h3>
+                <p class="kpi-value num tone-cobalt" id="ci-kpi-l3">34 / 6 codes</p>
+                <p class="kpi-note" id="ci-kpi-l3-note">Soufflé incremental CI runtime: 0.5577s</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="ci-l1-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="ci-l1-caption">L1 target existence &amp; L2 citation validation</h2>
+              <div class="control-group">
+                <label for="ci-table-filter" class="inline-label">Search clauses</label>
+                <input id="ci-table-filter" type="search" class="text-input" placeholder="e.g. L. 624-,6 or Douanes">
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="ci-l1-caption" class="table-wrapper compact-wrapper">
+              <table id="ci-l1-table" class="data-table sortable-l1-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Op ID</th>
+                    <th scope="col">Bill clause</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Target code &amp; article</th>
+                    <th scope="col">L1 status / anchor</th>
+                  </tr>
+                </thead>
+                <tbody id="ci-l1-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="ci-l3-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="ci-l3-caption">L3 repeal blast radius across 77 texts</h2>
+              <span class="meta-count" id="ci-l3-count">34 impacted articles</span>
+            </div>
+            <div id="ci-l3-sort-status" class="visually-hidden" role="status"></div>
+            <div tabindex="0" role="region" aria-labelledby="ci-l3-caption" class="table-wrapper">
+              <table id="ci-l3-table" class="data-table sortable-l3-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="text"><button type="button" commandfor="ci-l3-table" command="--sort" aria-description="Sortable">Repealed article<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="ci-l3-table" command="--sort" aria-description="Sortable">Match mode<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="ci-l3-table" command="--sort" aria-description="Sortable">Citing code<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="ci-l3-table" command="--sort" aria-description="Sortable">Citing article<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="ci-l3-table" command="--sort" aria-description="Sortable">Hierarchy debt<span class="sort-icon" aria-hidden="true"></span></button></th>
+                  </tr>
+                </thead>
+                <tbody id="ci-l3-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- PANEL 3: LIVE SEVERANCE & INAPTITUDE LAB -->
+      <div role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden="until-found">
+        <div class="panel-body">
+          <section aria-labelledby="lab-heading" class="section-block">
+            <div class="section-head">
+              <h2 id="lab-heading">Live 3-engine Code du travail evaluator</h2>
+              <div class="segmented" role="group" aria-label="Select statutory slice">
+                <button type="button" id="lab-mode-slice1" class="seg-btn active" aria-pressed="true">Slice 1: Standard severance (L. 1234-9)</button>
+                <button type="button" id="lab-mode-slice2" class="seg-btn" aria-pressed="false">Slice 2: Inaptitude &amp; notice (L. 1226-14)</button>
+              </div>
+            </div>
+
+            <div class="presets-bar" role="group" aria-label="Statutory discovery presets">
+              <span class="presets-label">Presets:</span>
+              <button type="button" class="preset-btn" data-preset="cliff7">7m vs 8m cliff (7m)</button>
+              <button type="button" class="preset-btn" data-preset="cliff8">7m vs 8m cliff (8m)</button>
+              <button type="button" class="preset-btn" data-preset="macron9">2017 Macron reform (9m)</button>
+              <button type="button" class="preset-btn" data-preset="ieee878">Publicodes IEEE-754 .5c drift</button>
+              <button type="button" class="preset-btn" data-preset="inapt121">Publicodes L. 1226-14 pre-rounding (121m)</button>
+              <button type="button" class="preset-btn" data-preset="inapt5">Inaptitude waives 8m bar (5m)</button>
+            </div>
+
+            <div class="lab-grid">
+              <form id="calc-form" class="card form-card" novalidate>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="f-contract">Contract type</label>
+                    <span id="f-contract-hint" class="hint">CDI or CDD (L. 1234-9 applies to CDI)</span>
+                    <select id="f-contract" name="contract_type" aria-describedby="f-contract-hint" aria-invalid="false">
+                      <option value="CDI">CDI (Indefinite)</option>
+                      <option value="CDD">CDD (Fixed-term)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-fault">Dismissal fault level</label>
+                    <span id="f-fault-hint" class="hint">Faute grave/lourde excludes severance and notice</span>
+                    <select id="f-fault" name="fault_level" aria-describedby="f-fault-hint" aria-invalid="false">
+                      <option value="NONE">NONE</option>
+                      <option value="FAUTE_SIMPLE">FAUTE_SIMPLE</option>
+                      <option value="FAUTE_GRAVE">FAUTE_GRAVE</option>
+                      <option value="FAUTE_LOURDE">FAUTE_LOURDE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field" id="abusive-field" hidden>
+                  <label class="checkbox-inline" for="f-abusive">
+                    <input type="checkbox" id="f-abusive" name="abusive_refusal">
+                    Abusive refusal of redeployment (L. 1226-14 al. 2)
+                  </label>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="field">
+                    <label for="f-elig">Eligibility months</label>
+                    <span id="f-elig-hint" class="hint">Integer 0 to 720 (notice &amp; threshold)</span>
+                    <input id="f-elig" name="eligibility_months" type="number" min="0" max="720" step="1" required value="121" aria-describedby="f-elig-hint" data-error="f-elig-err" aria-invalid="false">
+                    <div id="f-elig-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter whole months between 0 and 720.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-calc">Calculation months</label>
+                    <span id="f-calc-hint" class="hint">Integer 0 to 720 (R. 1234-1 prorata)</span>
+                    <input id="f-calc" name="calculation_months" type="number" min="0" max="720" step="1" required value="121" aria-describedby="f-calc-hint" data-error="f-calc-err" aria-invalid="false">
+                    <div id="f-calc-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter whole months between 0 and 720.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-svc">Service window (N months)</label>
+                    <span id="f-svc-hint" class="hint">Integer 1 to 12 (R. 1234-4 window)</span>
+                    <input id="f-svc" name="service_months_count" type="number" min="1" max="12" step="1" required value="12" aria-describedby="f-svc-hint" data-error="f-svc-err" aria-invalid="false">
+                    <div id="f-svc-err" class="error-msg"><span role="img" aria-label="Error">!</span> Service count must be between 1 and 12 months.</div>
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="field">
+                    <label for="f-lastn">Last N months total (cents)</label>
+                    <span id="f-lastn-hint" class="hint">Gross euro-cents over N months (e.g. 3600000 = 36,000 EUR)</span>
+                    <input id="f-lastn" name="last_n_months_total_cents" type="number" min="0" max="500000000" step="1" required value="3600000" aria-describedby="f-lastn-hint" data-error="f-lastn-err" aria-invalid="false">
+                    <div id="f-lastn-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter non-negative integer cents.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-reg3">Last 3m regular pay (cents)</label>
+                    <span id="f-reg3-hint" class="hint">Regular pay in final 3 months (excl. annual bonus)</span>
+                    <input id="f-reg3" name="last_3m_regular_cents" type="number" min="0" max="500000000" step="1" required value="900000" aria-describedby="f-reg3-hint" data-error="f-reg3-err" aria-invalid="false">
+                    <div id="f-reg3-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter non-negative integer cents.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-bonus3">Last 3m annual bonus (cents)</label>
+                    <span id="f-bonus3-hint" class="hint">Prorated at 3/12 per R. 1234-4 in 3-month branch</span>
+                    <input id="f-bonus3" name="last_3m_annual_bonus_cents" type="number" min="0" max="500000000" step="1" required value="0" aria-describedby="f-bonus3-hint" data-error="f-bonus3-err" aria-invalid="false">
+                    <div id="f-bonus3-err" class="error-msg"><span role="img" aria-label="Error">!</span> Enter non-negative integer cents.</div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" id="eval-submit" class="primary-btn">Run Prolog + Lean 4 + Publicodes</button>
+                  <span id="eval-timing" class="eval-timing mono"></span>
+                </div>
+              </form>
+
+              <div class="card results-card" id="eval-results" aria-live="polite">
+                <div class="card-head">
+                  <h3>Live 3-way evaluation result</h3>
+                  <span id="eval-verdict-badge" class="verdict-pill">Ready</span>
+                </div>
+                <div id="eval-diagnosis" class="diagnosis-box"></div>
+                <div class="engines-grid" id="engines-grid"></div>
+                <div id="reform-comparison" class="reform-box"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- PANEL 4: FORMAL PROOFS & 3-WAY DIFF -->
+      <div role="tabpanel" id="panel-proofs" aria-labelledby="tab-proofs" hidden="until-found">
+        <div class="panel-body">
+          <section aria-labelledby="proofs-kpis-heading" class="section-block">
+            <div class="section-head">
+              <h2 id="proofs-kpis-heading">Formal verification &amp; 15,000-vector differential testing</h2>
+              <span class="tier-tag tier-emerald">Tier: KERNEL_VERIFIED_LEAN4</span>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <h3 class="kpi-label">Lean 4 theorems proved</h3>
+                <p class="kpi-value num" id="proof-kpi-theorems">14 / 14</p>
+                <p class="kpi-note">Strictly [propext, Quot.sound]; zero sorryAx, zero native_decide</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Prolog vs Lean 4 parity</h3>
+                <p class="kpi-value num tone-emerald" id="proof-kpi-parity">15,000 / 15,000</p>
+                <p class="kpi-note">0 INTERNAL_DRIFT across 10,000 Slice 1 + 5,000 Slice 2 vectors</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Publicodes Slice 1 diffs</h3>
+                <p class="kpi-value num tone-amber" id="proof-kpi-s1diff">23 / 10,000</p>
+                <p class="kpi-note">100% caused by IEEE-754 float drift on exact .5-cent midpoints</p>
+              </article>
+              <article class="kpi-card">
+                <h3 class="kpi-label">Publicodes Slice 2 diffs</h3>
+                <p class="kpi-value num tone-amber" id="proof-kpi-s2diff">775 / 2,697</p>
+                <p class="kpi-note">766 pre-rounding before 2x + 9 compound .5-cent float; 0 MODEL_BUG</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="theorems-table-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="theorems-table-caption">Universal theorems in Lean 4 (no Mathlib, exact QRat)</h2>
+              <span class="meta-count">Verified via lake env lean scripts/check_axioms.lean</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="theorems-table-caption" class="table-wrapper">
+              <table id="theorems-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Theorem symbol</th>
+                    <th scope="col">Axioms</th>
+                    <th scope="col">Légifrance anchors</th>
+                    <th scope="col">Legal invariant &amp; proof summary</th>
+                  </tr>
+                </thead>
+                <tbody id="theorems-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="oracle-diffs-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="oracle-diffs-caption">Observed Publicodes (@socialgouv/modeles-social) rounding discrepancies</h2>
+              <span class="meta-count">Slice 1 sample (exact_den = 2, odd exact_num)</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="oracle-diffs-caption" class="table-wrapper compact-wrapper">
+              <table id="oracle-diffs-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Vector #</th>
+                    <th scope="col">Elig / Calc (m)</th>
+                    <th scope="col">Exact rational (cents)</th>
+                    <th scope="col">Dual (half-up cents)</th>
+                    <th scope="col">Publicodes (cents)</th>
+                    <th scope="col">Diff (cents)</th>
+                  </tr>
+                </thead>
+                <tbody id="oracle-diffs-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

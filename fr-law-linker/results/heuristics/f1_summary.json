@@ -1,0 +1,15 @@
+{
+  "total_extractions": 251764,
+  "by_category": {
+    "ANAPHORA": 24491,
+    "COMPOUND_LIST": 23365,
+    "RANGE_EXPANSION": 10714,
+    "SINGLE_EXPLICIT": 193194
+  },
+  "uncovered_by_xml_links": {
+    "ANAPHORA": 19400,
+    "COMPOUND_LIST": 14905,
+    "RANGE_EXPANSION": 10688,
+    "SINGLE_EXPLICIT": 87502
+  }
+}

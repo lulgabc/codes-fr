@@ -1,0 +1,17 @@
+[project]
+name = "fr-law-linker"
+version = "0.1.0"
+description = "Macro static linker and legislative CI for French codified law (LEGI)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "legi",
+    "duckdb>=1.1",
+    "polars>=1.0",
+    "lxml>=5.0",
+    "pydantic>=2.0",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+exclude-dependencies = ["hunspell"]
+

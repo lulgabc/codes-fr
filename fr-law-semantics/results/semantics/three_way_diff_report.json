@@ -1,0 +1,465 @@
+{
+  "seed": 20261209,
+  "total_vectors": 10000,
+  "prolog_lean_exact_matches": 10000,
+  "internal_drift_count": 0,
+  "internal_drifts_sample": [],
+  "oracle_status_diff_count": 0,
+  "oracle_status_diffs_sample": [],
+  "oracle_cent_diff_count": 23,
+  "oracle_cent_diff_histogram": {
+    "-1": 23
+  },
+  "oracle_cent_diffs_sample": [
+    {
+      "index": 878,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 10,
+        "calculation_months": 16,
+        "service_months_count": 10,
+        "last_n_months_total_cents": 4597308,
+        "last_3m_regular_cents": 2298654,
+        "last_3m_annual_bonus_cents": 2298654
+      },
+      "dual": {
+        "cents_half_up": 319258,
+        "exact_den": 2,
+        "exact_num": 638515,
+        "reason": "OK",
+        "ref_salary_den": 2,
+        "ref_salary_num": 1915545,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 319257,
+        "raw_euros": 3192.57,
+        "ref_sal_euros": 9577.725
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 879,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 10,
+        "calculation_months": 16,
+        "service_months_count": 10,
+        "last_n_months_total_cents": 6895962,
+        "last_3m_regular_cents": 2298654,
+        "last_3m_annual_bonus_cents": 2298654
+      },
+      "dual": {
+        "cents_half_up": 319258,
+        "exact_den": 2,
+        "exact_num": 638515,
+        "reason": "OK",
+        "ref_salary_den": 2,
+        "ref_salary_num": 1915545,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 319257,
+        "raw_euros": 3192.57,
+        "ref_sal_euros": 9577.725
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 1548,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 161,
+        "calculation_months": 165,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 2212589,
+        "last_3m_regular_cents": 75513,
+        "last_3m_annual_bonus_cents": 2137076
+      },
+      "dual": {
+        "cents_half_up": 762228,
+        "exact_den": 2,
+        "exact_num": 1524455,
+        "reason": "OK",
+        "ref_salary_den": 3,
+        "ref_salary_num": 609782,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 762227,
+        "raw_euros": 7622.27,
+        "ref_sal_euros": 2032.6066666666668
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 1792,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 347,
+        "calculation_months": 348,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 4444380,
+        "last_3m_regular_cents": 0,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 3271558,
+        "exact_den": 2,
+        "exact_num": 6543115,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 370365,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 3271557,
+        "raw_euros": 32715.57,
+        "ref_sal_euros": 3703.65
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 2241,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 148,
+        "calculation_months": 148,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 3263085,
+        "last_3m_regular_cents": 3263085,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 3565223,
+        "exact_den": 2,
+        "exact_num": 7130445,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 1087695,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 3565222,
+        "raw_euros": 35652.22,
+        "ref_sal_euros": 10876.949999999999
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 2242,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 148,
+        "calculation_months": 148,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 6526170,
+        "last_3m_regular_cents": 3263085,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 3565223,
+        "exact_den": 2,
+        "exact_num": 7130445,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 1087695,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 3565222,
+        "raw_euros": 35652.22,
+        "ref_sal_euros": 10876.949999999999
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 2577,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 433,
+        "calculation_months": 435,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 402858,
+        "last_3m_regular_cents": 402834,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 1510628,
+        "exact_den": 2,
+        "exact_num": 3021255,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 134278,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 1510627,
+        "raw_euros": 15106.27,
+        "ref_sal_euros": 1342.78
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 2616,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "FAUTE_SIMPLE",
+        "eligibility_months": 10,
+        "calculation_months": 15,
+        "service_months_count": 10,
+        "last_n_months_total_cents": 240,
+        "last_3m_regular_cents": 0,
+        "last_3m_annual_bonus_cents": 120
+      },
+      "dual": {
+        "cents_half_up": 8,
+        "exact_den": 2,
+        "exact_num": 15,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 24,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 7,
+        "raw_euros": 0.07,
+        "ref_sal_euros": 0.24
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 3014,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 288,
+        "calculation_months": 294,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 150723,
+        "last_3m_regular_cents": 0,
+        "last_3m_annual_bonus_cents": 150723
+      },
+      "dual": {
+        "cents_half_up": 92109,
+        "exact_den": 2,
+        "exact_num": 184217,
+        "reason": "OK",
+        "ref_salary_den": 4,
+        "ref_salary_num": 50241,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 92108,
+        "raw_euros": 921.08,
+        "ref_sal_euros": 125.6025
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 3031,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 11,
+        "calculation_months": 14,
+        "service_months_count": 11,
+        "last_n_months_total_cents": 12114,
+        "last_3m_regular_cents": 11628,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 1131,
+        "exact_den": 2,
+        "exact_num": 2261,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 3876,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 1130,
+        "raw_euros": 11.3,
+        "ref_sal_euros": 38.76
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 3395,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "FAUTE_SIMPLE",
+        "eligibility_months": 404,
+        "calculation_months": 408,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 6140,
+        "last_3m_regular_cents": 0,
+        "last_3m_annual_bonus_cents": 3070
+      },
+      "dual": {
+        "cents_half_up": 5373,
+        "exact_den": 2,
+        "exact_num": 10745,
+        "reason": "OK",
+        "ref_salary_den": 3,
+        "ref_salary_num": 1535,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 5372,
+        "raw_euros": 53.72,
+        "ref_sal_euros": 5.116666666666666
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 3460,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 8,
+        "calculation_months": 9,
+        "service_months_count": 8,
+        "last_n_months_total_cents": 128994,
+        "last_3m_regular_cents": 127978,
+        "last_3m_annual_bonus_cents": 1016
+      },
+      "dual": {
+        "cents_half_up": 8015,
+        "exact_den": 2,
+        "exact_num": 16029,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 42744,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 8014,
+        "raw_euros": 80.14,
+        "ref_sal_euros": 427.44
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 4128,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 12,
+        "calculation_months": 16,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 17500266,
+        "last_3m_regular_cents": 1250133,
+        "last_3m_annual_bonus_cents": 1250133
+      },
+      "dual": {
+        "cents_half_up": 486119,
+        "exact_den": 2,
+        "exact_num": 972237,
+        "reason": "OK",
+        "ref_salary_den": 2,
+        "ref_salary_num": 2916711,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 486118,
+        "raw_euros": 4861.18,
+        "ref_sal_euros": 14583.555
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 4211,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "FAUTE_SIMPLE",
+        "eligibility_months": 240,
+        "calculation_months": 246,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 113181,
+        "last_3m_regular_cents": 0,
+        "last_3m_annual_bonus_cents": 113034
+      },
+      "dual": {
+        "cents_half_up": 56591,
+        "exact_den": 2,
+        "exact_num": 113181,
+        "reason": "OK",
+        "ref_salary_den": 4,
+        "ref_salary_num": 37727,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 56590,
+        "raw_euros": 565.9,
+        "ref_sal_euros": 94.3175
+      },
+      "diff_cents": -1
+    },
+    {
+      "index": 4255,
+      "input": {
+        "contract_type": "CDI",
+        "fault_level": "NONE",
+        "eligibility_months": 223,
+        "calculation_months": 228,
+        "service_months_count": 12,
+        "last_n_months_total_cents": 70347,
+        "last_3m_regular_cents": 70347,
+        "last_3m_annual_bonus_cents": 0
+      },
+      "dual": {
+        "cents_half_up": 128970,
+        "exact_den": 2,
+        "exact_num": 257939,
+        "reason": "OK",
+        "ref_salary_den": 1,
+        "ref_salary_num": 23449,
+        "status": "eligible"
+      },
+      "oracle": {
+        "status": "eligible",
+        "ineligibility": "",
+        "cents_float_round": 128969,
+        "raw_euros": 1289.69,
+        "ref_sal_euros": 234.49
+      },
+      "diff_cents": -1
+    }
+  ]
+}

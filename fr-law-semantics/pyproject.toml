@@ -1,0 +1,10 @@
+[project]
+name = "fr-law-semantics"
+version = "0.1.0"
+description = "Closed-domain formal semantics and three-way differential verification for French law slices"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.1",
+    "hypothesis>=6.0",
+    "pytest>=8.0",
+]

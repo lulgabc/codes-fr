@@ -1,0 +1,21 @@
+{
+  "slice": "L.1226-14 + L.1234-1 + L.1234-5",
+  "seed": 20261209,
+  "total_vectors": 5000,
+  "internal_drift_count": 0,
+  "internal_exact_match_rate": 1.0,
+  "oracle_in_scope_vectors": 2697,
+  "oracle_notice_in_scope_vectors": 3377,
+  "oracle_status_divergences": 0,
+  "oracle_notice_divergences": 0,
+  "oracle_pre_rounding_before_double_count": 766,
+  "oracle_pre_rounding_plus_float_count": 9,
+  "oracle_model_bug_count": 0,
+  "oracle_cent_diff_histogram": {
+    "-1": 406,
+    "1": 369
+  },
+  "sample_status_diffs": [],
+  "sample_model_bugs": [],
+  "sample_internal_drifts": []
+}

@@ -1,0 +1,137 @@
+{
+  "slice_id": "CODE_DU_TRAVAIL_L1226_14_L1234_1_L1234_5",
+  "code_cid": "LEGITEXT000006072050",
+  "code_titre": "Code du travail",
+  "t0_date": "2026-11-08",
+  "scope_exclusions": [
+    {
+      "article_ref": "L. 5213-9",
+      "reason": "Disabled-worker notice doubling excluded (orthogonal statutory status; reflected by setting travailleur handicapé = non in Publicodes)."
+    },
+    {
+      "article_ref": "Convention collective / usages",
+      "reason": "Collective bargaining notice schedules excluded; formalization targets statutory Code du travail floor only."
+    },
+    {
+      "article_ref": "L. 1226-15",
+      "reason": "Sanction damages for unlawful dismissal without genuine redeployment attempt excluded."
+    }
+  ],
+  "articles": [
+    {
+      "legi_id": "LEGIARTI000006900981",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006900981",
+      "raw_num": "L1226-14",
+      "norm_level": "L",
+      "canon_num": "1226-14",
+      "etat": "VIGUEUR",
+      "date_debut": "2008-05-01",
+      "date_fin": "2999-01-01",
+      "contenu_text": "La rupture du contrat de travail dans les cas prévus au deuxième alinéa de l'article L. 1226-12 ouvre droit, pour le salarié, à une indemnité compensatrice d'un montant égal à celui de l'indemnité compensatrice de préavis prévue à l'article L. 1234-5 ainsi qu'à une indemnité spéciale de licenciement qui, sauf dispositions conventionnelles plus favorables, est égale au double de l'indemnité prévue par l'article L. 1234-9. Toutefois, ces indemnités ne sont pas dues par l'employeur qui établit que le refus par le salarié du reclassement qui lui est proposé est abusif. Les dispositions du présent article ne se cumulent pas avec les avantages de même nature prévus par des dispositions conventionnelles ou contractuelles en vigueur au 7 janvier 1981 et destinés à compenser le préjudice résultant de la perte de l'emploi consécutive à l'accident du travail ou à la maladie professionnelle."
+    },
+    {
+      "legi_id": "LEGIARTI000006901112",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
+      "raw_num": "L1234-1",
+      "norm_level": "L",
+      "canon_num": "1234-1",
+      "etat": "VIGUEUR",
+      "date_debut": "2008-05-01",
+      "date_fin": "2999-01-01",
+      "contenu_text": "Lorsque le licenciement n'est pas motivé par une faute grave, le salarié a droit : 1° S'il justifie chez le même employeur d'une ancienneté de services continus inférieure à six mois, à un préavis dont la durée est déterminée par la loi, la convention ou l'accord collectif de travail ou, à défaut, par les usages pratiqués dans la localité et la profession ; 2° S'il justifie chez le même employeur d'une ancienneté de services continus comprise entre six mois et moins de deux ans, à un préavis d'un mois ; 3° S'il justifie chez le même employeur d'une ancienneté de services continus d'au moins deux ans, à un préavis de deux mois. Toutefois, les dispositions des 2° et 3° ne sont applicables que si la loi, la convention ou l'accord collectif de travail, le contrat de travail ou les usages ne prévoient pas un préavis ou une condition d'ancienneté de services plus favorable pour le salarié."
+    },
+    {
+      "legi_id": "LEGIARTI000006901118",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901118",
+      "raw_num": "L1234-5",
+      "norm_level": "L",
+      "canon_num": "1234-5",
+      "etat": "VIGUEUR",
+      "date_debut": "2008-05-01",
+      "date_fin": "2999-01-01",
+      "contenu_text": "Lorsque le salarié n'exécute pas le préavis, il a droit, sauf s'il a commis une faute grave, à une indemnité compensatrice. L'inexécution du préavis, notamment en cas de dispense par l'employeur, n'entraîne aucune diminution des salaires et avantages que le salarié aurait perçus s'il avait accompli son travail jusqu'à l'expiration du préavis, indemnité de congés payés comprise. L'indemnité compensatrice de préavis se cumule avec l'indemnité de licenciement et avec l'indemnité prévue à l'article L. 1235-2."
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "INAPT_CDI_DOUBLE",
+      "legi_id": "LEGIARTI000006900981",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006900981",
+      "article_ref": "L. 1226-14 al. 1",
+      "char_start": 260,
+      "char_end": 424,
+      "quote": "à une indemnité spéciale de licenciement qui, sauf dispositions conventionnelles plus favorables, est égale au double de l'indemnité prévue par l'article L. 1234-9.",
+      "formal_interpretation": "Special occupational-inaptitude severance equals 2x L.1234-9 calculation without the 8-month eligibility cliff."
+    },
+    {
+      "rule_id": "EXEMPT_ABUSIVE_REFUSAL",
+      "legi_id": "LEGIARTI000006900981",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006900981",
+      "article_ref": "L. 1226-14 al. 1",
+      "char_start": 425,
+      "char_end": 571,
+      "quote": "Toutefois, ces indemnités ne sont pas dues par l'employeur qui établit que le refus par le salarié du reclassement qui lui est proposé est abusif.",
+      "formal_interpretation": "Defeasible override: abusive refusal of redeployment bars both special double severance and notice indemnity."
+    },
+    {
+      "rule_id": "INAPT_NOTICE_EQUIV",
+      "legi_id": "LEGIARTI000006900981",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006900981",
+      "article_ref": "L. 1226-14 al. 1",
+      "char_start": 126,
+      "char_end": 250,
+      "quote": "à une indemnité compensatrice d'un montant égal à celui de l'indemnité compensatrice de préavis prévue à l'article L. 1234-5",
+      "formal_interpretation": "Non-abusive occupational-inaptitude dismissal entitles CDI employee to notice-equivalent indemnity matching L.1234-5."
+    },
+    {
+      "rule_id": "NOTICE_EXEMPT_FAUTE_GRAVE",
+      "legi_id": "LEGIARTI000006901112",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
+      "article_ref": "L. 1234-1 al. 1",
+      "char_start": 0,
+      "char_end": 82,
+      "quote": "Lorsque le licenciement n'est pas motivé par une faute grave, le salarié a droit :",
+      "formal_interpretation": "Faute grave (and faute lourde a fortiori) overrides ordinary statutory notice under L.1234-1."
+    },
+    {
+      "rule_id": "NOTICE_LT_6M",
+      "legi_id": "LEGIARTI000006901112",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
+      "article_ref": "L. 1234-1 1°",
+      "char_start": 83,
+      "char_end": 359,
+      "quote": "1° S'il justifie chez le même employeur d'une ancienneté de services continus inférieure à six mois, à un préavis dont la durée est déterminée par la loi, la convention ou l'accord collectif de travail ou, à défaut, par les usages pratiqués dans la localité et la profession ;",
+      "formal_interpretation": "Under 6 months seniority: 0 months uniform statutory minimum (falls back to convention/usage)."
+    },
+    {
+      "rule_id": "NOTICE_6M_TO_23M",
+      "legi_id": "LEGIARTI000006901112",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
+      "article_ref": "L. 1234-1 2°",
+      "char_start": 360,
+      "char_end": 508,
+      "quote": "2° S'il justifie chez le même employeur d'une ancienneté de services continus comprise entre six mois et moins de deux ans, à un préavis d'un mois ;",
+      "formal_interpretation": "Between 6 months (inclusive) and 24 months (exclusive): 1 month statutory notice."
+    },
+    {
+      "rule_id": "NOTICE_GE_24M",
+      "legi_id": "LEGIARTI000006901112",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901112",
+      "article_ref": "L. 1234-1 3°",
+      "char_start": 509,
+      "char_end": 634,
+      "quote": "3° S'il justifie chez le même employeur d'une ancienneté de services continus d'au moins deux ans, à un préavis de deux mois.",
+      "formal_interpretation": "24 months or more continuous seniority: 2 months statutory notice."
+    },
+    {
+      "rule_id": "NOTICE_COMPENSATION_RULE",
+      "legi_id": "LEGIARTI000006901118",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006901118",
+      "article_ref": "L. 1234-5 al. 1 & 3",
+      "char_start": 381,
+      "char_end": 460,
+      "quote": "L'indemnité compensatrice de préavis se cumule avec l'indemnité de licenciement",
+      "formal_interpretation": "Unworked notice indemnity stacks cumulatively with severance pay unless faute grave."
+    }
+  ]
+}

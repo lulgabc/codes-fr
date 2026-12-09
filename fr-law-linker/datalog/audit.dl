@@ -1,0 +1,232 @@
+// Soufflé Datalog macro static audit for French codified law (T0 snapshot).
+
+.decl active_article(
+    legi_id: symbol,
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    etat: symbol,
+    is_overseas_table: symbol
+)
+.input active_article
+
+.decl known_article(
+    legi_id: symbol,
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol,
+    etat: symbol
+)
+.input known_article
+
+.decl code_family(
+    code_cid: symbol,
+    parent_code_cid: symbol,
+    titre: symbol
+)
+.input code_family
+
+.decl external_entity(
+    entity_id: symbol,
+    source_scope: symbol
+)
+.input external_entity
+
+.decl citation_link(
+    src_id: symbol,
+    dst_id: symbol,
+    dst_cid: symbol,
+    in_table: symbol,
+    target_scope: symbol,
+    dst_titre: symbol
+)
+.input citation_link
+
+.decl blame_edge(
+    article_id: symbol,
+    modifier_id: symbol,
+    rel_type: symbol,
+    modifier_scope: symbol,
+    modifier_titre: symbol
+)
+.input blame_edge
+
+// 1. Internal dangling article references (split prose vs table via in_table)
+.decl internal_dangling(
+    src_id: symbol,
+    src_code_cid: symbol,
+    dst_id: symbol,
+    dst_cid: symbol,
+    in_table: symbol,
+    is_overseas_table: symbol,
+    dst_titre: symbol
+)
+.output internal_dangling
+
+internal_dangling(src_id, src_code_cid, dst_id, dst_cid, in_table, is_overseas_table, dst_titre) :-
+    active_article(src_id, src_code_cid, _, _, _, _, is_overseas_table),
+    citation_link(src_id, dst_id, dst_cid, in_table, target_scope, dst_titre),
+    (target_scope = "INTERNAL_SAME_FAMILY" ; target_scope = "INTERNAL_OTHER_CODE"),
+    (match("LEGIARTI.*", dst_id) ; match("JORFARTI.*", dst_id)),
+    !known_article(dst_id, _, _, _, _, _).
+
+// 2. Active articles citing abrogated or expired targets (zombie citations)
+.decl abrogated_targets(
+    src_id: symbol,
+    src_code_cid: symbol,
+    dst_id: symbol,
+    dst_code_cid: symbol,
+    dst_etat: symbol,
+    in_table: symbol,
+    is_overseas_table: symbol,
+    dst_titre: symbol
+)
+.output abrogated_targets
+
+abrogated_targets(src_id, src_code_cid, dst_id, dst_code_cid, dst_etat, in_table, is_overseas_table, dst_titre) :-
+    active_article(src_id, src_code_cid, _, _, _, _, is_overseas_table),
+    citation_link(src_id, dst_id, _, in_table, _, dst_titre),
+    known_article(dst_id, dst_code_cid, _, _, _, dst_etat),
+    (dst_etat = "ABROGE" ; dst_etat = "PERIME").
+
+// 3. Statutory hierarchy debt
+.decl reg_level(lvl: symbol)
+reg_level("R").
+reg_level("R*").
+reg_level("D").
+reg_level("A").
+
+.decl stat_level(lvl: symbol)
+stat_level("L").
+stat_level("LO").
+
+.decl hierarchy_debt(
+    debt_kind: symbol,
+    src_id: symbol,
+    src_code_cid: symbol,
+    src_level: symbol,
+    dst_id: symbol,
+    dst_code_cid: symbol,
+    dst_level: symbol,
+    dst_etat: symbol,
+    in_table: symbol
+)
+.output hierarchy_debt
+
+hierarchy_debt("REG_CITES_ABROGATED_STATUTE", src_id, src_code_cid, src_level, dst_id, dst_code_cid, dst_level, dst_etat, in_table) :-
+    active_article(src_id, src_code_cid, _, src_level, _, _, _),
+    reg_level(src_level),
+    citation_link(src_id, dst_id, _, in_table, _, _),
+    known_article(dst_id, dst_code_cid, _, dst_level, _, dst_etat),
+    stat_level(dst_level),
+    (dst_etat = "ABROGE" ; dst_etat = "PERIME").
+
+hierarchy_debt("STATUTE_CITES_LOWER_REG", src_id, src_code_cid, src_level, dst_id, dst_code_cid, dst_level, dst_etat, in_table) :-
+    active_article(src_id, src_code_cid, _, src_level, _, _, _),
+    stat_level(src_level),
+    citation_link(src_id, dst_id, _, in_table, _, _),
+    known_article(dst_id, dst_code_cid, _, dst_level, _, dst_etat),
+    reg_level(dst_level).
+
+// 4. External references missing from LEGI external_index (preserving UNCONSOLIDATED_JORF label)
+.decl external_missing(
+    src_id: symbol,
+    src_code_cid: symbol,
+    dst_id: symbol,
+    dst_cid: symbol,
+    target_scope: symbol,
+    in_table: symbol,
+    dst_titre: symbol
+)
+.output external_missing
+
+external_missing(src_id, src_code_cid, dst_id, dst_cid, target_scope, in_table, dst_titre) :-
+    active_article(src_id, src_code_cid, _, _, _, _, _),
+    citation_link(src_id, dst_id, dst_cid, in_table, target_scope, dst_titre),
+    target_scope != "INTERNAL_SAME_FAMILY",
+    target_scope != "INTERNAL_OTHER_CODE",
+    target_scope != "EXTERNAL_IN_LEGI",
+    !external_entity(dst_cid, _),
+    !external_entity(dst_id, _),
+    !known_article(dst_id, _, _, _, _, _).
+
+// 5. Mutual citation cycles (SCCs over active-to-active citation graph with dead-end pruning)
+.decl active_id(id: symbol)
+active_id(id) :- active_article(id, _, _, _, _, _, _).
+
+.decl cite_edge(x: symbol, y: symbol)
+cite_edge(x, y) :-
+    citation_link(x, y, _, _, _, _),
+    x != y,
+    active_id(x),
+    active_id(y).
+
+.decl core1(x: symbol, y: symbol)
+core1(x, y) :-
+    cite_edge(x, y),
+    cite_edge(_, x),
+    cite_edge(y, _).
+
+.decl core2(x: symbol, y: symbol)
+core2(x, y) :-
+    core1(x, y),
+    core1(_, x),
+    core1(y, _).
+
+.decl core3(x: symbol, y: symbol)
+core3(x, y) :-
+    core2(x, y),
+    core2(_, x),
+    core2(y, _).
+
+.decl reach(x: symbol, y: symbol)
+reach(x, y) :- core3(x, y).
+reach(x, z) :- reach(x, y), core3(y, z).
+
+.decl same_scc(x: symbol, y: symbol)
+same_scc(x, y) :- reach(x, y), reach(y, x).
+
+.decl in_cycle(x: symbol)
+in_cycle(x) :- same_scc(x, y), x != y.
+
+.decl citation_cycles(
+    scc_id: symbol,
+    legi_id: symbol,
+    code_cid: symbol,
+    norm_level: symbol,
+    canon_num: symbol
+)
+.output citation_cycles
+
+.decl scc_member_ord(x: symbol, oy: number)
+scc_member_ord(x, ord(y)) :-
+    in_cycle(x),
+    same_scc(x, y).
+
+citation_cycles(cat("SCC_", to_string(min_ord)), legi_id, code_cid, norm_level, canon_num) :-
+    in_cycle(legi_id),
+    active_article(legi_id, code_cid, _, norm_level, canon_num, _, _),
+    min_ord = min oy : { scc_member_ord(legi_id, oy) }.
+
+// 6. Fault blame provenance back to modifying/creating text
+.decl fault_blame(
+    fault_kind: symbol,
+    src_id: symbol,
+    src_code_cid: symbol,
+    dst_id: symbol,
+    modifier_id: symbol,
+    rel_type: symbol,
+    modifier_scope: symbol,
+    modifier_titre: symbol
+)
+.output fault_blame
+
+fault_blame("INTERNAL_DANGLING", src_id, src_code_cid, dst_id, modifier_id, rel_type, modifier_scope, modifier_titre) :-
+    internal_dangling(src_id, src_code_cid, dst_id, _, _, _, _),
+    blame_edge(src_id, modifier_id, rel_type, modifier_scope, modifier_titre).
+
+fault_blame("ABROGATED_TARGET", src_id, src_code_cid, dst_id, modifier_id, rel_type, modifier_scope, modifier_titre) :-
+    abrogated_targets(src_id, src_code_cid, dst_id, _, _, _, _, _),
+    blame_edge(src_id, modifier_id, rel_type, modifier_scope, modifier_titre).
