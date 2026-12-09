@@ -6,23 +6,134 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from functools import partial
+import html
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import sqlite3
 import subprocess
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+LINKER_DATA_DIR = ROOT_DIR / "fr-law-linker" / "data"
+DUCKDB_PATH = LINKER_DATA_DIR / "snapshot.duckdb"
+SQLITE_PATH = LINKER_DATA_DIR / "legi_raw.sqlite"
 SEMANTICS_DIR = ROOT_DIR / "fr-law-semantics"
 
 VALID_CONTRACTS = {"CDI", "CDD"}
 VALID_FAULTS = {"NONE", "FAUTE_SIMPLE", "FAUTE_GRAVE", "FAUTE_LOURDE"}
+_LEGIARTI_RE = re.compile(r"^LEGIARTI\d{12}$")
+_BLOCK_BREAK_RE = re.compile(r"</?(?:p|br|div|li|tr)\b[^>]*>", re.IGNORECASE)
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _clean_legi_xml(raw_xml: str | None) -> str:
+    if not raw_xml:
+        return ""
+    text = _BLOCK_BREAK_RE.sub("\n", raw_xml)
+    text = _TAG_RE.sub("", text)
+    text = html.unescape(text)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
+    return "\n\n".join(ln for ln in lines if ln)
+
+
+def lookup_article(legi_id: str) -> dict[str, Any] | None:
+    """Resolve full French statutory article text strictly read-only from local corpus DBs or bundled JSON."""
+    if not _LEGIARTI_RE.fullmatch(legi_id):
+        raise ValueError(f"Invalid LEGIARTI identifier: {legi_id!r}")
+
+    legifrance_url = f"https://www.legifrance.gouv.fr/codes/article_lc/{legi_id}"
+
+    # 1. T0 consolidated snapshot (256/258 dashboard-linked articles)
+    if DUCKDB_PATH.exists():
+        try:
+            import duckdb
+
+            conn = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+            try:
+                row = conn.execute(
+                    """
+                    SELECT a.legi_id, COALESCE(c.titre, a.code_cid), a.raw_num, a.etat,
+                           a.date_debut, a.date_fin, a.contenu_text
+                    FROM articles a
+                    LEFT JOIN codes c ON a.code_cid = c.code_cid
+                    WHERE a.legi_id = ?
+                    LIMIT 1
+                    """,
+                    [legi_id],
+                ).fetchone()
+            finally:
+                conn.close()
+            if row:
+                return {
+                    "legi_id": row[0],
+                    "code_titre": row[1] or "",
+                    "raw_num": row[2] or "",
+                    "etat": row[3] or "",
+                    "date_debut": row[4] or "",
+                    "date_fin": row[5] or "",
+                    "contenu_text": (row[6] or "").strip(),
+                    "source": "snapshot.duckdb",
+                    "legifrance_url": legifrance_url,
+                }
+        except ImportError:
+            pass
+
+    # 2. Raw DILA LEGI SQLite archive (recovers historical 2008 articles such as L.1234-9/R.1234-2 pre-2017)
+    if SQLITE_PATH.exists():
+        sconn = sqlite3.connect(f"file:{SQLITE_PATH}?mode=ro", uri=True)
+        try:
+            row = sconn.execute(
+                """
+                SELECT id, num, etat, date_debut, date_fin, bloc_textuel, dossier
+                FROM articles
+                WHERE id = ?
+                LIMIT 1
+                """,
+                (legi_id,),
+            ).fetchone()
+        finally:
+            sconn.close()
+        if row:
+            return {
+                "legi_id": row[0],
+                "code_titre": row[6] or "Code du travail",
+                "raw_num": row[1] or "",
+                "etat": row[2] or "",
+                "date_debut": row[3] or "",
+                "date_fin": row[4] or "",
+                "contenu_text": _clean_legi_xml(row[5]),
+                "source": "legi_raw.sqlite",
+                "legifrance_url": legifrance_url,
+            }
+
+    # 3. Bundled fallback from data.json (for minimal CI runners without heavy DBs)
+    data_path = STATIC_DIR / "data.json"
+    if data_path.exists():
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        wb = data.get("workspace_b", {})
+        for art in [*wb.get("slice1_articles", []), *wb.get("slice2_articles", [])]:
+            if art.get("legi_id") == legi_id:
+                return {
+                    "legi_id": legi_id,
+                    "code_titre": "Code du travail",
+                    "raw_num": art.get("raw_num", ""),
+                    "etat": art.get("etat", "VIGUEUR"),
+                    "date_debut": art.get("date_debut", ""),
+                    "date_fin": "2999-01-01",
+                    "contenu_text": art.get("excerpt", ""),
+                    "source": "data.json",
+                    "legifrance_url": legifrance_url,
+                }
+    return None
 
 
 def _build_exec_env() -> dict[str, str]:
@@ -63,8 +174,6 @@ def _compute_pre2017_severance(vec: dict[str, Any]) -> dict[str, Any]:
     ref_sal = max(avg_n, avg_3)
 
     m = vec["calculation_months"]
-    # Pre-2017 R.1234-2 (LEGIARTI000019225838): 1/5 month per year (1/60 per month),
-    # plus an extra 2/15 month per year beyond 10 years (2/180 = 1/90 per month over 120).
     factor = Fraction(m, 60) + Fraction(max(0, m - 120), 90)
     amount = ref_sal * factor
     return {
@@ -245,6 +354,10 @@ def check_engines_available() -> dict[str, bool]:
     }
 
 
+class _DashboardHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 class DashboardHandler(SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
         return
@@ -266,20 +379,36 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         return json.loads(raw.decode("utf-8"))
 
     def do_GET(self) -> None:
-        if self.path == "/api/health":
+        path = urlparse(self.path).path
+        if path == "/api/health":
             self._send_json(HTTPStatus.OK, {"status": "ok", "engines": check_engines_available()})
             return
-        if self.path == "/" or self.path == "":
+        if path.startswith("/api/article/"):
+            legi_id = path.removeprefix("/api/article/").strip("/")
+            try:
+                article = lookup_article(legi_id)
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+            if article is None:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Article not found locally: {legi_id}"})
+                return
+            self._send_json(HTTPStatus.OK, article)
+            return
+        if path == "/" or path == "":
             self.path = "/index.html"
+        else:
+            self.path = path
         super().do_GET()
 
     def do_POST(self) -> None:
-        if self.path not in ("/api/eval-severance", "/api/eval-inaptitude"):
-            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {self.path}"})
+        path = urlparse(self.path).path
+        if path not in ("/api/eval-severance", "/api/eval-inaptitude"):
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"})
             return
         try:
             payload = self._read_json_body()
-            if self.path == "/api/eval-severance":
+            if path == "/api/eval-severance":
                 vec = validate_case_payload(payload, include_abusive=False)
                 out = evaluate_three_way_severance(vec)
             else:
@@ -294,7 +423,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
 def create_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
     handler = partial(DashboardHandler, directory=str(STATIC_DIR))
-    return ThreadingHTTPServer((host, port), handler)
+    return _DashboardHTTPServer((host, port), handler)
 
 
 def main() -> None:

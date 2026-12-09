@@ -1,16 +1,15 @@
-"""End-to-end automated tests for the Codes-FR dashboard data & live 3-engine API."""
+"""End-to-end automated tests for the Codes-FR dashboard data, offline article inspector, & 3-engine API."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import threading
 import urllib.error
 import urllib.request
 
 import pytest
 
-from dashboard.server import STATIC_DIR, create_server
+from dashboard.server import SQLITE_PATH, STATIC_DIR, create_server
 
 
 @pytest.fixture(scope="module")
@@ -71,20 +70,39 @@ def test_prebuilt_data_snapshot_integrity() -> None:
 
 
 def test_static_pages_and_health(live_server: str) -> None:
-    with _http_open(f"{live_server}/", timeout=5) as resp:
+    with _http_open(f"{live_server}/?test=1", timeout=5) as resp:
         assert resp.status == 200
         html = resp.read().decode("utf-8")
         assert 'role="tablist"' in html
+        assert 'id="article-dialog"' in html
         assert "Codes-FR" in html
 
-    status, health = _http_json(f"{live_server}/api/health")
+    status, health = _http_json(f"{live_server}/api/health?v=1")
     assert status == 200
     assert health["status"] == "ok"
     assert health["engines"] == {"prolog": True, "lean": True, "publicodes": True}
 
 
+def test_article_lookup_endpoints(live_server: str) -> None:
+    # Active article (served from snapshot.duckdb locally or data.json fallback in CI)
+    status, art = _http_json(f"{live_server}/api/article/LEGIARTI000035644154")
+    assert status == 200
+    assert art["legi_id"] == "LEGIARTI000035644154"
+    assert "indemnité de licenciement" in art["contenu_text"].lower()
+
+    # Historical 2008 article recovered from raw SQLite when DB exists locally
+    if SQLITE_PATH.exists():
+        status_hist, art_hist = _http_json(f"{live_server}/api/article/LEGIARTI000019071120")
+        assert status_hist == 200
+        assert art_hist["source"] == "legi_raw.sqlite"
+        assert "année d'ancienneté" in art_hist["contenu_text"].lower()
+
+    status_bad, err_bad = _http_json(f"{live_server}/api/article/BAD_ID")
+    assert status_bad == 400
+    assert "error" in err_bad
+
+
 def test_live_severance_api_ieee754_witness(live_server: str) -> None:
-    # Known IEEE-754 .5-cent midpoint witness from three_way_diff_report.json index 878
     payload = {
         "contract_type": "CDI",
         "fault_level": "NONE",
@@ -106,7 +124,6 @@ def test_live_severance_api_ieee754_witness(live_server: str) -> None:
 
 
 def test_live_inaptitude_api_prerounding_witness(live_server: str) -> None:
-    # Known L. 1226-14 pre-rounding artifact: 121m @ 3,000 EUR/mo
     payload = {
         "contract_type": "CDI",
         "fault_level": "NONE",

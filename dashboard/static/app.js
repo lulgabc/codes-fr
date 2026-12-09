@@ -3,6 +3,10 @@ const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "bas
 let appData = null;
 let currentBillScope = "full52";
 let currentLabMode = "slice1";
+let evalSeq = 0;
+let selectTabFn = null;
+let syncFieldAriaFn = null;
+let activeDialogLegiId = "";
 
 const PRESETS = {
   cliff7: {
@@ -104,6 +108,117 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+function articleBtn(legiId, labelText, extraClass = "") {
+  return el("button", {
+    type: "button",
+    className: extraClass ? `article-btn ${extraClass}` : "article-btn",
+    "data-legi-id": legiId,
+    text: labelText || legiId,
+  });
+}
+
+function renderHintWithArticleLinks(hintText) {
+  const container = el("div", { className: "hint" });
+  const parts = String(hintText).split(/(LEGIARTI\d{12}|https:\/\/www\.legifrance\.gouv\.fr\/codes\/article_lc\/LEGIARTI\d{12})/g);
+  for (const part of parts) {
+    if (!part) continue;
+    const m = part.match(/LEGIARTI\d{12}/);
+    if (m && (part.startsWith("LEGIARTI") || part.startsWith("https://"))) {
+      container.appendChild(articleBtn(m[0], m[0], "mono"));
+    } else {
+      container.appendChild(document.createTextNode(part));
+    }
+  }
+  return container;
+}
+
+function updateEmptyRow(tbody, colSpan, message) {
+  const existing = tbody.querySelector("tr[data-empty-row='true']");
+  if (existing) existing.remove();
+  const visible = [...tbody.rows].filter((r) => !r.hidden);
+  if (visible.length === 0) {
+    tbody.appendChild(
+      el("tr", { "data-empty-row": "true" }, [
+        el("td", { colspan: String(colSpan), className: "empty-row", text: message }),
+      ])
+    );
+  }
+}
+
+/* ---------- Article Inspector Modal (per modern-web-guidance `light-dismiss-a-dialog`) ---------- */
+function setupArticleDialog() {
+  const dialog = document.getElementById("article-dialog");
+  const titleEl = document.getElementById("article-dialog-title");
+  const metaEl = document.getElementById("article-dialog-meta");
+  const bodyEl = document.getElementById("article-dialog-body");
+  const extLink = document.getElementById("article-ext-link");
+  const copyBtn = document.getElementById("article-copy-id");
+
+  // Fallback for browsers without declarative <dialog closedby="any"> support (e.g. Safari)
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!isDialogContent) dialog.close();
+    });
+  }
+
+  copyBtn.addEventListener("click", async () => {
+    if (!activeDialogLegiId) return;
+    try {
+      await navigator.clipboard.writeText(activeDialogLegiId);
+      copyBtn.textContent = `Copied ${activeDialogLegiId}`;
+      setTimeout(() => { copyBtn.textContent = "Copy LEGIARTI ID"; }, 1800);
+    } catch {
+      copyBtn.textContent = activeDialogLegiId;
+    }
+  });
+
+  async function openArticleModal(legiId, labelHint) {
+    activeDialogLegiId = legiId;
+    titleEl.textContent = labelHint && labelHint !== legiId ? `${labelHint} (${legiId})` : legiId;
+    metaEl.replaceChildren(el("span", { className: "mono", text: "Loading from local DILA LEGI corpus..." }));
+    bodyEl.textContent = "Loading verbatim article text...";
+    extLink.href = `https://www.legifrance.gouv.fr/codes/article_lc/${legiId}`;
+    copyBtn.textContent = "Copy LEGIARTI ID";
+
+    if (!dialog.open) dialog.showModal();
+
+    try {
+      const resp = await fetch(`/api/article/${encodeURIComponent(legiId)}`);
+      const data = await resp.json();
+      if (!resp.ok) {
+        metaEl.replaceChildren(el("span", { className: "status-chip bad", text: `HTTP ${resp.status}` }));
+        bodyEl.textContent = data.error || `Article ${legiId} not found in local snapshot.`;
+        return;
+      }
+      const headerLabel = data.raw_num ? `${data.code_titre} — art. ${data.raw_num}` : data.code_titre || legiId;
+      titleEl.textContent = `${headerLabel} (${data.legi_id})`;
+      metaEl.replaceChildren(
+        el("span", { className: `status-chip ${data.etat === "VIGUEUR" ? "ok" : "warn"}`, text: data.etat || "UNKNOWN" }),
+        el("span", { className: "mono", text: `Validity: ${data.date_debut || "?"} .. ${data.date_fin || "?"}` }),
+        el("span", { className: "mono", text: `Local source: ${data.source}` })
+      );
+      bodyEl.textContent = data.contenu_text || "(No plain text available for this record.)";
+      extLink.href = data.legifrance_url || extLink.href;
+    } catch (err) {
+      metaEl.replaceChildren(el("span", { className: "status-chip bad", text: "Fetch error" }));
+      bodyEl.textContent = `Unable to load article ${legiId}: ${err}`;
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest?.("[data-legi-id]");
+    if (!trigger) return;
+    openArticleModal(trigger.dataset.legiId, trigger.textContent.trim());
+  });
+}
+
 /* ---------- Tabs (per modern-web-guidance `tabs`) ---------- */
 function setupTabs() {
   const tablist = document.querySelector('[role="tablist"]');
@@ -140,7 +255,6 @@ function setupTabs() {
     }
   }
 
-  // Fallback keyboard roving tabindex when native focusgroup is unsupported
   if (!hasNativeFocusgroup) {
     tablist.addEventListener("keydown", (event) => {
       const idx = tabs.indexOf(document.activeElement);
@@ -157,12 +271,13 @@ function setupTabs() {
     });
   }
 
-  // Sync tab selection when find-in-page reveals a hidden="until-found" panel
   panels.forEach((panel, i) => {
     panel.addEventListener("beforematch", () => {
       selectTab(tabs[i]);
     });
   });
+
+  selectTabFn = selectTab;
 }
 
 /* ---------- Sortable Tables (per modern-web-guidance `sortable-table`) ---------- */
@@ -188,7 +303,7 @@ function setupSortableTable(tableId, statusId) {
     const colIndex = th.cellIndex;
     const type = th.dataset.type || "text";
     const factor = direction === "ascending" ? 1 : -1;
-    const rows = [...tbody.rows];
+    const rows = [...tbody.rows].filter((r) => r.dataset.emptyRow !== "true");
 
     const keyed = rows.map((row) => {
       const cell = row.cells[colIndex];
@@ -330,24 +445,25 @@ function renderPanelMacro(wa) {
 
   const tbody = document.getElementById("codes-tbody");
   tbody.replaceChildren(
-    ...wa.datalog.codes.map((c) => {
-      const tr = el("tr", { "data-search": `${c.titre} ${c.code_cid}`.toLowerCase() }, [
+    ...wa.datalog.codes.map((c) =>
+      el("tr", { "data-search": `${c.titre} ${c.code_cid}`.toLowerCase() }, [
         el("th", { scope: "row", text: c.titre }),
         el("td", { className: "num", "data-value": c.active_articles, text: fmtInt(c.active_articles) }),
         el("td", { className: "num", "data-value": c.internal_dangling, text: fmtInt(c.internal_dangling) }),
         el("td", { className: "num", "data-value": c.abrogated_targets, text: fmtInt(c.abrogated_targets) }),
         el("td", { className: "num", "data-value": c.hierarchy_debt, text: fmtInt(c.hierarchy_debt) }),
         el("td", { className: "num", "data-value": c.dangling_per_1k, text: c.dangling_per_1k.toFixed(1) }),
-      ]);
-      return tr;
-    })
+      ])
+    )
   );
 
   document.getElementById("code-filter").addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();
     for (const row of tbody.rows) {
+      if (row.dataset.emptyRow === "true") continue;
       row.hidden = q !== "" && !row.dataset.search.includes(q);
     }
+    updateEmptyRow(tbody, 6, "No codes match your search query.");
   });
 
   const sccBody = document.getElementById("scc-tbody");
@@ -355,15 +471,12 @@ function renderPanelMacro(wa) {
     const rows = wa.datalog.sccs.filter((s) => !crossOnly || s.cross_code);
     sccBody.replaceChildren(
       ...rows.map((s) => {
-        const links = s.nodes.map((n, i) => {
-          const a = el("a", {
-            href: n.legi_url,
-            target: "_blank",
-            rel: "noopener",
-            text: `${n.norm_level} ${n.canon_num}`,
-          });
-          return el("span", {}, [i > 0 ? ", " : "", a]);
-        });
+        const links = s.nodes.map((n, i) =>
+          el("span", {}, [
+            i > 0 ? ", " : "",
+            articleBtn(n.legi_id, `${n.norm_level} ${n.canon_num}`),
+          ])
+        );
         return el("tr", {}, [
           el("th", { scope: "row", className: "mono", text: s.scc_id }),
           el("td", { className: "num", text: String(s.size) }),
@@ -411,20 +524,40 @@ function renderBillReport(report) {
         item.op_type === "InsertArticle"
           ? `${item.code}: after ${item.after_article} -> new ${item.new_article}`
           : `${item.code}: ${item.article}`;
-      const url = item.url || item.anchor_url;
+      const legiId = item.legi_id || item.anchor_legi_id;
       const chipCls = item.status.includes("NOT_FOUND") ? "bad" : "ok";
       const statusCell = el("td", {}, [
         el("span", { className: `status-chip ${chipCls}`, text: item.status }),
-        url ? " " : "",
-        url ? el("a", { href: url, target: "_blank", rel: "noopener", className: "mono", text: item.legi_id || item.anchor_legi_id }) : "",
-        item.diagnostic_hint ? el("div", { className: "hint", text: item.diagnostic_hint }) : null,
+        legiId ? " " : "",
+        legiId ? articleBtn(legiId, legiId, "mono") : "",
+        item.diagnostic_hint ? renderHintWithArticleLinks(item.diagnostic_hint) : null,
       ]);
-      return el("tr", { "data-search": `${item.op_id} ${item.clause_ref} ${targetTxt} ${item.status}`.toLowerCase() }, [
+      return el("tr", { "data-search": `${item.op_id} ${item.clause_ref} ${targetTxt} ${item.status} ${item.diagnostic_hint || ""}`.toLowerCase() }, [
         el("th", { scope: "row", className: "mono", text: item.op_id }),
         el("td", { text: item.clause_ref }),
         el("td", { className: "mono", text: item.op_type }),
         el("td", { text: targetTxt }),
         statusCell,
+      ]);
+    })
+  );
+
+  document.getElementById("ci-l2-count").textContent = `${l2.total_internal_citations} internal citations`;
+  const l2Body = document.getElementById("ci-l2-tbody");
+  l2Body.replaceChildren(
+    ...l2.items.map((item) => {
+      const chipCls = item.status === "VALID_ACTIVE" ? "ok" : "bad";
+      const targetCode = `${item.target_code} ${item.target_article}`;
+      return el("tr", { "data-search": `${item.op_id} ${item.source_article} ${targetCode} ${item.raw_match} ${item.status}`.toLowerCase() }, [
+        el("th", { scope: "row", className: "mono", text: item.op_id }),
+        el("td", { text: item.source_article }),
+        el("td", { text: targetCode }),
+        el("td", { className: "mono", text: item.raw_match }),
+        el("td", {}, [
+          el("span", { className: `status-chip ${chipCls}`, text: item.status }),
+          item.resolved_legi_id ? " " : "",
+          item.resolved_legi_id ? articleBtn(item.resolved_legi_id, item.resolved_legi_id, "mono") : "",
+        ]),
       ]);
     })
   );
@@ -435,12 +568,12 @@ function renderBillReport(report) {
     ...l3.items.map((item) =>
       el("tr", {}, [
         el("th", { scope: "row" }, [
-          el("a", { href: item.repealed_url, target: "_blank", rel: "noopener", text: `${item.repealed_code} ${item.repealed_article}` }),
+          articleBtn(item.repealed_legi_id, `${item.repealed_code} ${item.repealed_article}`),
         ]),
         el("td", { className: "mono", text: item.match_mode }),
         el("td", { text: item.citing_code }),
         el("td", {}, [
-          el("a", { href: item.citing_url, target: "_blank", rel: "noopener", text: `${item.citing_article} (${item.citing_legi_id})` }),
+          articleBtn(item.citing_legi_id, `${item.citing_article} (${item.citing_legi_id})`),
         ]),
         el("td", {
           "data-value": item.creates_hierarchy_debt ? "1" : "0",
@@ -471,8 +604,13 @@ function setupPanelCI(wa) {
 
   filterInput.addEventListener("input", () => {
     const q = filterInput.value.trim().toLowerCase();
-    for (const row of document.getElementById("ci-l1-tbody").rows) {
-      row.hidden = q !== "" && !row.dataset.search.includes(q);
+    for (const tbodyId of ["ci-l1-tbody", "ci-l2-tbody"]) {
+      const tb = document.getElementById(tbodyId);
+      for (const row of tb.rows) {
+        if (row.dataset.emptyRow === "true") continue;
+        row.hidden = q !== "" && !row.dataset.search.includes(q);
+      }
+      updateEmptyRow(tb, 5, "No bill clauses match your search query.");
     }
   });
 
@@ -544,6 +682,23 @@ function setupValidation() {
     announced.add(e.target);
     syncAria(e.target);
   }, true);
+
+  syncFieldAriaFn = () => {
+    form.querySelectorAll("input, select").forEach((n) => syncAria(n));
+  };
+}
+
+function updateEurPreviews() {
+  const pairs = [
+    ["f-lastn", "f-lastn-eur"],
+    ["f-reg3", "f-reg3-eur"],
+    ["f-bonus3", "f-bonus3-eur"],
+  ];
+  for (const [inputId, outId] of pairs) {
+    const raw = Number(document.getElementById(inputId).value);
+    const out = document.getElementById(outId);
+    out.textContent = Number.isFinite(raw) && raw >= 0 ? `= ${fmtEuros(raw)}` : "= --";
+  }
 }
 
 function renderEvalResult(data) {
@@ -591,18 +746,21 @@ function renderEvalResult(data) {
       el("h4", { text: "SWI-Prolog CLP(Q)" }),
       el("div", { className: "engine-amount num", text: fmtEuros(p.cents_half_up) }),
       el("div", { className: "mono", text: `${p.status} (${p.exact_num}/${p.exact_den} c)` }),
+      p.reason ? el("div", { className: "hint", text: `Rule: ${p.reason}` }) : null,
       noticeLine(p),
     ]),
     el("div", { className: "engine-box" }, [
       el("h4", { text: "Lean 4 QRat (Zero Axiom)" }),
       el("div", { className: "engine-amount num", text: fmtEuros(l.cents_half_up) }),
       el("div", { className: "mono", text: `${l.status} (${l.exact_num}/${l.exact_den} c)` }),
+      l.reason ? el("div", { className: "hint", text: `Rule: ${l.reason}` }) : null,
       noticeLine(l),
     ]),
     el("div", { className: "engine-box" }, [
       el("h4", { text: "@socialgouv/modeles-social" }),
       el("div", { className: "engine-amount num", text: fmtEuros(o.cents_float_round) }),
       el("div", { className: "mono", text: o.oracle_scope ? `${o.status} (${o.oracle_scope})` : o.status }),
+      o.ineligibility ? el("div", { className: "hint", text: `Oracle note: ${o.ineligibility}` }) : null,
       noticeLine(o),
     ])
   );
@@ -619,12 +777,20 @@ function renderEvalResult(data) {
 
 async function runLiveEval() {
   const form = document.getElementById("calc-form");
+  const submitBtn = document.getElementById("eval-submit");
+  const verdict = document.getElementById("eval-verdict-badge");
+  const diag = document.getElementById("eval-diagnosis");
+
   if (!form.checkValidity()) {
     const firstInvalid = form.querySelector(":invalid");
     if (firstInvalid) firstInvalid.focus();
     form.reportValidity();
     return;
   }
+
+  const seq = ++evalSeq;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Evaluating all 3 engines...";
 
   const body = {
     contract_type: document.getElementById("f-contract").value,
@@ -641,19 +807,59 @@ async function runLiveEval() {
   }
 
   const endpoint = currentLabMode === "slice2" ? "/api/eval-inaptitude" : "/api/eval-severance";
-  const resp = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await resp.json();
-  if (!resp.ok) {
-    document.getElementById("eval-verdict-badge").className = "verdict-pill err";
-    document.getElementById("eval-verdict-badge").textContent = "ERROR";
-    document.getElementById("eval-diagnosis").textContent = data.error || "Evaluation error";
-    return;
+  try {
+    const resp = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await resp.json();
+    if (seq !== evalSeq) return;
+    if (!resp.ok) {
+      verdict.className = "verdict-pill err";
+      verdict.textContent = "ERROR";
+      diag.textContent = data.error || "Evaluation error";
+      return;
+    }
+    renderEvalResult(data);
+  } catch (err) {
+    if (seq !== evalSeq) return;
+    verdict.className = "verdict-pill err";
+    verdict.textContent = "NETWORK ERROR";
+    diag.textContent = `Could not reach dashboard evaluator API: ${err}`;
+  } finally {
+    if (seq === evalSeq) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Run Prolog + Lean 4 + Publicodes";
+    }
   }
-  renderEvalResult(data);
+}
+
+function applyLabInput(p) {
+  const btnS1 = document.getElementById("lab-mode-slice1");
+  const btnS2 = document.getElementById("lab-mode-slice2");
+  const abusiveField = document.getElementById("abusive-field");
+  const mode = p.mode || "slice1";
+
+  currentLabMode = mode;
+  btnS1.classList.toggle("active", mode === "slice1");
+  btnS1.setAttribute("aria-pressed", mode === "slice1" ? "true" : "false");
+  btnS2.classList.toggle("active", mode === "slice2");
+  btnS2.setAttribute("aria-pressed", mode === "slice2" ? "true" : "false");
+  abusiveField.hidden = mode !== "slice2";
+
+  document.getElementById("f-contract").value = p.contract_type;
+  document.getElementById("f-fault").value = p.fault_level;
+  document.getElementById("f-abusive").checked = Boolean(p.abusive_refusal);
+  document.getElementById("f-elig").value = String(p.eligibility_months);
+  document.getElementById("f-calc").value = String(p.calculation_months);
+  document.getElementById("f-svc").value = String(p.service_months_count);
+  document.getElementById("f-lastn").value = String(p.last_n_months_total_cents);
+  document.getElementById("f-reg3").value = String(p.last_3m_regular_cents);
+  document.getElementById("f-bonus3").value = String(p.last_3m_annual_bonus_cents);
+  updateEurPreviews();
+  if (syncFieldAriaFn) syncFieldAriaFn();
+  runLiveEval();
 }
 
 function setupPanelLab() {
@@ -681,20 +887,14 @@ function setupPanelLab() {
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const p = PRESETS[btn.dataset.preset];
-      setMode(p.mode);
-      document.getElementById("f-contract").value = p.contract_type;
-      document.getElementById("f-fault").value = p.fault_level;
-      document.getElementById("f-abusive").checked = p.abusive_refusal;
-      document.getElementById("f-elig").value = String(p.eligibility_months);
-      document.getElementById("f-calc").value = String(p.calculation_months);
-      document.getElementById("f-svc").value = String(p.service_months_count);
-      document.getElementById("f-lastn").value = String(p.last_n_months_total_cents);
-      document.getElementById("f-reg3").value = String(p.last_3m_regular_cents);
-      document.getElementById("f-bonus3").value = String(p.last_3m_annual_bonus_cents);
-      runLiveEval();
+      applyLabInput(PRESETS[btn.dataset.preset]);
     });
   });
+
+  for (const id of ["f-lastn", "f-reg3", "f-bonus3"]) {
+    document.getElementById(id).addEventListener("input", updateEurPreviews);
+  }
+  updateEurPreviews();
 
   setupValidation();
   document.getElementById("calc-form").addEventListener("submit", (e) => {
@@ -716,26 +916,20 @@ function renderPanelProofs(wb) {
   document.getElementById("proof-kpi-s2diff").textContent =
     `${s2DiffTotal} / ${fmtInt(wb.slice2_diff.oracle_in_scope_vectors)}`;
 
-  const articleUrlMap = new Map();
+  const articleMetaMap = new Map();
   for (const a of [...wb.slice1_articles, ...wb.slice2_articles]) {
-    articleUrlMap.set(a.legi_id, { raw_num: a.raw_num, url: a.url });
+    articleMetaMap.set(a.legi_id, { raw_num: a.raw_num });
   }
-  articleUrlMap.set("LEGIARTI000019071120", {
-    raw_num: "L1234-9 (2008)",
-    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019071120",
-  });
-  articleUrlMap.set("LEGIARTI000019225838", {
-    raw_num: "R1234-2 (2008)",
-    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019225838",
-  });
+  articleMetaMap.set("LEGIARTI000019071120", { raw_num: "L1234-9 (2008)" });
+  articleMetaMap.set("LEGIARTI000019225838", { raw_num: "R1234-2 (2008)" });
 
   document.getElementById("theorems-tbody").replaceChildren(
     ...wb.theorems.map((t) => {
       const anchors = t.anchors.map((id, i) => {
-        const meta = articleUrlMap.get(id) || { raw_num: id, url: `https://www.legifrance.gouv.fr/codes/article_lc/${id}` };
+        const meta = articleMetaMap.get(id) || { raw_num: id };
         return el("span", {}, [
           i > 0 ? ", " : "",
-          el("a", { href: meta.url, target: "_blank", rel: "noopener", text: meta.raw_num }),
+          articleBtn(id, meta.raw_num),
         ]);
       });
       return el("tr", {}, [
@@ -752,38 +946,58 @@ function renderPanelProofs(wb) {
   );
 
   document.getElementById("oracle-diffs-tbody").replaceChildren(
-    ...wb.slice1_diff.sample_diffs.map((d) =>
-      el("tr", {}, [
+    ...wb.slice1_diff.sample_diffs.map((d) => {
+      const loadBtn = el("button", {
+        type: "button",
+        className: "preset-btn",
+        text: "Load in lab",
+      });
+      loadBtn.addEventListener("click", () => {
+        if (selectTabFn) selectTabFn(document.getElementById("tab-lab"), true);
+        applyLabInput({ mode: "slice1", ...d.input });
+      });
+      return el("tr", {}, [
         el("th", { scope: "row", className: "num", text: `#${d.index}` }),
         el("td", { className: "num", text: `${d.input.eligibility_months} / ${d.input.calculation_months}` }),
         el("td", { className: "mono num", text: `${d.dual.exact_num} / ${d.dual.exact_den}` }),
         el("td", { className: "num", text: fmtEuros(d.dual.cents_half_up) }),
         el("td", { className: "num", text: fmtEuros(d.oracle.cents_float_round) }),
         el("td", { className: "num tone-amber", text: `${d.diff_cents} c` }),
-      ])
-    )
+        el("td", {}, [loadBtn]),
+      ]);
+    })
   );
 }
 
 async function init() {
   setupTabs();
+  setupArticleDialog();
   setupSortableTable("codes-table", "codes-sort-status");
   setupSortableTable("ci-l3-table", "ci-l3-sort-status");
 
-  const [dataResp, healthResp] = await Promise.all([fetch("/data.json"), fetch("/api/health")]);
-  appData = await dataResp.json();
-  const health = await healthResp.json();
-
   const hEl = document.getElementById("engine-health");
-  const allReady = health.engines.prolog && health.engines.lean && health.engines.publicodes;
-  hEl.textContent = allReady ? "Prolog + Lean 4 + Publicodes ready" : "Partial evaluators";
-  hEl.className = `engine-status ${allReady ? "ready" : "warn"}`;
+  try {
+    const [dataResp, healthResp] = await Promise.all([fetch("/data.json"), fetch("/api/health")]);
+    if (!dataResp.ok || !healthResp.ok) {
+      throw new Error(`HTTP ${dataResp.status} / ${healthResp.status}`);
+    }
+    appData = await dataResp.json();
+    const health = await healthResp.json();
 
-  renderPanelMacro(appData.workspace_a);
-  setupPanelCI(appData.workspace_a);
-  setupPanelLab();
-  renderPanelProofs(appData.workspace_b);
-  runLiveEval();
+    const allReady = health.engines.prolog && health.engines.lean && health.engines.publicodes;
+    hEl.textContent = allReady ? "Prolog + Lean 4 + Publicodes ready" : "Partial evaluators";
+    hEl.className = `engine-status ${allReady ? "ready" : "warn"}`;
+
+    renderPanelMacro(appData.workspace_a);
+    setupPanelCI(appData.workspace_a);
+    setupPanelLab();
+    renderPanelProofs(appData.workspace_b);
+    runLiveEval();
+  } catch (err) {
+    hEl.textContent = "Data load failed";
+    hEl.className = "engine-status warn";
+    document.getElementById("global-status").textContent = `Dashboard initialization failed: ${err}`;
+  }
 }
 
 init();
