@@ -62,10 +62,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install SWI-Prolog
+      - name: Install SWI-Prolog (>= 9.2 with scasp)
         run: |
           sudo apt-get update
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y ppa:swi-prolog/stable
+          sudo apt-get update
           sudo apt-get install -y swi-prolog
+          swipl --version
+          swipl -g "use_module(library(scasp)), halt." || swipl -g "pack_install(scasp, [interactive(false)]), halt."
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
