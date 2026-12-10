@@ -60,6 +60,20 @@ def build_pages(root: Path, out_dir: Path) -> dict:
         target = attr_val.split("#", 1)[0].split("?", 1)[0].removeprefix("./")
         assert (out_dir / target).exists(), f"Missing target referenced in index.html: {attr_val}"
 
+    # Verify every capitalized constructor (`new Foo(`) in atlas3d.js is imported or locally declared
+    atlas_js = (out_dir / "atlas3d.js").read_text(encoding="utf-8")
+    imported_syms: set[str] = set()
+    for block in re.findall(r"import\s*\{([^}]+)\}\s*from", atlas_js):
+        for sym in block.split(","):
+            s = sym.strip()
+            if s:
+                imported_syms.add(s)
+    local_funcs = set(re.findall(r"\bfunction\s+([A-Z][A-Za-z0-9_]*)\b", atlas_js))
+    builtins = {"Float32Array", "Set", "Map", "IntersectionObserver", "ResizeObserver", "Error"}
+    used_ctors = set(re.findall(r"\bnew\s+([A-Z][A-Za-z0-9_]*)\b", atlas_js))
+    missing_ctors = sorted(used_ctors - imported_syms - local_funcs - builtins)
+    assert not missing_ctors, f"Unimported constructors in atlas3d.js: {missing_ctors}"
+
     data = json.loads((out_dir / "data.json").read_text(encoding="utf-8"))
     galaxy = data.get("atlas_3d", {}).get("galaxy", {})
     nodes = galaxy.get("nodes", [])

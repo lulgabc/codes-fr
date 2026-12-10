@@ -711,18 +711,29 @@ function setupPanelCI(wa) {
 }
 
 async function ensureAtlasLoaded() {
+  if (!appData) return null;
   if (atlasController) return atlasController;
   if (!atlasLoadingPromise) {
-    atlasLoadingPromise = import("./atlas3d.js").then((mod) => {
-      atlasController = mod.initAtlas3D(appData, {
-        openArticleModal: openArticleModalFn,
-        loadLabVector: applyLabInput,
-        selectLabTab: () => {
-          if (selectTabFn) selectTabFn(document.getElementById("tab-lab"), true);
-        },
+    atlasLoadingPromise = import("./atlas3d.js")
+      .then((mod) => {
+        atlasController = mod.initAtlas3D(appData, {
+          openArticleModal: openArticleModalFn,
+          loadLabVector: applyLabInput,
+          selectLabTab: () => {
+            if (selectTabFn) selectTabFn(document.getElementById("tab-lab"), true);
+          },
+        });
+        return atlasController;
+      })
+      .catch((err) => {
+        atlasLoadingPromise = null;
+        const host = document.getElementById("atlas-canvas-host");
+        if (host) {
+          host.textContent = `3D Atlas initialization failed: ${err?.message || err}`;
+          host.classList.add("atlas-fallback-msg");
+        }
+        return null;
       });
-      return atlasController;
-    });
   }
   return atlasLoadingPromise;
 }

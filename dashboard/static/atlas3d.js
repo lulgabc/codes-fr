@@ -14,6 +14,7 @@ import {
   Line,
   LineBasicMaterial,
   Mesh,
+  MeshBasicMaterial,
   MeshPhongMaterial,
   MeshStandardMaterial,
   OrbitControls,
@@ -730,6 +731,8 @@ export function initAtlas3D(appData, callbacks) {
     syncMotionButton();
     if (isActiveTab && !isSkipped && !document.hidden) {
       resizeCanvas();
+      controls.update();
+      renderer.render(scene, camera);
       if (rafId === null) rafId = requestAnimationFrame(renderFrame);
     } else if (rafId !== null) {
       cancelAnimationFrame(rafId);
@@ -782,6 +785,9 @@ export function initAtlas3D(appData, callbacks) {
   return {
     setActive(active) {
       isActiveTab = Boolean(active);
+      if (isActiveTab) {
+        isSkipped = false;
+      }
       startOrStopLoop();
     },
     setScene,
