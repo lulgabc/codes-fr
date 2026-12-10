@@ -36,3 +36,6 @@ fr-law-corpus/.lake/
 .DS_Store
 **/.DS_Store
 *.log
+
+# Built GitHub Pages deploy directory (generated from dashboard/static/ via scripts/build_pages.py)
+site/

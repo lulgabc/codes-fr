@@ -5430,7 +5430,7 @@
           "Article 51",
           "Article 52"
         ],
-        "souffle_ci_runtime_sec": 0.4733,
+        "souffle_ci_runtime_sec": 0.4842,
         "patch_summary": {
           "total_operations": 426,
           "parsed_whole_article_operations": 29,
@@ -6924,7 +6924,7 @@
           ]
         },
         "souffle_audit_delta": {
-          "souffle_full_audit_runtime_sec": 1.0028,
+          "souffle_full_audit_runtime_sec": 1.0062,
           "baseline_counts": {
             "internal_dangling": 45013,
             "abrogated_targets": 4287,
@@ -11533,5 +11533,4053 @@
     "def_faults": 132,
     "max_shard_bytes": 2111960,
     "index_bytes": 591258
+  },
+  "atlas_3d": {
+    "galaxy": {
+      "total_cross_edges": 40315,
+      "total_cross_pairs": 1700,
+      "included_edges": 350,
+      "nodes": [
+        {
+          "code_cid": "LEGITEXT000006072665",
+          "titre": "Code de la santé publique",
+          "domain": "social_health",
+          "active_articles": 13668,
+          "internal_dangling": 2707,
+          "abrogated_targets": 443,
+          "hierarchy_debt": 140,
+          "dangling_per_1k": 198.05,
+          "cross_out": 2212,
+          "cross_in": 2068,
+          "top_hub": {
+            "legi_id": "LEGIARTI000054711162",
+            "raw_num": "L5121-1",
+            "in_degree": 224
+          },
+          "pos": [
+            15.1,
+            3.188,
+            0.0
+          ],
+          "idx": 0
+        },
+        {
+          "code_cid": "LEGITEXT000006072050",
+          "titre": "Code du travail",
+          "domain": "social_health",
+          "active_articles": 11595,
+          "internal_dangling": 5178,
+          "abrogated_targets": 177,
+          "hierarchy_debt": 68,
+          "dangling_per_1k": 446.57,
+          "cross_out": 2013,
+          "cross_in": 3319,
+          "top_hub": {
+            "legi_id": "LEGIARTI000022926962",
+            "raw_num": "L2232-6",
+            "in_degree": 1484
+          },
+          "pos": [
+            13.063,
+            4.682,
+            -1.65
+          ],
+          "idx": 1
+        },
+        {
+          "code_cid": "LEGITEXT000006071367",
+          "titre": "Code rural et de la pêche maritime",
+          "domain": "environment_rural",
+          "active_articles": 9826,
+          "internal_dangling": 1793,
+          "abrogated_targets": 492,
+          "hierarchy_debt": 146,
+          "dangling_per_1k": 182.48,
+          "cross_out": 2568,
+          "cross_in": 1278,
+          "top_hub": {
+            "legi_id": "LEGIARTI000031282231",
+            "raw_num": "L641-7",
+            "in_degree": 283
+          },
+          "pos": [
+            -8.335,
+            2.963,
+            -1.668
+          ],
+          "idx": 2
+        },
+        {
+          "code_cid": "LEGITEXT000023086525",
+          "titre": "Code des transports",
+          "domain": "admin_public",
+          "active_articles": 9273,
+          "internal_dangling": 4610,
+          "abrogated_targets": 56,
+          "hierarchy_debt": 22,
+          "dangling_per_1k": 497.14,
+          "cross_out": 1993,
+          "cross_in": 499,
+          "top_hub": {
+            "legi_id": "LEGIARTI000023078321",
+            "raw_num": "L6211-4",
+            "in_degree": 181
+          },
+          "pos": [
+            -4.115,
+            5.11,
+            -11.272
+          ],
+          "idx": 3
+        },
+        {
+          "code_cid": "LEGITEXT000006073189",
+          "titre": "Code de la sécurité sociale.",
+          "domain": "social_health",
+          "active_articles": 7417,
+          "internal_dangling": 2125,
+          "abrogated_targets": 490,
+          "hierarchy_debt": 170,
+          "dangling_per_1k": 286.5,
+          "cross_out": 2751,
+          "cross_in": 2861,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051289018",
+            "raw_num": "L241-3",
+            "in_degree": 504
+          },
+          "pos": [
+            8.233,
+            4.2,
+            -2.114
+          ],
+          "idx": 4
+        },
+        {
+          "code_cid": "LEGITEXT000005634379",
+          "titre": "Code de commerce",
+          "domain": "civil_commerce",
+          "active_articles": 7284,
+          "internal_dangling": 1272,
+          "abrogated_targets": 133,
+          "hierarchy_debt": 26,
+          "dangling_per_1k": 174.63,
+          "cross_out": 1127,
+          "cross_in": 1845,
+          "top_hub": {
+            "legi_id": "LEGIARTI000031564650",
+            "raw_num": "L233-3",
+            "in_degree": 557
+          },
+          "pos": [
+            0.229,
+            4.922,
+            8.497
+          ],
+          "idx": 5
+        },
+        {
+          "code_cid": "LEGITEXT000006074220",
+          "titre": "Code de l'environnement",
+          "domain": "environment_rural",
+          "active_articles": 7276,
+          "internal_dangling": 2012,
+          "abrogated_targets": 272,
+          "hierarchy_debt": 39,
+          "dangling_per_1k": 276.53,
+          "cross_out": 1623,
+          "cross_in": 1793,
+          "top_hub": {
+            "legi_id": "LEGIARTI000032975930",
+            "raw_num": "L123-19-1",
+            "in_degree": 1106
+          },
+          "pos": [
+            -12.485,
+            3.635,
+            -4.181
+          ],
+          "idx": 6
+        },
+        {
+          "code_cid": "LEGITEXT000006070633",
+          "titre": "Code général des collectivités territoriales",
+          "domain": "admin_public",
+          "active_articles": 6598,
+          "internal_dangling": 693,
+          "abrogated_targets": 195,
+          "hierarchy_debt": 46,
+          "dangling_per_1k": 105.03,
+          "cross_out": 1499,
+          "cross_in": 1795,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051214697",
+            "raw_num": "L2224-31",
+            "in_degree": 191
+          },
+          "pos": [
+            -3.893,
+            4.501,
+            -7.556
+          ],
+          "idx": 7
+        },
+        {
+          "code_cid": "LEGITEXT000006072026",
+          "titre": "Code monétaire et financier",
+          "domain": "tax_finance",
+          "active_articles": 5313,
+          "internal_dangling": 3428,
+          "abrogated_targets": 80,
+          "hierarchy_debt": 15,
+          "dangling_per_1k": 645.21,
+          "cross_out": 1459,
+          "cross_in": 1159,
+          "top_hub": {
+            "legi_id": "LEGIARTI000054616568",
+            "raw_num": "L561-2",
+            "in_degree": 214
+          },
+          "pos": [
+            9.263,
+            4.142,
+            9.017
+          ],
+          "idx": 8
+        },
+        {
+          "code_cid": "LEGITEXT000006071191",
+          "titre": "Code de l'éducation",
+          "domain": "education_defense_other",
+          "active_articles": 5054,
+          "internal_dangling": 977,
+          "abrogated_targets": 118,
+          "hierarchy_debt": 27,
+          "dangling_per_1k": 193.31,
+          "cross_out": 870,
+          "cross_in": 774,
+          "top_hub": {
+            "legi_id": "LEGIARTI000046774910",
+            "raw_num": "L335-5",
+            "in_degree": 947
+          },
+          "pos": [
+            3.48,
+            5.598,
+            -7.755
+          ],
+          "idx": 9
+        },
+        {
+          "code_cid": "LEGITEXT000006071154",
+          "titre": "Code de procédure pénale",
+          "domain": "penal_justice",
+          "active_articles": 4636,
+          "internal_dangling": 1037,
+          "abrogated_targets": 161,
+          "hierarchy_debt": 4,
+          "dangling_per_1k": 223.68,
+          "cross_out": 1773,
+          "cross_in": 1449,
+          "top_hub": {
+            "legi_id": "LEGIARTI000048442246",
+            "raw_num": "712-6",
+            "in_degree": 119
+          },
+          "pos": [
+            -11.578,
+            1.849,
+            7.494
+          ],
+          "idx": 10
+        },
+        {
+          "code_cid": "LEGITEXT000044416551",
+          "titre": "Code général de la fonction publique",
+          "domain": "admin_public",
+          "active_articles": 4246,
+          "internal_dangling": 2077,
+          "abrogated_targets": 4,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 489.17,
+          "cross_out": 354,
+          "cross_in": 224,
+          "top_hub": {
+            "legi_id": "LEGIARTI000049391504",
+            "raw_num": "L5",
+            "in_degree": 521
+          },
+          "pos": [
+            0.417,
+            1.183,
+            -15.494
+          ],
+          "idx": 11
+        },
+        {
+          "code_cid": "LEGITEXT000006074096",
+          "titre": "Code de la construction et de l'habitation.",
+          "domain": "environment_rural",
+          "active_articles": 4126,
+          "internal_dangling": 946,
+          "abrogated_targets": 180,
+          "hierarchy_debt": 48,
+          "dangling_per_1k": 229.28,
+          "cross_out": 1046,
+          "cross_in": 885,
+          "top_hub": {
+            "legi_id": "LEGIARTI000038834254",
+            "raw_num": "L411-2",
+            "in_degree": 264
+          },
+          "pos": [
+            -13.921,
+            2.047,
+            -9.011
+          ],
+          "idx": 12
+        },
+        {
+          "code_cid": "LEGITEXT000006074069",
+          "titre": "Code de l'action sociale et des familles",
+          "domain": "social_health",
+          "active_articles": 3691,
+          "internal_dangling": 873,
+          "abrogated_targets": 106,
+          "hierarchy_debt": 22,
+          "dangling_per_1k": 236.52,
+          "cross_out": 1212,
+          "cross_in": 1197,
+          "top_hub": {
+            "legi_id": "LEGIARTI000054137518",
+            "raw_num": "L312-1",
+            "in_degree": 1006
+          },
+          "pos": [
+            16.452,
+            0.637,
+            2.078
+          ],
+          "idx": 13
+        },
+        {
+          "code_cid": "LEGITEXT000006071307",
+          "titre": "Code de la défense.",
+          "domain": "education_defense_other",
+          "active_articles": 3435,
+          "internal_dangling": 804,
+          "abrogated_targets": 25,
+          "hierarchy_debt": 3,
+          "dangling_per_1k": 234.06,
+          "cross_out": 670,
+          "cross_in": 566,
+          "top_hub": {
+            "legi_id": "LEGIARTI000053279006",
+            "raw_num": "L4138-2",
+            "in_degree": 164
+          },
+          "pos": [
+            8.723,
+            1.841,
+            -10.939
+          ],
+          "idx": 14
+        },
+        {
+          "code_cid": "LEGITEXT000023983208",
+          "titre": "Code de l'énergie",
+          "domain": "environment_rural",
+          "active_articles": 3226,
+          "internal_dangling": 681,
+          "abrogated_targets": 51,
+          "hierarchy_debt": 21,
+          "dangling_per_1k": 211.1,
+          "cross_out": 619,
+          "cross_in": 347,
+          "top_hub": {
+            "legi_id": "LEGIARTI000032969945",
+            "raw_num": "L314-1",
+            "in_degree": 144
+          },
+          "pos": [
+            -13.638,
+            -0.426,
+            -11.49
+          ],
+          "idx": 15
+        },
+        {
+          "code_cid": "LEGITEXT000025503132",
+          "titre": "Code de la sécurité intérieure",
+          "domain": "education_defense_other",
+          "active_articles": 2929,
+          "internal_dangling": 498,
+          "abrogated_targets": 39,
+          "hierarchy_debt": 5,
+          "dangling_per_1k": 170.02,
+          "cross_out": 815,
+          "cross_in": 519,
+          "top_hub": {
+            "legi_id": "LEGIARTI000047569769",
+            "raw_num": "L211-11-1",
+            "in_degree": 253
+          },
+          "pos": [
+            6.446,
+            4.047,
+            -10.573
+          ],
+          "idx": 16
+        },
+        {
+          "code_cid": "LEGITEXT000006070721",
+          "titre": "Code civil",
+          "domain": "civil_commerce",
+          "active_articles": 2899,
+          "internal_dangling": 42,
+          "abrogated_targets": 35,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 14.49,
+          "cross_out": 115,
+          "cross_in": 1591,
+          "top_hub": {
+            "legi_id": "LEGIARTI000038790979",
+            "raw_num": "1843-4",
+            "in_degree": 130
+          },
+          "pos": [
+            -1.455,
+            1.677,
+            14.689
+          ],
+          "idx": 17
+        },
+        {
+          "code_cid": "LEGITEXT000006070158",
+          "titre": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "domain": "education_defense_other",
+          "active_articles": 2498,
+          "internal_dangling": 1002,
+          "abrogated_targets": 2,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 401.12,
+          "cross_out": 171,
+          "cross_in": 225,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051562113",
+            "raw_num": "L411-1",
+            "in_degree": 23
+          },
+          "pos": [
+            12.977,
+            -1.301,
+            -13.566
+          ],
+          "idx": 18
+        },
+        {
+          "code_cid": "LEGITEXT000006074075",
+          "titre": "Code de l'urbanisme",
+          "domain": "environment_rural",
+          "active_articles": 2459,
+          "internal_dangling": 626,
+          "abrogated_targets": 147,
+          "hierarchy_debt": 25,
+          "dangling_per_1k": 254.58,
+          "cross_out": 1161,
+          "cross_in": 809,
+          "top_hub": {
+            "legi_id": "LEGIARTI000048250511",
+            "raw_num": "L321-1",
+            "in_degree": 116
+          },
+          "pos": [
+            -13.604,
+            3.865,
+            -6.551
+          ],
+          "idx": 19
+        },
+        {
+          "code_cid": "LEGITEXT000006069577",
+          "titre": "Code général des impôts, CGI.",
+          "domain": "tax_finance",
+          "active_articles": 2405,
+          "internal_dangling": 749,
+          "abrogated_targets": 87,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 311.43,
+          "cross_out": 1561,
+          "cross_in": 3761,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051202287",
+            "raw_num": "244 quater U",
+            "in_degree": 247
+          },
+          "pos": [
+            6.786,
+            5.549,
+            5.119
+          ],
+          "idx": 20
+        },
+        {
+          "code_cid": "LEGITEXT000006073984",
+          "titre": "Code des assurances",
+          "domain": "tax_finance",
+          "active_articles": 2389,
+          "internal_dangling": 946,
+          "abrogated_targets": 98,
+          "hierarchy_debt": 18,
+          "dangling_per_1k": 395.98,
+          "cross_out": 712,
+          "cross_in": 702,
+          "top_hub": {
+            "legi_id": "LEGIARTI000034386700",
+            "raw_num": "L310-1",
+            "in_degree": 272
+          },
+          "pos": [
+            8.417,
+            0.623,
+            13.805
+          ],
+          "idx": 21
+        },
+        {
+          "code_cid": "LEGITEXT000006069565",
+          "titre": "Code de la consommation",
+          "domain": "civil_commerce",
+          "active_articles": 2106,
+          "internal_dangling": 1814,
+          "abrogated_targets": 20,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 861.35,
+          "cross_out": 544,
+          "cross_in": 481,
+          "top_hub": {
+            "legi_id": "LEGIARTI000032225197",
+            "raw_num": "L511-3",
+            "in_degree": 71
+          },
+          "pos": [
+            -3.862,
+            -0.157,
+            16.919
+          ],
+          "idx": 22
+        },
+        {
+          "code_cid": "LEGITEXT000006070716",
+          "titre": "Code de procédure civile",
+          "domain": "civil_commerce",
+          "active_articles": 2085,
+          "internal_dangling": 159,
+          "abrogated_targets": 39,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 76.26,
+          "cross_out": 356,
+          "cross_in": 265,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006411001",
+            "raw_num": "640",
+            "in_degree": 45
+          },
+          "pos": [
+            -6.634,
+            -0.179,
+            18.171
+          ],
+          "idx": 23
+        },
+        {
+          "code_cid": "LEGITEXT000020908868",
+          "titre": "Code du cinéma et de l'image animée",
+          "domain": "education_defense_other",
+          "active_articles": 2064,
+          "internal_dangling": 294,
+          "abrogated_targets": 26,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 142.44,
+          "cross_out": 209,
+          "cross_in": 42,
+          "top_hub": {
+            "legi_id": "LEGIARTI000037823254",
+            "raw_num": "L111-2",
+            "in_degree": 64
+          },
+          "pos": [
+            17.111,
+            -0.352,
+            -10.639
+          ],
+          "idx": 24
+        },
+        {
+          "code_cid": "LEGITEXT000006071318",
+          "titre": "Code du sport.",
+          "domain": "education_defense_other",
+          "active_articles": 1915,
+          "internal_dangling": 461,
+          "abrogated_targets": 24,
+          "hierarchy_debt": 4,
+          "dangling_per_1k": 240.73,
+          "cross_out": 308,
+          "cross_in": 164,
+          "top_hub": {
+            "legi_id": "LEGIARTI000031548846",
+            "raw_num": "L221-2",
+            "in_degree": 447
+          },
+          "pos": [
+            10.721,
+            0.751,
+            -14.473
+          ],
+          "idx": 25
+        },
+        {
+          "code_cid": "LEGITEXT000006069414",
+          "titre": "Code de la propriété intellectuelle",
+          "domain": "civil_commerce",
+          "active_articles": 1896,
+          "internal_dangling": 176,
+          "abrogated_targets": 40,
+          "hierarchy_debt": 3,
+          "dangling_per_1k": 92.83,
+          "cross_out": 133,
+          "cross_in": 141,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006278875",
+            "raw_num": "L112-2",
+            "in_degree": 39
+          },
+          "pos": [
+            -9.628,
+            -0.642,
+            18.688
+          ],
+          "idx": 26
+        },
+        {
+          "code_cid": "LEGITEXT000045476241",
+          "titre": "Code pénitentiaire",
+          "domain": "education_defense_other",
+          "active_articles": 1868,
+          "internal_dangling": 1425,
+          "abrogated_targets": 13,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 762.85,
+          "cross_out": 732,
+          "cross_in": 245,
+          "top_hub": {
+            "legi_id": "LEGIARTI000046367919",
+            "raw_num": "R112-22",
+            "in_degree": 22
+          },
+          "pos": [
+            10.91,
+            1.333,
+            -10.62
+          ],
+          "idx": 27
+        },
+        {
+          "code_cid": "LEGITEXT000037701019",
+          "titre": "Code de la commande publique",
+          "domain": "admin_public",
+          "active_articles": 1811,
+          "internal_dangling": 902,
+          "abrogated_targets": 8,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 498.07,
+          "cross_out": 357,
+          "cross_in": 160,
+          "top_hub": {
+            "legi_id": "LEGIARTI000043316424",
+            "raw_num": "R2123-1",
+            "in_degree": 21
+          },
+          "pos": [
+            -6.142,
+            2.351,
+            -15.127
+          ],
+          "idx": 28
+        },
+        {
+          "code_cid": "LEGITEXT000044595989",
+          "titre": "Code des impositions sur les biens et services",
+          "domain": "education_defense_other",
+          "active_articles": 1782,
+          "internal_dangling": 879,
+          "abrogated_targets": 13,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 493.27,
+          "cross_out": 294,
+          "cross_in": 180,
+          "top_hub": {
+            "legi_id": "LEGIARTI000044604039",
+            "raw_num": "L180-1",
+            "in_degree": 59
+          },
+          "pos": [
+            8.416,
+            2.581,
+            -14.98
+          ],
+          "idx": 29
+        },
+        {
+          "code_cid": "LEGITEXT000006074236",
+          "titre": "Code du patrimoine",
+          "domain": "environment_rural",
+          "active_articles": 1637,
+          "internal_dangling": 78,
+          "abrogated_targets": 28,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 47.65,
+          "cross_out": 221,
+          "cross_in": 261,
+          "top_hub": {
+            "legi_id": "LEGIARTI000045214034",
+            "raw_num": "L212-4",
+            "in_degree": 138
+          },
+          "pos": [
+            -18.254,
+            -0.412,
+            -8.002
+          ],
+          "idx": 30
+        },
+        {
+          "code_cid": "LEGITEXT000006071570",
+          "titre": "Code des douanes",
+          "domain": "tax_finance",
+          "active_articles": 1428,
+          "internal_dangling": 105,
+          "abrogated_targets": 8,
+          "hierarchy_debt": 1,
+          "dangling_per_1k": 73.53,
+          "cross_out": 320,
+          "cross_in": 8,
+          "top_hub": {
+            "legi_id": "LEGIARTI000053806858",
+            "raw_num": "L513-1",
+            "in_degree": 15
+          },
+          "pos": [
+            11.131,
+            -2.419,
+            16.872
+          ],
+          "idx": 31
+        },
+        {
+          "code_cid": "LEGITEXT000025244092",
+          "titre": "Code forestier (nouveau)",
+          "domain": "environment_rural",
+          "active_articles": 1379,
+          "internal_dangling": 38,
+          "abrogated_targets": 15,
+          "hierarchy_debt": 6,
+          "dangling_per_1k": 27.56,
+          "cross_out": 309,
+          "cross_in": 231,
+          "top_hub": {
+            "legi_id": "LEGIARTI000025246542",
+            "raw_num": "L211-1",
+            "in_degree": 94
+          },
+          "pos": [
+            -18.158,
+            -1.2,
+            -5.369
+          ],
+          "idx": 32
+        },
+        {
+          "code_cid": "LEGITEXT000006070249",
+          "titre": "Code des juridictions financières",
+          "domain": "tax_finance",
+          "active_articles": 1310,
+          "internal_dangling": 195,
+          "abrogated_targets": 44,
+          "hierarchy_debt": 17,
+          "dangling_per_1k": 148.85,
+          "cross_out": 170,
+          "cross_in": 54,
+          "top_hub": {
+            "legi_id": "LEGIARTI000046813074",
+            "raw_num": "L134-1",
+            "in_degree": 30
+          },
+          "pos": [
+            9.286,
+            -3.107,
+            18.86
+          ],
+          "idx": 33
+        },
+        {
+          "code_cid": "LEGITEXT000006070719",
+          "titre": "Code pénal",
+          "domain": "penal_justice",
+          "active_articles": 1301,
+          "internal_dangling": 79,
+          "abrogated_targets": 9,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 60.72,
+          "cross_out": 272,
+          "cross_in": 3892,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006417945",
+            "raw_num": "226-13",
+            "in_degree": 755
+          },
+          "pos": [
+            -6.5,
+            3.237,
+            5.477
+          ],
+          "idx": 34
+        },
+        {
+          "code_cid": "LEGITEXT000006070933",
+          "titre": "Code de justice administrative",
+          "domain": "penal_justice",
+          "active_articles": 1279,
+          "internal_dangling": 235,
+          "abrogated_targets": 15,
+          "hierarchy_debt": 3,
+          "dangling_per_1k": 183.74,
+          "cross_out": 357,
+          "cross_in": 172,
+          "top_hub": {
+            "legi_id": "LEGIARTI000038114645",
+            "raw_num": "R123-20",
+            "in_degree": 47
+          },
+          "pos": [
+            -14.4,
+            2.273,
+            6.935
+          ],
+          "idx": 35
+        },
+        {
+          "code_cid": "LEGITEXT000006070239",
+          "titre": "Code électoral",
+          "domain": "admin_public",
+          "active_articles": 1250,
+          "internal_dangling": 71,
+          "abrogated_targets": 27,
+          "hierarchy_debt": 10,
+          "dangling_per_1k": 56.8,
+          "cross_out": 100,
+          "cross_in": 329,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006353028",
+            "raw_num": "L6",
+            "in_degree": 219
+          },
+          "pos": [
+            -4.39,
+            2.656,
+            -16.499
+          ],
+          "idx": 36
+        },
+        {
+          "code_cid": "LEGITEXT000006074068",
+          "titre": "Code des pensions militaires d'invalidité et des victimes de guerre.",
+          "domain": "social_health",
+          "active_articles": 1180,
+          "internal_dangling": 451,
+          "abrogated_targets": 43,
+          "hierarchy_debt": 32,
+          "dangling_per_1k": 382.2,
+          "cross_out": 95,
+          "cross_in": 56,
+          "top_hub": {
+            "legi_id": "LEGIARTI000031710947",
+            "raw_num": "L212-1",
+            "in_degree": 37
+          },
+          "pos": [
+            19.918,
+            0.398,
+            -0.711
+          ],
+          "idx": 37
+        },
+        {
+          "code_cid": "LEGITEXT000006074228",
+          "titre": "Code de la route.",
+          "domain": "education_defense_other",
+          "active_articles": 1174,
+          "internal_dangling": 159,
+          "abrogated_targets": 19,
+          "hierarchy_debt": 4,
+          "dangling_per_1k": 135.43,
+          "cross_out": 475,
+          "cross_in": 439,
+          "top_hub": {
+            "legi_id": "LEGIARTI000054478354",
+            "raw_num": "R311-1",
+            "in_degree": 351
+          },
+          "pos": [
+            12.986,
+            2.388,
+            -9.795
+          ],
+          "idx": 38
+        },
+        {
+          "code_cid": "LEGITEXT000006070299",
+          "titre": "Code général de la propriété des personnes publiques.",
+          "domain": "admin_public",
+          "active_articles": 1132,
+          "internal_dangling": 101,
+          "abrogated_targets": 6,
+          "hierarchy_debt": 1,
+          "dangling_per_1k": 89.22,
+          "cross_out": 660,
+          "cross_in": 278,
+          "top_hub": {
+            "legi_id": "LEGIARTI000025857416",
+            "raw_num": "R2124-65",
+            "in_degree": 153
+          },
+          "pos": [
+            -2.993,
+            3.672,
+            -13.113
+          ],
+          "idx": 39
+        },
+        {
+          "code_cid": "LEGITEXT000006069574",
+          "titre": "Code général des impôts, annexe III, CGIANIII.",
+          "domain": "tax_finance",
+          "active_articles": 1115,
+          "internal_dangling": 418,
+          "abrogated_targets": 48,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 374.89,
+          "cross_out": 1682,
+          "cross_in": 114,
+          "top_hub": {
+            "legi_id": "LEGIARTI000045766417",
+            "raw_num": "2 duodecies",
+            "in_degree": 20
+          },
+          "pos": [
+            9.203,
+            1.677,
+            11.541
+          ],
+          "idx": 40
+        },
+        {
+          "code_cid": "LEGITEXT000006071190",
+          "titre": "Code de la recherche",
+          "domain": "education_defense_other",
+          "active_articles": 1027,
+          "internal_dangling": 86,
+          "abrogated_targets": 12,
+          "hierarchy_debt": 3,
+          "dangling_per_1k": 83.74,
+          "cross_out": 295,
+          "cross_in": 59,
+          "top_hub": {
+            "legi_id": "LEGIARTI000044467582",
+            "raw_num": "L412-1",
+            "in_degree": 148
+          },
+          "pos": [
+            15.125,
+            -1.447,
+            -12.28
+          ],
+          "idx": 41
+        },
+        {
+          "code_cid": "LEGITEXT000006071164",
+          "titre": "Code de l'organisation judiciaire",
+          "domain": "penal_justice",
+          "active_articles": 1019,
+          "internal_dangling": 173,
+          "abrogated_targets": 9,
+          "hierarchy_debt": 1,
+          "dangling_per_1k": 169.77,
+          "cross_out": 94,
+          "cross_in": 125,
+          "top_hub": {
+            "legi_id": "LEGIARTI000048700782",
+            "raw_num": "L211-16",
+            "in_degree": 44
+          },
+          "pos": [
+            -16.664,
+            -2.53,
+            11.65
+          ],
+          "idx": 42
+        },
+        {
+          "code_cid": "LEGITEXT000006069583",
+          "titre": "Livre des procédures fiscales",
+          "domain": "tax_finance",
+          "active_articles": 905,
+          "internal_dangling": 239,
+          "abrogated_targets": 28,
+          "hierarchy_debt": 9,
+          "dangling_per_1k": 264.09,
+          "cross_out": 658,
+          "cross_in": 370,
+          "top_hub": {
+            "legi_id": "LEGIARTI000046869194",
+            "raw_num": "L102 B",
+            "in_degree": 76
+          },
+          "pos": [
+            7.106,
+            1.381,
+            15.833
+          ],
+          "idx": 43
+        },
+        {
+          "code_cid": "LEGITEXT000006070300",
+          "titre": "Code des communes de la Nouvelle-Calédonie",
+          "domain": "admin_public",
+          "active_articles": 815,
+          "internal_dangling": 22,
+          "abrogated_targets": 16,
+          "hierarchy_debt": 4,
+          "dangling_per_1k": 26.99,
+          "cross_out": 76,
+          "cross_in": 27,
+          "top_hub": {
+            "legi_id": "LEGIARTI000043676152",
+            "raw_num": "L121-37-1",
+            "in_degree": 20
+          },
+          "pos": [
+            -0.915,
+            -1.802,
+            -20.604
+          ],
+          "idx": 44
+        },
+        {
+          "code_cid": "LEGITEXT000025024948",
+          "titre": "Code des procédures civiles d'exécution",
+          "domain": "penal_justice",
+          "active_articles": 755,
+          "internal_dangling": 56,
+          "abrogated_targets": 8,
+          "hierarchy_debt": 1,
+          "dangling_per_1k": 74.17,
+          "cross_out": 97,
+          "cross_in": 187,
+          "top_hub": {
+            "legi_id": "LEGIARTI000053936502",
+            "raw_num": "L111-3",
+            "in_degree": 25
+          },
+          "pos": [
+            -18.712,
+            0.19,
+            3.744
+          ],
+          "idx": 45
+        },
+        {
+          "code_cid": "LEGITEXT000006070987",
+          "titre": "Code des postes et des communications électroniques",
+          "domain": "admin_public",
+          "active_articles": 736,
+          "internal_dangling": 103,
+          "abrogated_targets": 42,
+          "hierarchy_debt": 13,
+          "dangling_per_1k": 139.95,
+          "cross_out": 161,
+          "cross_in": 168,
+          "top_hub": {
+            "legi_id": "LEGIARTI000047293234",
+            "raw_num": "L33-1",
+            "in_degree": 112
+          },
+          "pos": [
+            -0.161,
+            -1.001,
+            -18.399
+          ],
+          "idx": 46
+        },
+        {
+          "code_cid": "LEGITEXT000006071360",
+          "titre": "Code de justice militaire.",
+          "domain": "penal_justice",
+          "active_articles": 732,
+          "internal_dangling": 26,
+          "abrogated_targets": 2,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 35.52,
+          "cross_out": 71,
+          "cross_in": 36,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006573567",
+            "raw_num": "L212-146",
+            "in_degree": 10
+          },
+          "pos": [
+            -18.992,
+            -3.552,
+            9.995
+          ],
+          "idx": 47
+        },
+        {
+          "code_cid": "LEGITEXT000006069569",
+          "titre": "Code général des impôts, annexe II, CGIANII.",
+          "domain": "tax_finance",
+          "active_articles": 674,
+          "internal_dangling": 166,
+          "abrogated_targets": 15,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 246.29,
+          "cross_out": 744,
+          "cross_in": 145,
+          "top_hub": {
+            "legi_id": "LEGIARTI000038668407",
+            "raw_num": "286 I",
+            "in_degree": 15
+          },
+          "pos": [
+            13.634,
+            1.698,
+            12.356
+          ],
+          "idx": 48
+        },
+        {
+          "code_cid": "LEGITEXT000006074073",
+          "titre": "Code du tourisme.",
+          "domain": "admin_public",
+          "active_articles": 647,
+          "internal_dangling": 194,
+          "abrogated_targets": 26,
+          "hierarchy_debt": 5,
+          "dangling_per_1k": 299.85,
+          "cross_out": 306,
+          "cross_in": 102,
+          "top_hub": {
+            "legi_id": "LEGIARTI000030404488",
+            "raw_num": "L141-2",
+            "in_degree": 161
+          },
+          "pos": [
+            -2.38,
+            0.938,
+            -17.6
+          ],
+          "idx": 49
+        },
+        {
+          "code_cid": "LEGITEXT000006071335",
+          "titre": "Code du service national",
+          "domain": "education_defense_other",
+          "active_articles": 625,
+          "internal_dangling": 72,
+          "abrogated_targets": 67,
+          "hierarchy_debt": 3,
+          "dangling_per_1k": 115.2,
+          "cross_out": 62,
+          "cross_in": 65,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051372929",
+            "raw_num": "L120-1",
+            "in_degree": 63
+          },
+          "pos": [
+            14.217,
+            -2.552,
+            -15.966
+          ],
+          "idx": 50
+        },
+        {
+          "code_cid": "LEGITEXT000023501962",
+          "titre": "Code minier (nouveau)",
+          "domain": "environment_rural",
+          "active_articles": 571,
+          "internal_dangling": 37,
+          "abrogated_targets": 3,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 64.8,
+          "cross_out": 144,
+          "cross_in": 136,
+          "top_hub": {
+            "legi_id": "LEGIARTI000043975625",
+            "raw_num": "L161-1",
+            "in_degree": 54
+          },
+          "pos": [
+            -17.893,
+            -0.485,
+            -10.697
+          ],
+          "idx": 51
+        },
+        {
+          "code_cid": "LEGITEXT000039086952",
+          "titre": "Code de la justice pénale des mineurs",
+          "domain": "penal_justice",
+          "active_articles": 563,
+          "internal_dangling": 86,
+          "abrogated_targets": 4,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 152.75,
+          "cross_out": 284,
+          "cross_in": 56,
+          "top_hub": {
+            "legi_id": "LEGIARTI000043204083",
+            "raw_num": "L423-6",
+            "in_degree": 44
+          },
+          "pos": [
+            -16.751,
+            2.255,
+            5.609
+          ],
+          "idx": 52
+        },
+        {
+          "code_cid": "LEGITEXT000006074067",
+          "titre": "Code de la mutualité",
+          "domain": "social_health",
+          "active_articles": 533,
+          "internal_dangling": 168,
+          "abrogated_targets": 43,
+          "hierarchy_debt": 11,
+          "dangling_per_1k": 315.2,
+          "cross_out": 295,
+          "cross_in": 184,
+          "top_hub": {
+            "legi_id": "LEGIARTI000042654506",
+            "raw_num": "L510-1",
+            "in_degree": 79
+          },
+          "pos": [
+            17.273,
+            -0.504,
+            4.435
+          ],
+          "idx": 53
+        },
+        {
+          "code_cid": "LEGITEXT000006069576",
+          "titre": "Code général des impôts, annexe IV, CGIANIV.",
+          "domain": "tax_finance",
+          "active_articles": 477,
+          "internal_dangling": 125,
+          "abrogated_targets": 10,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 262.05,
+          "cross_out": 457,
+          "cross_in": 41,
+          "top_hub": {
+            "legi_id": "LEGIARTI000041963475",
+            "raw_num": "18 bis",
+            "in_degree": 25
+          },
+          "pos": [
+            12.593,
+            -0.033,
+            14.684
+          ],
+          "idx": 54
+        },
+        {
+          "code_cid": "LEGITEXT000031366350",
+          "titre": "Code des relations entre le public et l'administration",
+          "domain": "admin_public",
+          "active_articles": 476,
+          "internal_dangling": 77,
+          "abrogated_targets": 6,
+          "hierarchy_debt": 1,
+          "dangling_per_1k": 161.76,
+          "cross_out": 117,
+          "cross_in": 471,
+          "top_hub": {
+            "legi_id": "LEGIARTI000031367431",
+            "raw_num": "L122-1",
+            "in_degree": 130
+          },
+          "pos": [
+            -1.435,
+            1.579,
+            -14.491
+          ],
+          "idx": 55
+        },
+        {
+          "code_cid": "LEGITEXT000006070208",
+          "titre": "Code du domaine de l'Etat",
+          "domain": "admin_public",
+          "active_articles": 472,
+          "internal_dangling": 5,
+          "abrogated_targets": 77,
+          "hierarchy_debt": 70,
+          "dangling_per_1k": 10.59,
+          "cross_out": 25,
+          "cross_in": 273,
+          "top_hub": {
+            "legi_id": "LEGIARTI000019859511",
+            "raw_num": "R128-12",
+            "in_degree": 23
+          },
+          "pos": [
+            2.217,
+            -1.034,
+            -18.87
+          ],
+          "idx": 56
+        },
+        {
+          "code_cid": "LEGITEXT000006070667",
+          "titre": "Code de la voirie routière",
+          "domain": "admin_public",
+          "active_articles": 446,
+          "internal_dangling": 97,
+          "abrogated_targets": 13,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 217.49,
+          "cross_out": 110,
+          "cross_in": 73,
+          "top_hub": {
+            "legi_id": "LEGIARTI000045213817",
+            "raw_num": "L122-4",
+            "in_degree": 33
+          },
+          "pos": [
+            -3.403,
+            0.138,
+            -19.818
+          ],
+          "idx": 57
+        },
+        {
+          "code_cid": "LEGITEXT000006075116",
+          "titre": "Code de l'artisanat",
+          "domain": "education_defense_other",
+          "active_articles": 393,
+          "internal_dangling": 36,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 91.6,
+          "cross_out": 112,
+          "cross_in": 36,
+          "top_hub": {
+            "legi_id": "LEGIARTI000047362238",
+            "raw_num": "L121-1",
+            "in_degree": 29
+          },
+          "pos": [
+            11.765,
+            -0.5,
+            -17.128
+          ],
+          "idx": 58
+        },
+        {
+          "code_cid": "LEGITEXT000006074224",
+          "titre": "Code de l'expropriation pour cause d'utilité publique",
+          "domain": "admin_public",
+          "active_articles": 372,
+          "internal_dangling": 6,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 16.13,
+          "cross_out": 79,
+          "cross_in": 165,
+          "top_hub": {
+            "legi_id": "LEGIARTI000029733586",
+            "raw_num": "L110-1",
+            "in_degree": 18
+          },
+          "pos": [
+            -5.703,
+            0.173,
+            -18.719
+          ],
+          "idx": 59
+        },
+        {
+          "code_cid": "LEGITEXT000006070302",
+          "titre": "Code des pensions civiles et militaires de retraite",
+          "domain": "social_health",
+          "active_articles": 264,
+          "internal_dangling": 44,
+          "abrogated_targets": 4,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 166.67,
+          "cross_out": 127,
+          "cross_in": 108,
+          "top_hub": {
+            "legi_id": "LEGIARTI000019959484",
+            "raw_num": "L16",
+            "in_degree": 694
+          },
+          "pos": [
+            18.689,
+            0.168,
+            -3.041
+          ],
+          "idx": 60
+        },
+        {
+          "code_cid": "LEGITEXT000006071007",
+          "titre": "Code de la Légion d'honneur, de la Médaille militaire et de l'ordre national du Mérite",
+          "domain": "education_defense_other",
+          "active_articles": 230,
+          "internal_dangling": 13,
+          "abrogated_targets": 2,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 56.52,
+          "cross_out": 9,
+          "cross_in": 10,
+          "top_hub": {
+            "legi_id": "LEGIARTI000049215732",
+            "raw_num": "R117",
+            "in_degree": 7
+          },
+          "pos": [
+            16.537,
+            -4.382,
+            -14.434
+          ],
+          "idx": 61
+        },
+        {
+          "code_cid": "LEGITEXT000006070162",
+          "titre": "Code des communes",
+          "domain": "admin_public",
+          "active_articles": 178,
+          "internal_dangling": 0,
+          "abrogated_targets": 19,
+          "hierarchy_debt": 15,
+          "dangling_per_1k": 0.0,
+          "cross_out": 4,
+          "cross_in": 2,
+          "top_hub": {
+            "legi_id": "LEGIARTI000044457873",
+            "raw_num": "L412-55",
+            "in_degree": 19
+          },
+          "pos": [
+            4.437,
+            -3.212,
+            -21.135
+          ],
+          "idx": 62
+        },
+        {
+          "code_cid": "LEGITEXT000006071785",
+          "titre": "Code minier",
+          "domain": "environment_rural",
+          "active_articles": 167,
+          "internal_dangling": 55,
+          "abrogated_targets": 26,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 329.34,
+          "cross_out": 14,
+          "cross_in": 36,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006627426",
+            "raw_num": "131",
+            "in_degree": 10
+          },
+          "pos": [
+            -17.083,
+            -2.582,
+            -13.381
+          ],
+          "idx": 63
+        },
+        {
+          "code_cid": "JORFTEXT000000571356",
+          "titre": "Constitution du 4 octobre 1958",
+          "domain": "constitution",
+          "active_articles": 109,
+          "internal_dangling": 0,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 0,
+          "cross_in": 184,
+          "top_hub": {
+            "legi_id": "LEGIARTI000019241024",
+            "raw_num": "38",
+            "in_degree": 201
+          },
+          "pos": [
+            0.0,
+            11.5,
+            0.0
+          ],
+          "idx": 64
+        },
+        {
+          "code_cid": "LEGITEXT000006069568",
+          "titre": "Code général des impôts annexe I, CGIANI.",
+          "domain": "tax_finance",
+          "active_articles": 71,
+          "internal_dangling": 8,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 112.68,
+          "cross_out": 21,
+          "cross_in": 12,
+          "top_hub": {
+            "legi_id": "LEGIARTI000051821205",
+            "raw_num": "57",
+            "in_degree": 7
+          },
+          "pos": [
+            7.097,
+            -2.232,
+            20.593
+          ],
+          "idx": 65
+        },
+        {
+          "code_cid": "LEGITEXT000006071366",
+          "titre": "Code rural ancien",
+          "domain": "environment_rural",
+          "active_articles": 69,
+          "internal_dangling": 0,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 1,
+          "cross_in": 3,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006580406",
+            "raw_num": "661",
+            "in_degree": 2
+          },
+          "pos": [
+            -15.834,
+            -4.901,
+            -15.985
+          ],
+          "idx": 66
+        },
+        {
+          "code_cid": "LEGITEXT000006074232",
+          "titre": "Code de déontologie des architectes",
+          "domain": "education_defense_other",
+          "active_articles": 48,
+          "internal_dangling": 0,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 2,
+          "cross_in": 0,
+          "top_hub": {
+            "legi_id": "LEGIARTI000054359083",
+            "raw_num": "13",
+            "in_degree": 1
+          },
+          "pos": [
+            18.672,
+            -4.187,
+            -12.554
+          ],
+          "idx": 67
+        },
+        {
+          "code_cid": "LEGITEXT000006074234",
+          "titre": "Code de l'aviation civile",
+          "domain": "civil_commerce",
+          "active_articles": 46,
+          "internal_dangling": 0,
+          "abrogated_targets": 9,
+          "hierarchy_debt": 2,
+          "dangling_per_1k": 0.0,
+          "cross_out": 4,
+          "cross_in": 47,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006844173",
+            "raw_num": "L221-1",
+            "in_degree": 26
+          },
+          "pos": [
+            -1.418,
+            -3.153,
+            22.455
+          ],
+          "idx": 68
+        },
+        {
+          "code_cid": "LEGITEXT000006074066",
+          "titre": "Code des pensions de retraite des marins français du commerce, de pêche ou de plaisance",
+          "domain": "social_health",
+          "active_articles": 32,
+          "internal_dangling": 3,
+          "abrogated_targets": 2,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 93.75,
+          "cross_out": 11,
+          "cross_in": 0,
+          "top_hub": {
+            "legi_id": "LEGIARTI000045087841",
+            "raw_num": "R8",
+            "in_degree": 3
+          },
+          "pos": [
+            20.762,
+            -1.42,
+            1.874
+          ],
+          "idx": 69
+        },
+        {
+          "code_cid": "LEGITEXT000006074233",
+          "titre": "Code des ports maritimes",
+          "domain": "admin_public",
+          "active_articles": 30,
+          "internal_dangling": 0,
+          "abrogated_targets": 2,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 10,
+          "cross_in": 13,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006842930",
+            "raw_num": "R*141-1",
+            "in_degree": 3
+          },
+          "pos": [
+            1.714,
+            -3.519,
+            -21.05
+          ],
+          "idx": 70
+        },
+        {
+          "code_cid": "LEGITEXT000006072637",
+          "titre": "Code de la famille et de l'aide sociale.",
+          "domain": "social_health",
+          "active_articles": 12,
+          "internal_dangling": 0,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 0,
+          "cross_in": 1,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006681356",
+            "raw_num": "161",
+            "in_degree": 11
+          },
+          "pos": [
+            21.197,
+            -3.892,
+            4.644
+          ],
+          "idx": 71
+        },
+        {
+          "code_cid": "LEGITEXT000006071188",
+          "titre": "Code disciplinaire et pénal de la marine marchande.",
+          "domain": "penal_justice",
+          "active_articles": 7,
+          "internal_dangling": 0,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 6,
+          "cross_in": 1,
+          "top_hub": {
+            "legi_id": "LEGIARTI000034886866",
+            "raw_num": "2",
+            "in_degree": 1
+          },
+          "pos": [
+            -21.067,
+            -3.012,
+            7.901
+          ],
+          "idx": 72
+        },
+        {
+          "code_cid": "LEGITEXT000006070666",
+          "titre": "Code des instruments monétaires et des médailles",
+          "domain": "tax_finance",
+          "active_articles": 6,
+          "internal_dangling": 0,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 1,
+          "cross_in": 1,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006398192",
+            "raw_num": "9",
+            "in_degree": 3
+          },
+          "pos": [
+            15.247,
+            -2.219,
+            16.547
+          ],
+          "idx": 73
+        },
+        {
+          "code_cid": "LEGITEXT000006072051",
+          "titre": "Code du travail maritime",
+          "domain": "social_health",
+          "active_articles": 4,
+          "internal_dangling": 0,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 0,
+          "cross_in": 0,
+          "top_hub": null,
+          "pos": [
+            21.202,
+            -4.667,
+            7.532
+          ],
+          "idx": 74
+        },
+        {
+          "code_cid": "LEGITEXT000006074235",
+          "titre": "Code du domaine de l'Etat et des collectivités publiques applicable à la collectivité territoriale de Mayotte",
+          "domain": "admin_public",
+          "active_articles": 3,
+          "internal_dangling": 0,
+          "abrogated_targets": 1,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 0,
+          "cross_in": 0,
+          "top_hub": {
+            "legi_id": "LEGIARTI000006845441",
+            "raw_num": "L410-2",
+            "in_degree": 1
+          },
+          "pos": [
+            -4.505,
+            -2.045,
+            -21.59
+          ],
+          "idx": 75
+        },
+        {
+          "code_cid": "LEGITEXT000006074237",
+          "titre": "Code du domaine public fluvial et de la navigation intérieure",
+          "domain": "admin_public",
+          "active_articles": 1,
+          "internal_dangling": 0,
+          "abrogated_targets": 0,
+          "hierarchy_debt": 0,
+          "dangling_per_1k": 0.0,
+          "cross_out": 0,
+          "cross_in": 0,
+          "top_hub": null,
+          "pos": [
+            -1.799,
+            -2.442,
+            -22.428
+          ],
+          "idx": 76
+        }
+      ],
+      "edges": [
+        [
+          40,
+          20,
+          1336
+        ],
+        [
+          10,
+          34,
+          974
+        ],
+        [
+          2,
+          4,
+          816
+        ],
+        [
+          4,
+          0,
+          684
+        ],
+        [
+          3,
+          1,
+          559
+        ],
+        [
+          48,
+          20,
+          552
+        ],
+        [
+          4,
+          1,
+          513
+        ],
+        [
+          8,
+          5,
+          478
+        ],
+        [
+          0,
+          34,
+          455
+        ],
+        [
+          0,
+          4,
+          453
+        ],
+        [
+          1,
+          4,
+          438
+        ],
+        [
+          2,
+          1,
+          438
+        ],
+        [
+          27,
+          10,
+          420
+        ],
+        [
+          19,
+          6,
+          326
+        ],
+        [
+          13,
+          4,
+          315
+        ],
+        [
+          43,
+          20,
+          310
+        ],
+        [
+          4,
+          13,
+          283
+        ],
+        [
+          20,
+          8,
+          276
+        ],
+        [
+          23,
+          17,
+          262
+        ],
+        [
+          54,
+          20,
+          258
+        ],
+        [
+          39,
+          56,
+          251
+        ],
+        [
+          4,
+          2,
+          236
+        ],
+        [
+          3,
+          34,
+          218
+        ],
+        [
+          4,
+          20,
+          212
+        ],
+        [
+          21,
+          8,
+          208
+        ],
+        [
+          9,
+          1,
+          203
+        ],
+        [
+          0,
+          13,
+          194
+        ],
+        [
+          52,
+          10,
+          193
+        ],
+        [
+          1,
+          34,
+          193
+        ],
+        [
+          6,
+          19,
+          190
+        ],
+        [
+          38,
+          34,
+          189
+        ],
+        [
+          5,
+          8,
+          189
+        ],
+        [
+          4,
+          21,
+          187
+        ],
+        [
+          7,
+          1,
+          187
+        ],
+        [
+          1,
+          5,
+          183
+        ],
+        [
+          13,
+          0,
+          182
+        ],
+        [
+          10,
+          27,
+          180
+        ],
+        [
+          13,
+          1,
+          179
+        ],
+        [
+          2,
+          6,
+          174
+        ],
+        [
+          15,
+          6,
+          174
+        ],
+        [
+          19,
+          12,
+          171
+        ],
+        [
+          8,
+          34,
+          171
+        ],
+        [
+          1,
+          2,
+          168
+        ],
+        [
+          16,
+          34,
+          161
+        ],
+        [
+          13,
+          17,
+          159
+        ],
+        [
+          6,
+          7,
+          158
+        ],
+        [
+          8,
+          21,
+          151
+        ],
+        [
+          1,
+          13,
+          146
+        ],
+        [
+          3,
+          7,
+          146
+        ],
+        [
+          2,
+          9,
+          145
+        ],
+        [
+          5,
+          1,
+          144
+        ],
+        [
+          6,
+          0,
+          143
+        ],
+        [
+          7,
+          20,
+          143
+        ],
+        [
+          7,
+          6,
+          142
+        ],
+        [
+          2,
+          34,
+          140
+        ],
+        [
+          22,
+          34,
+          139
+        ],
+        [
+          53,
+          21,
+          135
+        ],
+        [
+          19,
+          7,
+          134
+        ],
+        [
+          0,
+          9,
+          134
+        ],
+        [
+          15,
+          7,
+          131
+        ],
+        [
+          5,
+          17,
+          130
+        ],
+        [
+          6,
+          34,
+          129
+        ],
+        [
+          14,
+          34,
+          127
+        ],
+        [
+          1,
+          18,
+          127
+        ],
+        [
+          3,
+          38,
+          125
+        ],
+        [
+          2,
+          5,
+          121
+        ],
+        [
+          1,
+          0,
+          121
+        ],
+        [
+          0,
+          1,
+          119
+        ],
+        [
+          12,
+          20,
+          118
+        ],
+        [
+          12,
+          17,
+          118
+        ],
+        [
+          20,
+          2,
+          116
+        ],
+        [
+          12,
+          19,
+          115
+        ],
+        [
+          0,
+          6,
+          114
+        ],
+        [
+          6,
+          2,
+          113
+        ],
+        [
+          2,
+          17,
+          112
+        ],
+        [
+          11,
+          1,
+          110
+        ],
+        [
+          41,
+          9,
+          109
+        ],
+        [
+          3,
+          5,
+          109
+        ],
+        [
+          20,
+          4,
+          109
+        ],
+        [
+          20,
+          12,
+          106
+        ],
+        [
+          7,
+          36,
+          105
+        ],
+        [
+          8,
+          1,
+          105
+        ],
+        [
+          7,
+          19,
+          105
+        ],
+        [
+          20,
+          43,
+          104
+        ],
+        [
+          20,
+          1,
+          103
+        ],
+        [
+          3,
+          6,
+          101
+        ],
+        [
+          8,
+          20,
+          101
+        ],
+        [
+          9,
+          7,
+          98
+        ],
+        [
+          16,
+          14,
+          97
+        ],
+        [
+          16,
+          10,
+          96
+        ],
+        [
+          2,
+          0,
+          94
+        ],
+        [
+          20,
+          17,
+          93
+        ],
+        [
+          9,
+          0,
+          93
+        ],
+        [
+          12,
+          13,
+          93
+        ],
+        [
+          9,
+          2,
+          93
+        ],
+        [
+          28,
+          34,
+          92
+        ],
+        [
+          14,
+          16,
+          91
+        ],
+        [
+          21,
+          5,
+          90
+        ],
+        [
+          33,
+          7,
+          90
+        ],
+        [
+          2,
+          20,
+          89
+        ],
+        [
+          39,
+          7,
+          88
+        ],
+        [
+          32,
+          6,
+          88
+        ],
+        [
+          49,
+          7,
+          87
+        ],
+        [
+          16,
+          7,
+          86
+        ],
+        [
+          12,
+          7,
+          85
+        ],
+        [
+          9,
+          13,
+          85
+        ],
+        [
+          6,
+          38,
+          84
+        ],
+        [
+          31,
+          10,
+          84
+        ],
+        [
+          10,
+          0,
+          83
+        ],
+        [
+          12,
+          5,
+          82
+        ],
+        [
+          4,
+          5,
+          81
+        ],
+        [
+          8,
+          17,
+          79
+        ],
+        [
+          1,
+          9,
+          79
+        ],
+        [
+          54,
+          48,
+          79
+        ],
+        [
+          21,
+          53,
+          78
+        ],
+        [
+          1,
+          20,
+          78
+        ],
+        [
+          7,
+          12,
+          78
+        ],
+        [
+          21,
+          4,
+          77
+        ],
+        [
+          13,
+          34,
+          76
+        ],
+        [
+          8,
+          22,
+          75
+        ],
+        [
+          2,
+          55,
+          74
+        ],
+        [
+          38,
+          10,
+          73
+        ],
+        [
+          0,
+          17,
+          73
+        ],
+        [
+          3,
+          16,
+          72
+        ],
+        [
+          60,
+          4,
+          72
+        ],
+        [
+          10,
+          14,
+          72
+        ],
+        [
+          3,
+          39,
+          72
+        ],
+        [
+          0,
+          14,
+          71
+        ],
+        [
+          6,
+          3,
+          70
+        ],
+        [
+          20,
+          7,
+          70
+        ],
+        [
+          5,
+          2,
+          69
+        ],
+        [
+          20,
+          5,
+          69
+        ],
+        [
+          27,
+          0,
+          69
+        ],
+        [
+          6,
+          55,
+          68
+        ],
+        [
+          12,
+          4,
+          68
+        ],
+        [
+          5,
+          34,
+          67
+        ],
+        [
+          22,
+          0,
+          66
+        ],
+        [
+          27,
+          1,
+          66
+        ],
+        [
+          1,
+          8,
+          66
+        ],
+        [
+          5,
+          22,
+          65
+        ],
+        [
+          6,
+          15,
+          64
+        ],
+        [
+          14,
+          6,
+          64
+        ],
+        [
+          0,
+          7,
+          63
+        ],
+        [
+          40,
+          12,
+          63
+        ],
+        [
+          7,
+          15,
+          62
+        ],
+        [
+          10,
+          38,
+          62
+        ],
+        [
+          24,
+          20,
+          62
+        ],
+        [
+          7,
+          13,
+          61
+        ],
+        [
+          6,
+          51,
+          61
+        ],
+        [
+          3,
+          4,
+          60
+        ],
+        [
+          5,
+          45,
+          60
+        ],
+        [
+          39,
+          6,
+          59
+        ],
+        [
+          7,
+          5,
+          59
+        ],
+        [
+          29,
+          20,
+          59
+        ],
+        [
+          14,
+          9,
+          58
+        ],
+        [
+          51,
+          6,
+          58
+        ],
+        [
+          19,
+          2,
+          58
+        ],
+        [
+          3,
+          10,
+          57
+        ],
+        [
+          25,
+          1,
+          57
+        ],
+        [
+          6,
+          14,
+          57
+        ],
+        [
+          7,
+          0,
+          56
+        ],
+        [
+          21,
+          17,
+          55
+        ],
+        [
+          1,
+          6,
+          54
+        ],
+        [
+          34,
+          10,
+          54
+        ],
+        [
+          13,
+          9,
+          54
+        ],
+        [
+          20,
+          21,
+          53
+        ],
+        [
+          19,
+          5,
+          53
+        ],
+        [
+          35,
+          6,
+          52
+        ],
+        [
+          49,
+          19,
+          52
+        ],
+        [
+          8,
+          6,
+          52
+        ],
+        [
+          1,
+          23,
+          51
+        ],
+        [
+          0,
+          28,
+          51
+        ],
+        [
+          19,
+          30,
+          51
+        ],
+        [
+          16,
+          1,
+          50
+        ],
+        [
+          0,
+          5,
+          50
+        ],
+        [
+          35,
+          7,
+          50
+        ],
+        [
+          12,
+          34,
+          50
+        ],
+        [
+          0,
+          2,
+          49
+        ],
+        [
+          10,
+          16,
+          49
+        ],
+        [
+          9,
+          4,
+          49
+        ],
+        [
+          5,
+          23,
+          49
+        ],
+        [
+          22,
+          17,
+          49
+        ],
+        [
+          25,
+          34,
+          49
+        ],
+        [
+          7,
+          3,
+          49
+        ],
+        [
+          2,
+          32,
+          49
+        ],
+        [
+          5,
+          4,
+          48
+        ],
+        [
+          25,
+          9,
+          48
+        ],
+        [
+          28,
+          12,
+          48
+        ],
+        [
+          4,
+          34,
+          48
+        ],
+        [
+          8,
+          4,
+          48
+        ],
+        [
+          10,
+          17,
+          47
+        ],
+        [
+          0,
+          10,
+          47
+        ],
+        [
+          12,
+          1,
+          47
+        ],
+        [
+          20,
+          13,
+          46
+        ],
+        [
+          2,
+          7,
+          46
+        ],
+        [
+          19,
+          15,
+          46
+        ],
+        [
+          7,
+          64,
+          45
+        ],
+        [
+          22,
+          8,
+          45
+        ],
+        [
+          43,
+          4,
+          45
+        ],
+        [
+          20,
+          0,
+          45
+        ],
+        [
+          6,
+          32,
+          45
+        ],
+        [
+          5,
+          20,
+          45
+        ],
+        [
+          27,
+          34,
+          44
+        ],
+        [
+          4,
+          8,
+          44
+        ],
+        [
+          28,
+          1,
+          44
+        ],
+        [
+          28,
+          20,
+          44
+        ],
+        [
+          40,
+          8,
+          44
+        ],
+        [
+          19,
+          3,
+          44
+        ],
+        [
+          3,
+          68,
+          43
+        ],
+        [
+          34,
+          0,
+          43
+        ],
+        [
+          6,
+          10,
+          43
+        ],
+        [
+          13,
+          12,
+          43
+        ],
+        [
+          30,
+          19,
+          43
+        ],
+        [
+          7,
+          16,
+          43
+        ],
+        [
+          18,
+          1,
+          42
+        ],
+        [
+          13,
+          7,
+          42
+        ],
+        [
+          32,
+          34,
+          42
+        ],
+        [
+          12,
+          6,
+          41
+        ],
+        [
+          9,
+          25,
+          41
+        ],
+        [
+          3,
+          11,
+          41
+        ],
+        [
+          19,
+          55,
+          40
+        ],
+        [
+          39,
+          19,
+          39
+        ],
+        [
+          52,
+          27,
+          39
+        ],
+        [
+          43,
+          8,
+          39
+        ],
+        [
+          15,
+          5,
+          39
+        ],
+        [
+          8,
+          53,
+          39
+        ],
+        [
+          29,
+          15,
+          39
+        ],
+        [
+          15,
+          12,
+          39
+        ],
+        [
+          9,
+          34,
+          39
+        ],
+        [
+          22,
+          2,
+          39
+        ],
+        [
+          4,
+          17,
+          38
+        ],
+        [
+          5,
+          36,
+          38
+        ],
+        [
+          0,
+          35,
+          38
+        ],
+        [
+          0,
+          22,
+          38
+        ],
+        [
+          53,
+          8,
+          38
+        ],
+        [
+          18,
+          10,
+          38
+        ],
+        [
+          31,
+          0,
+          37
+        ],
+        [
+          24,
+          26,
+          37
+        ],
+        [
+          55,
+          7,
+          37
+        ],
+        [
+          40,
+          5,
+          37
+        ],
+        [
+          29,
+          3,
+          37
+        ],
+        [
+          47,
+          34,
+          37
+        ],
+        [
+          20,
+          19,
+          37
+        ],
+        [
+          2,
+          36,
+          37
+        ],
+        [
+          4,
+          60,
+          36
+        ],
+        [
+          54,
+          40,
+          36
+        ],
+        [
+          16,
+          3,
+          36
+        ],
+        [
+          23,
+          42,
+          35
+        ],
+        [
+          51,
+          63,
+          35
+        ],
+        [
+          35,
+          16,
+          35
+        ],
+        [
+          1,
+          7,
+          35
+        ],
+        [
+          38,
+          7,
+          35
+        ],
+        [
+          11,
+          0,
+          34
+        ],
+        [
+          43,
+          5,
+          34
+        ],
+        [
+          7,
+          55,
+          34
+        ],
+        [
+          21,
+          2,
+          34
+        ],
+        [
+          30,
+          34,
+          34
+        ],
+        [
+          16,
+          0,
+          34
+        ],
+        [
+          5,
+          58,
+          33
+        ],
+        [
+          12,
+          0,
+          33
+        ],
+        [
+          6,
+          16,
+          33
+        ],
+        [
+          20,
+          6,
+          33
+        ],
+        [
+          6,
+          21,
+          33
+        ],
+        [
+          38,
+          3,
+          32
+        ],
+        [
+          0,
+          12,
+          32
+        ],
+        [
+          2,
+          22,
+          32
+        ],
+        [
+          3,
+          14,
+          32
+        ],
+        [
+          28,
+          5,
+          31
+        ],
+        [
+          0,
+          16,
+          31
+        ],
+        [
+          26,
+          34,
+          31
+        ],
+        [
+          34,
+          16,
+          31
+        ],
+        [
+          5,
+          19,
+          31
+        ],
+        [
+          17,
+          1,
+          31
+        ],
+        [
+          32,
+          2,
+          31
+        ],
+        [
+          6,
+          30,
+          31
+        ],
+        [
+          30,
+          20,
+          31
+        ],
+        [
+          6,
+          5,
+          30
+        ],
+        [
+          41,
+          0,
+          30
+        ],
+        [
+          46,
+          14,
+          30
+        ],
+        [
+          4,
+          35,
+          30
+        ],
+        [
+          7,
+          2,
+          30
+        ],
+        [
+          39,
+          12,
+          30
+        ],
+        [
+          6,
+          39,
+          30
+        ],
+        [
+          44,
+          7,
+          30
+        ],
+        [
+          43,
+          1,
+          30
+        ],
+        [
+          7,
+          30,
+          29
+        ],
+        [
+          40,
+          43,
+          29
+        ],
+        [
+          15,
+          22,
+          29
+        ],
+        [
+          14,
+          1,
+          29
+        ],
+        [
+          12,
+          15,
+          29
+        ],
+        [
+          31,
+          20,
+          29
+        ],
+        [
+          47,
+          10,
+          29
+        ],
+        [
+          2,
+          19,
+          28
+        ],
+        [
+          15,
+          34,
+          28
+        ],
+        [
+          19,
+          39,
+          28
+        ],
+        [
+          36,
+          7,
+          28
+        ],
+        [
+          41,
+          11,
+          28
+        ],
+        [
+          38,
+          21,
+          27
+        ],
+        [
+          0,
+          23,
+          27
+        ],
+        [
+          34,
+          38,
+          27
+        ],
+        [
+          52,
+          34,
+          27
+        ],
+        [
+          8,
+          10,
+          27
+        ],
+        [
+          14,
+          55,
+          27
+        ],
+        [
+          1,
+          12,
+          27
+        ],
+        [
+          53,
+          4,
+          27
+        ],
+        [
+          39,
+          17,
+          27
+        ],
+        [
+          12,
+          21,
+          27
+        ],
+        [
+          49,
+          20,
+          27
+        ],
+        [
+          6,
+          1,
+          27
+        ],
+        [
+          18,
+          34,
+          26
+        ],
+        [
+          4,
+          45,
+          26
+        ],
+        [
+          22,
+          5,
+          26
+        ],
+        [
+          1,
+          43,
+          26
+        ],
+        [
+          19,
+          32,
+          26
+        ],
+        [
+          20,
+          15,
+          26
+        ],
+        [
+          4,
+          12,
+          25
+        ],
+        [
+          30,
+          39,
+          25
+        ],
+        [
+          13,
+          22,
+          25
+        ],
+        [
+          22,
+          46,
+          25
+        ],
+        [
+          14,
+          15,
+          25
+        ],
+        [
+          10,
+          20,
+          25
+        ],
+        [
+          6,
+          36,
+          25
+        ],
+        [
+          10,
+          6,
+          25
+        ],
+        [
+          45,
+          17,
+          25
+        ],
+        [
+          9,
+          60,
+          25
+        ],
+        [
+          54,
+          43,
+          25
+        ],
+        [
+          24,
+          29,
+          25
+        ],
+        [
+          16,
+          55,
+          24
+        ],
+        [
+          4,
+          23,
+          24
+        ],
+        [
+          60,
+          11,
+          24
+        ],
+        [
+          6,
+          22,
+          24
+        ],
+        [
+          53,
+          5,
+          24
+        ],
+        [
+          48,
+          5,
+          24
+        ],
+        [
+          3,
+          29,
+          24
+        ],
+        [
+          14,
+          60,
+          24
+        ],
+        [
+          22,
+          10,
+          24
+        ],
+        [
+          41,
+          1,
+          24
+        ],
+        [
+          42,
+          10,
+          24
+        ],
+        [
+          29,
+          6,
+          24
+        ],
+        [
+          11,
+          7,
+          24
+        ],
+        [
+          21,
+          22,
+          24
+        ],
+        [
+          55,
+          30,
+          24
+        ],
+        [
+          4,
+          3,
+          24
+        ],
+        [
+          46,
+          34,
+          24
+        ],
+        [
+          49,
+          3,
+          24
+        ],
+        [
+          43,
+          34,
+          23
+        ],
+        [
+          3,
+          20,
+          23
+        ],
+        [
+          36,
+          64,
+          23
+        ],
+        [
+          25,
+          7,
+          23
+        ],
+        [
+          20,
+          34,
+          23
+        ]
+      ]
+    },
+    "witnesses": [
+      {
+        "id": "CLIFF_7M",
+        "label": "7m ineligible cliff (0 EUR)",
+        "theorem": "FrLaw.cliff_7_to_8_witness",
+        "months": 7,
+        "salary_eur": 3000.0,
+        "regime": "2017",
+        "amount_eur": 0.0,
+        "diff_cents": 0,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 7,
+          "calculation_months": 7,
+          "service_months_count": 7,
+          "last_n_months_total_cents": 2100000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "CLIFF_8M",
+        "label": "8m eligible jump (500.00 EUR)",
+        "theorem": "FrLaw.cliff_7_to_8_witness",
+        "months": 8,
+        "salary_eur": 3000.0,
+        "regime": "2017",
+        "amount_eur": 500.0,
+        "diff_cents": 0,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 8,
+          "calculation_months": 8,
+          "service_months_count": 8,
+          "last_n_months_total_cents": 2400000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "MACRON_9M",
+        "label": "9m Macron strict gain (0 -> 562.50 EUR)",
+        "theorem": "FrLaw.macron_2017_strict_gain_9m",
+        "months": 9,
+        "salary_eur": 3000.0,
+        "regime": "2017",
+        "amount_eur": 562.5,
+        "diff_cents": 0,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 9,
+          "calculation_months": 9,
+          "service_months_count": 9,
+          "last_n_months_total_cents": 2700000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "TEN_YEAR_KINK",
+        "label": "120m 10-year continuity kink (7,500 EUR = 2.5x)",
+        "theorem": "FrLaw.ten_year_boundary_continuous",
+        "months": 120,
+        "salary_eur": 3000.0,
+        "regime": "2017",
+        "amount_eur": 7500.0,
+        "diff_cents": 0,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 120,
+          "calculation_months": 120,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 3600000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "INAPT_5M",
+        "label": "5m L. 1226-14 waives 8m cliff (625.00 EUR)",
+        "theorem": "FrLaw.inaptitude_waives_8m_cliff_witness",
+        "months": 5,
+        "salary_eur": 3000.0,
+        "regime": "inaptitude",
+        "amount_eur": 625.0,
+        "diff_cents": 0,
+        "lab_input": {
+          "mode": "slice2",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 5,
+          "calculation_months": 5,
+          "service_months_count": 5,
+          "last_n_months_total_cents": 1500000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "INAPT_121M_PREROUND",
+        "label": "121m Inaptitude pre-rounding diff (-1 cent)",
+        "theorem": "FrLaw.inaptitude_dominates_double_standard",
+        "months": 121,
+        "salary_eur": 3000.0,
+        "regime": "inaptitude",
+        "amount_eur": 15166.67,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice2",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "abusive_refusal": false,
+          "eligibility_months": 121,
+          "calculation_months": 121,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 3600000,
+          "last_3m_regular_cents": 900000,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_878",
+        "label": "Vector #878: IEEE-754 .5c midpoint (16m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 16,
+        "salary_eur": 9577.73,
+        "regime": "ieee754",
+        "amount_eur": 3192.58,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 10,
+          "calculation_months": 16,
+          "service_months_count": 10,
+          "last_n_months_total_cents": 4597308,
+          "last_3m_regular_cents": 2298654,
+          "last_3m_annual_bonus_cents": 2298654
+        }
+      },
+      {
+        "id": "VEC_879",
+        "label": "Vector #879: IEEE-754 .5c midpoint (16m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 16,
+        "salary_eur": 9577.73,
+        "regime": "ieee754",
+        "amount_eur": 3192.58,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 10,
+          "calculation_months": 16,
+          "service_months_count": 10,
+          "last_n_months_total_cents": 6895962,
+          "last_3m_regular_cents": 2298654,
+          "last_3m_annual_bonus_cents": 2298654
+        }
+      },
+      {
+        "id": "VEC_1548",
+        "label": "Vector #1548: IEEE-754 .5c midpoint (165m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 165,
+        "salary_eur": 2032.61,
+        "regime": "ieee754",
+        "amount_eur": 7622.28,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 161,
+          "calculation_months": 165,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 2212589,
+          "last_3m_regular_cents": 75513,
+          "last_3m_annual_bonus_cents": 2137076
+        }
+      },
+      {
+        "id": "VEC_1792",
+        "label": "Vector #1792: IEEE-754 .5c midpoint (348m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 348,
+        "salary_eur": 3703.65,
+        "regime": "ieee754",
+        "amount_eur": 32715.58,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 347,
+          "calculation_months": 348,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 4444380,
+          "last_3m_regular_cents": 0,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_2241",
+        "label": "Vector #2241: IEEE-754 .5c midpoint (148m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 148,
+        "salary_eur": 10876.95,
+        "regime": "ieee754",
+        "amount_eur": 35652.23,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 148,
+          "calculation_months": 148,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 3263085,
+          "last_3m_regular_cents": 3263085,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_2242",
+        "label": "Vector #2242: IEEE-754 .5c midpoint (148m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 148,
+        "salary_eur": 10876.95,
+        "regime": "ieee754",
+        "amount_eur": 35652.23,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 148,
+          "calculation_months": 148,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 6526170,
+          "last_3m_regular_cents": 3263085,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_2577",
+        "label": "Vector #2577: IEEE-754 .5c midpoint (435m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 435,
+        "salary_eur": 1342.78,
+        "regime": "ieee754",
+        "amount_eur": 15106.28,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 433,
+          "calculation_months": 435,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 402858,
+          "last_3m_regular_cents": 402834,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_2616",
+        "label": "Vector #2616: IEEE-754 .5c midpoint (15m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 15,
+        "salary_eur": 0.24,
+        "regime": "ieee754",
+        "amount_eur": 0.08,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "FAUTE_SIMPLE",
+          "eligibility_months": 10,
+          "calculation_months": 15,
+          "service_months_count": 10,
+          "last_n_months_total_cents": 240,
+          "last_3m_regular_cents": 0,
+          "last_3m_annual_bonus_cents": 120
+        }
+      },
+      {
+        "id": "VEC_3014",
+        "label": "Vector #3014: IEEE-754 .5c midpoint (294m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 294,
+        "salary_eur": 125.6,
+        "regime": "ieee754",
+        "amount_eur": 921.09,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 288,
+          "calculation_months": 294,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 150723,
+          "last_3m_regular_cents": 0,
+          "last_3m_annual_bonus_cents": 150723
+        }
+      },
+      {
+        "id": "VEC_3031",
+        "label": "Vector #3031: IEEE-754 .5c midpoint (14m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 14,
+        "salary_eur": 38.76,
+        "regime": "ieee754",
+        "amount_eur": 11.31,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 11,
+          "calculation_months": 14,
+          "service_months_count": 11,
+          "last_n_months_total_cents": 12114,
+          "last_3m_regular_cents": 11628,
+          "last_3m_annual_bonus_cents": 0
+        }
+      },
+      {
+        "id": "VEC_3395",
+        "label": "Vector #3395: IEEE-754 .5c midpoint (408m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 408,
+        "salary_eur": 5.12,
+        "regime": "ieee754",
+        "amount_eur": 53.73,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "FAUTE_SIMPLE",
+          "eligibility_months": 404,
+          "calculation_months": 408,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 6140,
+          "last_3m_regular_cents": 0,
+          "last_3m_annual_bonus_cents": 3070
+        }
+      },
+      {
+        "id": "VEC_3460",
+        "label": "Vector #3460: IEEE-754 .5c midpoint (9m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 9,
+        "salary_eur": 427.44,
+        "regime": "ieee754",
+        "amount_eur": 80.15,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 8,
+          "calculation_months": 9,
+          "service_months_count": 8,
+          "last_n_months_total_cents": 128994,
+          "last_3m_regular_cents": 127978,
+          "last_3m_annual_bonus_cents": 1016
+        }
+      },
+      {
+        "id": "VEC_4128",
+        "label": "Vector #4128: IEEE-754 .5c midpoint (16m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 16,
+        "salary_eur": 14583.56,
+        "regime": "ieee754",
+        "amount_eur": 4861.19,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 12,
+          "calculation_months": 16,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 17500266,
+          "last_3m_regular_cents": 1250133,
+          "last_3m_annual_bonus_cents": 1250133
+        }
+      },
+      {
+        "id": "VEC_4211",
+        "label": "Vector #4211: IEEE-754 .5c midpoint (246m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 246,
+        "salary_eur": 94.32,
+        "regime": "ieee754",
+        "amount_eur": 565.91,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "FAUTE_SIMPLE",
+          "eligibility_months": 240,
+          "calculation_months": 246,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 113181,
+          "last_3m_regular_cents": 0,
+          "last_3m_annual_bonus_cents": 113034
+        }
+      },
+      {
+        "id": "VEC_4255",
+        "label": "Vector #4255: IEEE-754 .5c midpoint (228m)",
+        "theorem": "FrLaw.severance_monotone_cents",
+        "months": 228,
+        "salary_eur": 234.49,
+        "regime": "ieee754",
+        "amount_eur": 1289.7,
+        "diff_cents": -1,
+        "lab_input": {
+          "mode": "slice1",
+          "contract_type": "CDI",
+          "fault_level": "NONE",
+          "eligibility_months": 223,
+          "calculation_months": 228,
+          "service_months_count": 12,
+          "last_n_months_total_cents": 70347,
+          "last_3m_regular_cents": 70347,
+          "last_3m_annual_bonus_cents": 0
+        }
+      }
+    ],
+    "const_anchors": [
+      {
+        "legi_id": "LEGIARTI000019240997",
+        "code_cid": "JORFTEXT000000571356",
+        "code_titre": "Constitution du 4 octobre 1958",
+        "raw_num": "1",
+        "etat": "VIGUEUR",
+        "date_debut": "2008-07-25",
+        "contenu_text": "La France est une République indivisible, laïque, démocratique et sociale. Elle assure l'égalité devant la loi de tous les citoyens sans distinction d'origine, de race ou de religion."
+      },
+      {
+        "legi_id": "LEGIARTI000049255019",
+        "code_cid": "JORFTEXT000000571356",
+        "code_titre": "Constitution du 4 octobre 1958",
+        "raw_num": "34",
+        "etat": "VIGUEUR",
+        "date_debut": "2024-03-10",
+        "contenu_text": "La loi fixe les règles concernant : -les droits civiques et les garanties fondamentales accordées aux citoyens pour l'exercice des libertés publiques..."
+      },
+      {
+        "legi_id": "LEGIARTI000019240655",
+        "code_cid": "JORFTEXT000000571356",
+        "code_titre": "Constitution du 4 octobre 1958",
+        "raw_num": "89",
+        "etat": "VIGUEUR",
+        "date_debut": "2008-07-25",
+        "contenu_text": "L'initiative de la révision de la Constitution appartient concurremment au Président de la République sur proposition du Premier ministre et aux membres du Parlement... La forme républicaine du Gouvernement ne peut faire l'objet d'une révision."
+      }
+    ],
+    "fallback_edges": [
+      {
+        "src_legi_id": "LEGIARTI000035644687",
+        "src_raw_num": "R1234-1",
+        "src_code_cid": "LEGITEXT000006072050",
+        "src_code_titre": "Code du travail",
+        "dst_legi_id": "LEGIARTI000035644154",
+        "link_kind": "prose"
+      },
+      {
+        "src_legi_id": "LEGIARTI000006900981",
+        "src_raw_num": "L1226-14",
+        "src_code_cid": "LEGITEXT000006072050",
+        "src_code_titre": "Code du travail",
+        "dst_legi_id": "LEGIARTI000035644154",
+        "link_kind": "prose"
+      },
+      {
+        "src_legi_id": "LEGIARTI000006527466",
+        "src_raw_num": "18",
+        "src_code_cid": "JORFTEXT000000571356",
+        "src_code_titre": "Constitution du 4 octobre 1958",
+        "dst_legi_id": "LEGIARTI000006527528",
+        "link_kind": "prose"
+      },
+      {
+        "src_legi_id": "LEGIARTI000006527483",
+        "src_raw_num": "24",
+        "src_code_cid": "JORFTEXT000000571356",
+        "src_code_titre": "Constitution du 4 octobre 1958",
+        "dst_legi_id": "LEGIARTI000006527528",
+        "link_kind": "prose"
+      },
+      {
+        "src_legi_id": "LEGIARTI000006527532",
+        "src_raw_num": "30",
+        "src_code_cid": "JORFTEXT000000571356",
+        "src_code_titre": "Constitution du 4 octobre 1958",
+        "dst_legi_id": "LEGIARTI000006527528",
+        "link_kind": "prose"
+      }
+    ],
+    "entrenched_provisions": {
+      "LEGIARTI000019240655": "Constitution du 4 octobre 1958, Art. 89 al. 5: \"La forme républicaine du Gouvernement ne peut faire l'objet d'une révision.\"",
+      "LEGIARTI000019240997": "Constitution du 4 octobre 1958, Art. 1: \"La France est une République indivisible, laïque, démocratique et sociale.\""
+    }
   }
 }

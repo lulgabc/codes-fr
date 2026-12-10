@@ -70,6 +70,10 @@ def test_prebuilt_data_snapshot_integrity() -> None:
     assert wa["bills"]["full52"]["patch_summary"]["total_operations"] == 426
     assert len(wb["theorems"]) == 14
     assert all(t["axioms"] == "[propext, Quot.sound]" for t in wb["theorems"])
+    atlas = d["atlas_3d"]
+    assert len(atlas["galaxy"]["nodes"]) == 77
+    assert len(atlas["galaxy"]["edges"]) >= 100
+    assert len(atlas["witnesses"]) >= 6
 
 
 def test_static_pages_and_health(live_server: str) -> None:
@@ -77,8 +81,14 @@ def test_static_pages_and_health(live_server: str) -> None:
         assert resp.status == 200
         html = resp.read().decode("utf-8")
         assert 'role="tablist"' in html
+        assert 'id="tab-atlas"' in html
         assert 'id="article-dialog"' in html
         assert "Codes-FR" in html
+
+    for rel_asset in ("atlas3d.js", "vendor/three.bundle.min.js", "vendor/THREE-LICENSE.txt"):
+        with _http_open(f"{live_server}/{rel_asset}", timeout=5) as resp:
+            assert resp.status == 200
+            assert len(resp.read()) > 100
 
     status, health = _http_json(f"{live_server}/api/health?v=1")
     assert status == 200
@@ -235,3 +245,15 @@ def test_ci_fallback_rest_endpoints(live_server: str, monkeypatch: pytest.Monkey
     assert status_l == 200
     assert lint["broken_incoming_total"] == 3
     assert len(lint["entrenchment_warnings"]) == 1
+
+
+def test_build_standalone_github_pages(tmp_path: Path) -> None:
+    from scripts.build_pages import build_pages
+
+    root = Path(__file__).resolve().parent.parent
+    summary = build_pages(root, tmp_path / "site")
+    assert summary["galaxy_nodes"] == 77
+    assert summary["galaxy_edges"] >= 100
+    assert (tmp_path / "site" / ".nojekyll").exists()
+    assert (tmp_path / "site" / "3d.html").exists()
+    assert (tmp_path / "site" / "vendor" / "three.bundle.min.js").exists()

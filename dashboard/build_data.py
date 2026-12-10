@@ -6,10 +6,18 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import json
+import math
 from pathlib import Path
 import re
+import sys
 
 import duckdb
+
+_ROOT_FOR_IMPORT = Path(__file__).resolve().parent.parent
+if str(_ROOT_FOR_IMPORT) not in sys.path:
+    sys.path.insert(0, str(_ROOT_FOR_IMPORT))
+
+from dashboard import corpus_api  # noqa: E402
 
 
 THEOREM_CATALOG = [
@@ -351,6 +359,350 @@ def _build_workspace_b(root: Path) -> dict:
     }
 
 
+def _classify_code_domain(code_cid: str, titre: str) -> str:
+    if code_cid == "JORFTEXT000000571356":
+        return "constitution"
+    t = titre.lower()
+    if any(k in t for k in ("travail", "sécurité sociale", "santé", "action sociale", "famille", "mutualité", "pensions")):
+        return "social_health"
+    if any(k in t for k in ("impôt", "fisc", "monétaire", "douane", "assurance", "juridictions financières")):
+        return "tax_finance"
+    if any(k in t for k in ("pénal", "organisation judiciaire", "justice", "procédures civiles", "entrée et séjour", "disciplinaire")):
+        return "penal_justice"
+    if any(k in t for k in ("civil", "commerce", "consommation", "propriété intellectuelle")):
+        return "civil_commerce"
+    if any(k in t for k in ("environnement", "rural", "forestier", "minier", "énergie", "urbanisme", "construction", "patrimoine")):
+        return "environment_rural"
+    if any(k in t for k in ("collectivités", "communes", "fonction publique", "commande publique", "domaine", "propriété des personnes", "électoral", "postes", "voirie", "ports", "aviation", "transport", "tourisme", "expropriation", "relations entre")):
+        return "admin_public"
+    return "education_defense_other"
+
+
+def _build_atlas_3d(root: Path, codes_summary: list[dict]) -> dict:
+    """Build compact 3D Galaxy topology (77 codes + Top 350 cross-code pairs) & Labor Law witness pins."""
+    ws_a = root / "fr-law-linker"
+    ws_b = root / "fr-law-semantics"
+    conn = duckdb.connect(str(ws_a / "data" / "snapshot.duckdb"), read_only=True)
+    try:
+        agg_row = conn.execute(
+            """
+            SELECT COUNT(*) AS total_edges, COUNT(DISTINCT (a1.code_cid, a2.code_cid)) AS pair_count
+            FROM xml_links l
+            JOIN articles a1 ON l.src_id = a1.legi_id
+            JOIN articles a2 ON l.dst_id = a2.legi_id
+            WHERE a1.code_cid != a2.code_cid AND l.sens = 'cible'
+            """
+        ).fetchone()
+        total_cross_edges = int(agg_row[0])
+        total_cross_pairs = int(agg_row[1])
+
+        top_pairs_raw = conn.execute(
+            """
+            SELECT a1.code_cid, a2.code_cid, COUNT(*) AS cnt
+            FROM xml_links l
+            JOIN articles a1 ON l.src_id = a1.legi_id
+            JOIN articles a2 ON l.dst_id = a2.legi_id
+            WHERE a1.code_cid != a2.code_cid AND l.sens = 'cible'
+            GROUP BY 1, 2
+            ORDER BY 3 DESC
+            LIMIT 350
+            """
+        ).fetchall()
+
+        out_cross_rows = conn.execute(
+            """
+            SELECT a1.code_cid, COUNT(*) AS cnt
+            FROM xml_links l
+            JOIN articles a1 ON l.src_id = a1.legi_id
+            JOIN articles a2 ON l.dst_id = a2.legi_id
+            WHERE a1.code_cid != a2.code_cid AND l.sens = 'cible'
+            GROUP BY 1
+            """
+        ).fetchall()
+        in_cross_rows = conn.execute(
+            """
+            SELECT a2.code_cid, COUNT(*) AS cnt
+            FROM xml_links l
+            JOIN articles a1 ON l.src_id = a1.legi_id
+            JOIN articles a2 ON l.dst_id = a2.legi_id
+            WHERE a1.code_cid != a2.code_cid AND l.sens = 'cible'
+            GROUP BY 1
+            """
+        ).fetchall()
+
+        top_hub_rows = conn.execute(
+            """
+            SELECT legi_id, code_cid, raw_num, indeg
+            FROM (
+                SELECT a.legi_id, a.code_cid, a.raw_num, COUNT(DISTINCT l.src_id) AS indeg,
+                       ROW_NUMBER() OVER (PARTITION BY a.code_cid ORDER BY COUNT(DISTINCT l.src_id) DESC, a.legi_id) AS rn
+                FROM xml_links l
+                JOIN articles a ON l.dst_id = a.legi_id
+                WHERE l.sens = 'cible' AND l.typelien LIKE 'CITATION%'
+                GROUP BY 1, 2, 3
+            )
+            WHERE rn = 1
+            """
+        ).fetchall()
+    finally:
+        conn.close()
+
+    out_cross_map = {r[0]: int(r[1]) for r in out_cross_rows}
+    in_cross_map = {r[0]: int(r[1]) for r in in_cross_rows}
+    top_hub_map = {r[1]: {"legi_id": r[0], "raw_num": r[2] or "", "in_degree": int(r[3])} for r in top_hub_rows}
+
+    sector_order = [
+        "social_health",
+        "tax_finance",
+        "civil_commerce",
+        "penal_justice",
+        "environment_rural",
+        "admin_public",
+        "education_defense_other",
+    ]
+    by_domain: dict[str, list[dict]] = defaultdict(list)
+    for c in codes_summary:
+        dom = _classify_code_domain(c["code_cid"], c["titre"])
+        by_domain[dom].append(c)
+
+    nodes_unsorted: list[dict] = []
+    # Constitution at Kelsenian apex
+    for c in by_domain.get("constitution", []):
+        cid = c["code_cid"]
+        nodes_unsorted.append(
+            {
+                "code_cid": cid,
+                "titre": c["titre"],
+                "domain": "constitution",
+                "active_articles": c["active_articles"],
+                "internal_dangling": c["internal_dangling"],
+                "abrogated_targets": c["abrogated_targets"],
+                "hierarchy_debt": c["hierarchy_debt"],
+                "dangling_per_1k": c["dangling_per_1k"],
+                "cross_out": out_cross_map.get(cid, 0),
+                "cross_in": in_cross_map.get(cid, 0),
+                "top_hub": top_hub_map.get(cid),
+                "pos": [0.0, 11.5, 0.0],
+            }
+        )
+
+    sector_span = (2.0 * math.pi) / len(sector_order)
+    for s_idx, dom in enumerate(sector_order):
+        group = sorted(
+            by_domain.get(dom, []),
+            key=lambda x: (-(in_cross_map.get(x["code_cid"], 0) + out_cross_map.get(x["code_cid"], 0)), -x["active_articles"]),
+        )
+        base_angle = s_idx * sector_span
+        n_grp = max(1, len(group))
+        for j, c in enumerate(group):
+            cid = c["code_cid"]
+            ring_pos = j / max(1, n_grp - 1) if n_grp > 1 else 0.25
+            radius = 8.5 + 14.0 * math.sqrt(ring_pos)
+            # Gentle harmonic angular spread within the sector so neighbors never overlap
+            angle_offset = ((j % 5) - 2) * (sector_span * 0.14) + ((j // 5) * 0.09)
+            angle = base_angle + angle_offset
+            y_val = 4.2 - 7.8 * ring_pos + 1.4 * math.sin((j + s_idx) * 1.3)
+            x_val = round(radius * math.cos(angle), 3)
+            z_val = round(radius * math.sin(angle), 3)
+            nodes_unsorted.append(
+                {
+                    "code_cid": cid,
+                    "titre": c["titre"],
+                    "domain": dom,
+                    "active_articles": c["active_articles"],
+                    "internal_dangling": c["internal_dangling"],
+                    "abrogated_targets": c["abrogated_targets"],
+                    "hierarchy_debt": c["hierarchy_debt"],
+                    "dangling_per_1k": c["dangling_per_1k"],
+                    "cross_out": out_cross_map.get(cid, 0),
+                    "cross_in": in_cross_map.get(cid, 0),
+                    "top_hub": top_hub_map.get(cid),
+                    "pos": [x_val, round(y_val, 3), z_val],
+                }
+            )
+
+    nodes_sorted = sorted(nodes_unsorted, key=lambda n: (-n["active_articles"], n["titre"]))
+    idx_by_cid = {n["code_cid"]: idx for idx, n in enumerate(nodes_sorted)}
+    for idx, node in enumerate(nodes_sorted):
+        node["idx"] = idx
+
+    edges = [
+        [idx_by_cid[src], idx_by_cid[dst], int(cnt)]
+        for src, dst, cnt in top_pairs_raw
+        if src in idx_by_cid and dst in idx_by_cid
+    ]
+
+    diff10k = _load_json(ws_b / "results" / "semantics" / "three_way_diff_report.json")
+    canonical_witnesses = [
+        {
+            "id": "CLIFF_7M",
+            "label": "7m ineligible cliff (0 EUR)",
+            "theorem": "FrLaw.cliff_7_to_8_witness",
+            "months": 7,
+            "salary_eur": 3000.0,
+            "regime": "2017",
+            "amount_eur": 0.0,
+            "diff_cents": 0,
+            "lab_input": {
+                "mode": "slice1",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 7,
+                "calculation_months": 7,
+                "service_months_count": 7,
+                "last_n_months_total_cents": 2100000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+        {
+            "id": "CLIFF_8M",
+            "label": "8m eligible jump (500.00 EUR)",
+            "theorem": "FrLaw.cliff_7_to_8_witness",
+            "months": 8,
+            "salary_eur": 3000.0,
+            "regime": "2017",
+            "amount_eur": 500.0,
+            "diff_cents": 0,
+            "lab_input": {
+                "mode": "slice1",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 8,
+                "calculation_months": 8,
+                "service_months_count": 8,
+                "last_n_months_total_cents": 2400000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+        {
+            "id": "MACRON_9M",
+            "label": "9m Macron strict gain (0 -> 562.50 EUR)",
+            "theorem": "FrLaw.macron_2017_strict_gain_9m",
+            "months": 9,
+            "salary_eur": 3000.0,
+            "regime": "2017",
+            "amount_eur": 562.5,
+            "diff_cents": 0,
+            "lab_input": {
+                "mode": "slice1",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 9,
+                "calculation_months": 9,
+                "service_months_count": 9,
+                "last_n_months_total_cents": 2700000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+        {
+            "id": "TEN_YEAR_KINK",
+            "label": "120m 10-year continuity kink (7,500 EUR = 2.5x)",
+            "theorem": "FrLaw.ten_year_boundary_continuous",
+            "months": 120,
+            "salary_eur": 3000.0,
+            "regime": "2017",
+            "amount_eur": 7500.0,
+            "diff_cents": 0,
+            "lab_input": {
+                "mode": "slice1",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 120,
+                "calculation_months": 120,
+                "service_months_count": 12,
+                "last_n_months_total_cents": 3600000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+        {
+            "id": "INAPT_5M",
+            "label": "5m L. 1226-14 waives 8m cliff (625.00 EUR)",
+            "theorem": "FrLaw.inaptitude_waives_8m_cliff_witness",
+            "months": 5,
+            "salary_eur": 3000.0,
+            "regime": "inaptitude",
+            "amount_eur": 625.0,
+            "diff_cents": 0,
+            "lab_input": {
+                "mode": "slice2",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 5,
+                "calculation_months": 5,
+                "service_months_count": 5,
+                "last_n_months_total_cents": 1500000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+        {
+            "id": "INAPT_121M_PREROUND",
+            "label": "121m Inaptitude pre-rounding diff (-1 cent)",
+            "theorem": "FrLaw.inaptitude_dominates_double_standard",
+            "months": 121,
+            "salary_eur": 3000.0,
+            "regime": "inaptitude",
+            "amount_eur": 15166.67,
+            "diff_cents": -1,
+            "lab_input": {
+                "mode": "slice2",
+                "contract_type": "CDI",
+                "fault_level": "NONE",
+                "abusive_refusal": False,
+                "eligibility_months": 121,
+                "calculation_months": 121,
+                "service_months_count": 12,
+                "last_n_months_total_cents": 3600000,
+                "last_3m_regular_cents": 900000,
+                "last_3m_annual_bonus_cents": 0,
+            },
+        },
+    ]
+
+    for sample in diff10k.get("oracle_cent_diffs_sample", [])[:15]:
+        inp = sample["input"]
+        sal_cents = max(
+            inp["last_n_months_total_cents"] / max(1, inp["service_months_count"]),
+            (inp["last_3m_regular_cents"] + (inp["last_3m_annual_bonus_cents"] / 4.0)) / 3.0,
+        )
+        canonical_witnesses.append(
+            {
+                "id": f"VEC_{sample['index']}",
+                "label": f"Vector #{sample['index']}: IEEE-754 .5c midpoint ({inp['calculation_months']}m)",
+                "theorem": "FrLaw.severance_monotone_cents",
+                "months": int(inp["calculation_months"]),
+                "salary_eur": round(sal_cents / 100.0, 2),
+                "regime": "ieee754",
+                "amount_eur": round(sample["dual"]["cents_half_up"] / 100.0, 2),
+                "diff_cents": int(sample["diff_cents"]),
+                "lab_input": {"mode": "slice1", **inp},
+            }
+        )
+
+    return {
+        "galaxy": {
+            "total_cross_edges": total_cross_edges,
+            "total_cross_pairs": total_cross_pairs,
+            "included_edges": len(edges),
+            "nodes": nodes_sorted,
+            "edges": edges,
+        },
+        "witnesses": canonical_witnesses,
+        "const_anchors": corpus_api.FALLBACK_CONST_ANCHORS,
+        "fallback_edges": corpus_api.FALLBACK_EDGES,
+        "entrenched_provisions": corpus_api.ENTRENCHED_PROVISIONS,
+    }
+
+
 def _build_corpus_alignment(root: Path) -> dict:
     res_dir = root / "fr-law-corpus" / "results"
     taxonomy_path = res_dir / "fault_taxonomy.json"
@@ -364,10 +716,12 @@ def _build_corpus_alignment(root: Path) -> dict:
 
 
 def build_dashboard_data(root: Path, out_path: Path) -> dict:
+    wa = _build_workspace_a(root)
     alignment = _build_corpus_alignment(root)
+    atlas_3d = _build_atlas_3d(root, wa["datalog"]["codes"])
     payload = {
         "project": "codes-fr",
-        "workspace_a": _build_workspace_a(root),
+        "workspace_a": wa,
         "workspace_b": _build_workspace_b(root),
         "fault_taxonomy": alignment["fault_taxonomy"],
         "theorems_catalog": alignment["theorems_catalog"],
@@ -376,6 +730,7 @@ def build_dashboard_data(root: Path, out_path: Path) -> dict:
             for k, v in alignment["corpus_summary"].items()
             if k != "codes"
         },
+        "atlas_3d": atlas_3d,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Codes-FR: French Law Static Analysis &amp; Formal Verification</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141c2b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='bold' fill='%23faf9f6'%3EFR%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to audit workspace</a>
@@ -38,6 +38,7 @@
         <button type="button" role="tab" id="tab-ci">Legislative CI: PJL 26-192</button>
         <button type="button" role="tab" id="tab-lab">Live severance &amp; inaptitude lab</button>
         <button type="button" role="tab" id="tab-proofs">Formal proofs &amp; 3-way diff</button>
+        <button type="button" role="tab" id="tab-atlas">3D Atlas (Three.js)</button>
       </div>
     </div>
   </header>
@@ -569,6 +570,60 @@
           </section>
         </div>
       </div>
+
+      <!-- PANEL 5: 3D ATLAS (THREE.JS) -->
+      <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden="until-found">
+        <div class="panel-body">
+          <section aria-labelledby="atlas-heading" class="section-block card">
+            <div class="card-head">
+              <div>
+                <h2 id="atlas-heading">Interactive 3D Legal Atlas (WebGL / Three.js)</h2>
+                <p class="hint">Drag to orbit · scroll to zoom · click any node or witness pin to inspect exact T0 articles &amp; theorems.</p>
+              </div>
+              <div class="segmented" role="group" aria-label="3D Atlas scene selector">
+                <button type="button" id="atlas-scene-galaxy" class="seg-btn active" aria-pressed="true">77-Code Citation Galaxy</button>
+                <button type="button" id="atlas-scene-surfaces" class="seg-btn" aria-pressed="false">Labor Law 3D Surfaces</button>
+              </div>
+            </div>
+
+            <div class="atlas-toolbar">
+              <div id="atlas-galaxy-controls" class="control-group">
+                <label for="atlas-color-mode" class="inline-label">Color by</label>
+                <select id="atlas-color-mode" class="select-input">
+                  <option value="domain">Legal domain (8 sectors)</option>
+                  <option value="dangling_per_1k">Dangling density (/ 1k articles)</option>
+                  <option value="abrogated">Abrogated targets count</option>
+                </select>
+                <label for="atlas-edge-limit" class="inline-label">Cross-code arcs</label>
+                <select id="atlas-edge-limit" class="select-input">
+                  <option value="80">Top 80 pairs</option>
+                  <option value="200" selected>Top 200 pairs</option>
+                  <option value="350">Top 350 pairs</option>
+                </select>
+              </div>
+
+              <div id="atlas-surface-controls" class="control-group" hidden>
+                <label class="checkbox-inline"><input type="checkbox" id="atlas-layer-2017" checked> 2017 Macron (L. 1234-9)</label>
+                <label class="checkbox-inline"><input type="checkbox" id="atlas-layer-2008" checked> 2008 Pre-Reform</label>
+                <label class="checkbox-inline"><input type="checkbox" id="atlas-layer-inapt" checked> L. 1226-14 Inaptitude (2x)</label>
+              </div>
+
+              <div class="control-group">
+                <button type="button" id="atlas-motion-toggle" class="preset-btn">Pause rotation</button>
+                <button type="button" id="atlas-reset-cam" class="preset-btn">Reset camera</button>
+              </div>
+            </div>
+
+            <div id="atlas-stage-wrap" class="atlas-stage-wrap">
+              <div id="atlas-canvas-host" class="atlas-canvas-host" aria-label="Interactive Three.js 3D visualization of French codified law and formal proofs"></div>
+              <div id="atlas-tooltip" class="atlas-tooltip" hidden></div>
+            </div>
+
+            <div id="atlas-legend" class="atlas-legend" aria-label="3D visualization legend"></div>
+            <div id="atlas-inspector" class="atlas-inspector" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -589,6 +644,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

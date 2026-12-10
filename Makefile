@@ -1,6 +1,6 @@
 export PATH := $(HOME)/.elan/bin:$(PATH)
 
-.PHONY: check-env verify-a verify-b corpus-generate corpus-verify catalogs audit-all mcp-test dashboard-build dashboard-test dashboard verify-all
+.PHONY: check-env verify-a verify-b corpus-generate corpus-verify catalogs audit-all mcp-test dashboard-build pages-build dashboard-test dashboard verify-all
 
 check-env:
 	@$(MAKE) -C fr-law-linker check-env
@@ -33,6 +33,9 @@ mcp-test:
 
 dashboard-build:
 	@uv --project fr-law-linker run python dashboard/build_data.py
+
+pages-build: dashboard-build
+	@uv --project fr-law-linker run python scripts/build_pages.py
 
 dashboard-test: dashboard-build
 	@PYTHONPATH=. uv --project fr-law-linker run pytest -q dashboard/test_dashboard.py

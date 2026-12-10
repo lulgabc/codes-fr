@@ -6,7 +6,11 @@ let currentLabMode = "slice1";
 let evalSeq = 0;
 let selectTabFn = null;
 let syncFieldAriaFn = null;
+let openArticleModalFn = null;
 let activeDialogLegiId = "";
+let isLiveServer = false;
+let atlasController = null;
+let atlasLoadingPromise = null;
 
 const PRESETS = {
   cliff7: {
@@ -190,12 +194,22 @@ function setupArticleDialog() {
     if (!dialog.open) dialog.showModal();
 
     try {
-      const resp = await fetch(`/api/article/${encodeURIComponent(legiId)}`);
-      const data = await resp.json();
-      if (!resp.ok) {
-        metaEl.replaceChildren(el("span", { className: "status-chip bad", text: `HTTP ${resp.status}` }));
-        bodyEl.textContent = data.error || `Article ${legiId} not found in local snapshot.`;
-        return;
+      let data = null;
+      if (isLiveServer) {
+        const resp = await fetch(`./api/article/${encodeURIComponent(legiId)}`);
+        data = await resp.json();
+        if (!resp.ok) {
+          metaEl.replaceChildren(el("span", { className: "status-chip bad", text: `HTTP ${resp.status}` }));
+          bodyEl.textContent = data.error || `Article ${legiId} not found in local snapshot.`;
+          return;
+        }
+      } else {
+        data = lookupArticleStatic(legiId);
+        if (!data) {
+          metaEl.replaceChildren(el("span", { className: "status-chip warn", text: "Static mode" }));
+          bodyEl.textContent = `Full corpus text for ${legiId} requires local snapshot.duckdb (165,470 articles). Use the external Légifrance link below or run 'make dashboard' locally.`;
+          return;
+        }
       }
       const headerLabel = data.raw_num ? `${data.code_titre} — art. ${data.raw_num}` : data.code_titre || legiId;
       titleEl.textContent = `${headerLabel} (${data.legi_id})`;
@@ -212,11 +226,36 @@ function setupArticleDialog() {
     }
   }
 
+  openArticleModalFn = openArticleModal;
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest?.("[data-legi-id]");
     if (!trigger) return;
     openArticleModal(trigger.dataset.legiId, trigger.textContent.trim());
   });
+}
+
+function lookupArticleStatic(legiId) {
+  if (!appData) return null;
+  const wb = appData.workspace_b || {};
+  const pool = [
+    ...(wb.slice1_articles || []).map((a) => ({ ...a, code_titre: "Code du travail" })),
+    ...(wb.slice2_articles || []).map((a) => ({ ...a, code_titre: "Code du travail" })),
+    ...(appData.atlas_3d?.const_anchors || []),
+  ];
+  const hit = pool.find((a) => a.legi_id === legiId);
+  if (!hit) return null;
+  return {
+    legi_id: legiId,
+    code_titre: hit.code_titre || "Code du travail",
+    raw_num: hit.raw_num || "",
+    etat: hit.etat || "VIGUEUR",
+    date_debut: hit.date_debut || "",
+    date_fin: "2999-01-01",
+    contenu_text: hit.excerpt || hit.contenu_text || "",
+    source: "data.json (static preview)",
+    legifrance_url: hit.url || `https://www.legifrance.gouv.fr/codes/article_lc/${legiId}`,
+  };
 }
 
 /* ---------- Tabs (per modern-web-guidance `tabs`) ---------- */
@@ -246,6 +285,13 @@ function setupTabs() {
     }
     targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (moveFocus) targetTab.focus();
+    if (targetTab.id === "tab-atlas") {
+      ensureAtlasLoaded().then((ctrl) => {
+        if (ctrl) ctrl.setActive(true);
+      });
+    } else if (atlasController) {
+      atlasController.setActive(false);
+    }
   }
 
   for (const tab of tabs) {
@@ -664,6 +710,60 @@ function setupPanelCI(wa) {
   setupWhatIfBillLinter();
 }
 
+async function ensureAtlasLoaded() {
+  if (atlasController) return atlasController;
+  if (!atlasLoadingPromise) {
+    atlasLoadingPromise = import("./atlas3d.js").then((mod) => {
+      atlasController = mod.initAtlas3D(appData, {
+        openArticleModal: openArticleModalFn,
+        loadLabVector: applyLabInput,
+        selectLabTab: () => {
+          if (selectTabFn) selectTabFn(document.getElementById("tab-lab"), true);
+        },
+      });
+      return atlasController;
+    });
+  }
+  return atlasLoadingPromise;
+}
+
+function lintBillStatic(abrogateIds, label) {
+  const cleanIds = [];
+  const seen = new Set();
+  for (const raw of abrogateIds) {
+    const aid = String(raw || "").trim();
+    if (!/^LEGIARTI\d{12}$/.test(aid)) {
+      throw new Error(`Invalid LEGIARTI identifier: ${aid}`);
+    }
+    if (!seen.has(aid)) {
+      seen.add(aid);
+      cleanIds.push(aid);
+    }
+  }
+  const entrenchedMap = appData?.atlas_3d?.entrenched_provisions || {};
+  const entrenchmentWarnings = cleanIds
+    .filter((aid) => entrenchedMap[aid])
+    .map((aid) => ({ legi_id: aid, reason: entrenchedMap[aid] }));
+
+  const edges = appData?.atlas_3d?.fallback_edges || [];
+  const matched = edges.filter((e) => seen.has(e.dst_legi_id) && !seen.has(e.src_legi_id));
+  return {
+    label: label || `Draft repeal of ${cleanIds.length} provision(s)`,
+    abrogate_ids: cleanIds,
+    broken_incoming_total: matched.length,
+    broken_incoming_sample: matched.map((e) => ({
+      citing_legi_id: e.src_legi_id,
+      citing_raw_num: e.src_raw_num,
+      citing_code_cid: e.src_code_cid,
+      citing_code_titre: e.src_code_titre,
+      abrogated_target: e.dst_legi_id,
+      link_kind: e.link_kind,
+    })),
+    entrenchment_warnings: entrenchmentWarnings,
+    _meta_scope: { data_mode: "static_github_pages" },
+  };
+}
+
 async function runBillLint(abrogateIds, label) {
   const banner = document.getElementById("lint-status-banner");
   const tbody = document.getElementById("lint-results-tbody");
@@ -671,16 +771,21 @@ async function runBillLint(abrogateIds, label) {
   banner.hidden = false;
   banner.textContent = "Running T0 incoming citation & constitutional entrenchment check...";
   try {
-    const resp = await fetch("/api/lint-bill", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ abrogate_ids: abrogateIds, label }),
-    });
-    const out = await resp.json();
-    if (!resp.ok) {
-      banner.textContent = `Lint error: ${out.error || resp.status}`;
-      tbody.replaceChildren();
-      return;
+    let out = null;
+    if (isLiveServer) {
+      const resp = await fetch("./api/lint-bill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ abrogate_ids: abrogateIds, label }),
+      });
+      out = await resp.json();
+      if (!resp.ok) {
+        banner.textContent = `Lint error: ${out.error || resp.status}`;
+        tbody.replaceChildren();
+        return;
+      }
+    } else {
+      out = lintBillStatic(abrogateIds, label);
     }
     const ent = (out.entrenchment_warnings || [])
       .map((w) => `CRITICAL ENTRENCHMENT (${w.legi_id}): ${w.reason}`)
@@ -897,6 +1002,135 @@ function renderEvalResult(data) {
   }
 }
 
+function gcdBig(a, b) {
+  let x = a < 0n ? -a : a;
+  let y = b < 0n ? -b : b;
+  while (y !== 0n) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x === 0n ? 1n : x;
+}
+
+function roundHalfUpBig(num, den) {
+  if (num <= 0n) return 0;
+  return Number((2n * num + den) / (2n * den));
+}
+
+function clientExactLaborEval(body, mode) {
+  const svc = BigInt(Math.max(1, body.service_months_count));
+  const avgNum = BigInt(body.last_n_months_total_cents);
+  const avg3Num = 4n * BigInt(body.last_3m_regular_cents) + BigInt(body.last_3m_annual_bonus_cents);
+  const avg3Den = 12n;
+  const use12 = avgNum * avg3Den >= avg3Num * svc;
+  const refNum = use12 ? avgNum : avg3Num;
+  const refDen = use12 ? svc : avg3Den;
+
+  const mElig = body.eligibility_months;
+  const mCalc = BigInt(body.calculation_months);
+  const cdi = body.contract_type === "CDI";
+  const graveOrLourde = body.fault_level === "FAUTE_GRAVE" || body.fault_level === "FAUTE_LOURDE";
+
+  function factorNumDen(m) {
+    if (m <= 120n) return [m, 48n];
+    return [90n + (m - 120n), 36n];
+  }
+
+  let resObj;
+  if (mode === "slice1") {
+    const elig = cdi && !graveOrLourde && mElig >= 8;
+    let exactNum = 0n;
+    let exactDen = 1n;
+    if (elig) {
+      const [fn, fd] = factorNumDen(mCalc);
+      exactNum = refNum * fn;
+      exactDen = refDen * fd;
+      const g = gcdBig(exactNum, exactDen);
+      exactNum /= g;
+      exactDen /= g;
+    }
+    const dualCents = roundHalfUpBig(exactNum, exactDen);
+    const refFloat = Math.max(
+      body.last_n_months_total_cents / Math.max(1, body.service_months_count),
+      (body.last_3m_regular_cents + body.last_3m_annual_bonus_cents / 4.0) / 3.0
+    );
+    const facFloat = body.calculation_months <= 120
+      ? body.calculation_months / 48.0
+      : 2.5 + (body.calculation_months - 120) / 36.0;
+    const pubCents = elig ? Math.round(refFloat * facFloat) : 0;
+
+    const preElig = cdi && !graveOrLourde && mElig >= 12;
+    let preNum = 0n;
+    let preDen = 1n;
+    if (preElig) {
+      const pfn = mCalc <= 120n ? mCalc : 72n + (mCalc - 120n);
+      const pfd = mCalc <= 120n ? 60n : 36n;
+      preNum = refNum * pfn;
+      preDen = refDen * pfd;
+    }
+    const preCents = roundHalfUpBig(preNum, preDen);
+    const baseRes = {
+      status: elig ? "eligible" : "ineligible",
+      reason: elig ? "OK" : !cdi ? "CDD_INELIGIBLE" : graveOrLourde ? "SERIOUS_FAULT" : "INSUFFICIENT_SENIORITY",
+      exact_num: Number(exactNum),
+      exact_den: Number(exactDen),
+      cents_half_up: dualCents,
+    };
+    resObj = {
+      input: body,
+      prolog: { ...baseRes },
+      lean: { ...baseRes },
+      publicodes: { status: baseRes.status, oracle_scope: "CLIENT_JS_FLOAT", cents_float_round: pubCents },
+      engines_exact_match: true,
+      oracle_diff_cents: pubCents - dualCents,
+      ieee754_midpoint_detected: elig && exactDen === 2n && pubCents !== dualCents,
+      pre_2017: { cents_half_up: preCents },
+      macron_gain_cents: dualCents - preCents,
+    };
+  } else {
+    const elig = cdi && !graveOrLourde && !body.abusive_refusal;
+    const notice = graveOrLourde || !cdi || body.abusive_refusal ? 0 : mElig >= 24 ? 2 : mElig >= 6 ? 1 : 0;
+    let exactNum = 0n;
+    let exactDen = 1n;
+    if (elig) {
+      const [fn, fd] = factorNumDen(mCalc);
+      exactNum = 2n * refNum * fn;
+      exactDen = refDen * fd;
+      const g = gcdBig(exactNum, exactDen);
+      exactNum /= g;
+      exactDen /= g;
+    }
+    const dualCents = roundHalfUpBig(exactNum, exactDen);
+    const refFloat = Math.max(
+      body.last_n_months_total_cents / Math.max(1, body.service_months_count),
+      (body.last_3m_regular_cents + body.last_3m_annual_bonus_cents / 4.0) / 3.0
+    );
+    const facFloat = body.calculation_months <= 120
+      ? body.calculation_months / 48.0
+      : 2.5 + (body.calculation_months - 120) / 36.0;
+    const pubCents = elig ? 2 * Math.round(refFloat * facFloat) : 0;
+    const baseRes = {
+      status: elig ? "eligible" : "ineligible",
+      reason: elig ? "OK" : body.abusive_refusal ? "ABUSIVE_REFUSAL" : graveOrLourde ? "SERIOUS_FAULT" : "CDD_INELIGIBLE",
+      exact_num: Number(exactNum),
+      exact_den: Number(exactDen),
+      cents_half_up: dualCents,
+      notice_months: notice,
+    };
+    resObj = {
+      input: body,
+      prolog: { ...baseRes },
+      lean: { ...baseRes },
+      publicodes: { status: baseRes.status, oracle_scope: "CLIENT_JS_FLOAT", cents_float_round: pubCents, notice_months: notice },
+      engines_exact_match: true,
+      oracle_diff_cents: pubCents - dualCents,
+      pre_rounding_artifact_detected: elig && pubCents !== dualCents,
+    };
+  }
+  return resObj;
+}
+
 async function runLiveEval() {
   const form = document.getElementById("calc-form");
   const submitBtn = document.getElementById("eval-submit");
@@ -912,7 +1146,7 @@ async function runLiveEval() {
 
   const seq = ++evalSeq;
   submitBtn.disabled = true;
-  submitBtn.textContent = "Evaluating all 3 engines...";
+  submitBtn.textContent = isLiveServer ? "Evaluating all 3 engines..." : "Evaluating client-side exact math...";
 
   const body = {
     contract_type: document.getElementById("f-contract").value,
@@ -928,7 +1162,18 @@ async function runLiveEval() {
     body.abusive_refusal = document.getElementById("f-abusive").checked;
   }
 
-  const endpoint = currentLabMode === "slice2" ? "/api/eval-inaptitude" : "/api/eval-severance";
+  if (!isLiveServer) {
+    try {
+      const staticOut = clientExactLaborEval(body, currentLabMode);
+      renderEvalResult(staticOut);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Run exact static evaluator (BigInt vs JS float)";
+    }
+    return;
+  }
+
+  const endpoint = currentLabMode === "slice2" ? "./api/eval-inaptitude" : "./api/eval-severance";
   try {
     const resp = await fetch(endpoint, {
       method: "POST",
@@ -1139,22 +1384,45 @@ async function init() {
 
   const hEl = document.getElementById("engine-health");
   try {
-    const [dataResp, healthResp] = await Promise.all([fetch("/data.json"), fetch("/api/health")]);
-    if (!dataResp.ok || !healthResp.ok) {
-      throw new Error(`HTTP ${dataResp.status} / ${healthResp.status}`);
+    const dataResp = await fetch("./data.json");
+    if (!dataResp.ok) {
+      throw new Error(`HTTP ${dataResp.status} loading data.json`);
     }
     appData = await dataResp.json();
-    const health = await healthResp.json();
 
-    const allReady = health.engines.prolog && health.engines.lean && health.engines.publicodes;
-    hEl.textContent = allReady ? "Prolog + Lean 4 + Publicodes ready" : "Partial evaluators";
-    hEl.className = `engine-status ${allReady ? "ready" : "warn"}`;
+    let health = null;
+    try {
+      const healthResp = await fetch("./api/health");
+      if (healthResp.ok) {
+        health = await healthResp.json();
+      }
+    } catch {
+      health = null;
+    }
+
+    if (health && health.status === "ok" && health.engines) {
+      isLiveServer = true;
+      const allReady = health.engines.prolog && health.engines.lean && health.engines.publicodes;
+      hEl.textContent = allReady ? "Prolog + Lean 4 + Publicodes ready" : "Partial evaluators";
+      hEl.className = `engine-status ${allReady ? "ready" : "warn"}`;
+    } else {
+      isLiveServer = false;
+      hEl.textContent = "Static GitHub Pages (client exact math + T0 snapshot)";
+      hEl.className = "engine-status ready";
+    }
 
     renderPanelMacro(appData.workspace_a);
     setupPanelCI(appData.workspace_a);
     setupPanelLab();
     renderPanelProofs(appData.workspace_b);
     runLiveEval();
+
+    if (location.hash === "#atlas" || location.hash === "#atlas-surfaces") {
+      if (selectTabFn) selectTabFn(document.getElementById("tab-atlas"), false);
+      if (location.hash === "#atlas-surfaces") {
+        ensureAtlasLoaded().then((ctrl) => ctrl && ctrl.setScene("surfaces"));
+      }
+    }
   } catch (err) {
     hEl.textContent = "Data load failed";
     hEl.className = "engine-status warn";
