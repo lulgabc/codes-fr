@@ -88,7 +88,7 @@ def test_article_lookup_endpoints(live_server: str) -> None:
     status, art = _http_json(f"{live_server}/api/article/LEGIARTI000035644154")
     assert status == 200
     assert art["legi_id"] == "LEGIARTI000035644154"
-    assert "indemnité de licenciement" in art["contenu_text"].lower()
+    assert "contrat de travail à durée indéterminée" in art["contenu_text"].lower()
 
     # Historical 2008 article recovered from raw SQLite when DB exists locally
     if SQLITE_PATH.exists():
