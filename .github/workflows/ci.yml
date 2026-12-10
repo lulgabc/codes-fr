@@ -91,6 +91,11 @@ jobs:
           lake build
           lake env lean scripts/check_axioms.lean > ../results/semantics/lean_axioms_report.txt
 
+      - name: Verify fr-law-corpus core & representative shards in Lean 4
+        working-directory: fr-law-corpus
+        run: |
+          lake build FrLawCorpus.Basic FrLawCorpus.Index FrLawCorpus.Gen.C01_ConstitutionDu4Octobre1958 FrLawCorpus.Gen.C04_CodeDeLaConsommation
+
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:

@@ -1,0 +1,6 @@
+name = "fr-law-corpus"
+version = "0.1.0"
+defaultTargets = ["FrLawCorpus"]
+
+[[lean_lib]]
+name = "FrLawCorpus"

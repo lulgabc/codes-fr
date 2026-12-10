@@ -1,0 +1,10 @@
+'FrLawCorpus.corpus_codes_77' does not depend on any axioms
+'FrLawCorpus.corpus_active_articles_165470' does not depend on any axioms
+'FrLawCorpus.corpus_internal_dangling_45013' does not depend on any axioms
+'FrLawCorpus.corpus_abrogated_targets_4287' does not depend on any axioms
+'FrLawCorpus.corpus_external_missing_1185' does not depend on any axioms
+'FrLawCorpus.corpus_def_faults_exact' depends on axioms: [propext]
+'FrLawCorpus.Gen.C42_CodeDuTravail.internalDangling_ok' does not depend on any axioms
+'FrLawCorpus.Gen.C42_CodeDuTravail.crossCodeCids_valid' does not depend on any axioms
+'FrLawCorpus.Gen.C45_CodeDeLaSantePublique.abrogatedTargets_ok' does not depend on any axioms
+'FrLawCorpus.Gen.C01_ConstitutionDu4Octobre1958.internalDangling_ok' does not depend on any axioms

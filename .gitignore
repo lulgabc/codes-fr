@@ -30,6 +30,7 @@ node_modules/
 
 # Lean 4 Lake build artifacts
 fr-law-semantics/lean/.lake/
+fr-law-corpus/.lake/
 
 # OS & logs
 .DS_Store
