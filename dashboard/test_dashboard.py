@@ -9,6 +9,9 @@ import urllib.request
 
 import pytest
 
+from pathlib import Path
+
+from dashboard import corpus_api, server as dash_server
 from dashboard.server import SQLITE_PATH, STATIC_DIR, create_server
 
 
@@ -161,3 +164,74 @@ def test_invalid_payload_returns_400(live_server: str) -> None:
     )
     assert status == 400
     assert "error" in err
+
+
+def test_aligned_corpus_rest_endpoints(live_server: str) -> None:
+    status_codes, codes = _http_json(f"{live_server}/api/codes?q=travail&limit=5")
+    assert status_codes == 200
+    assert codes["total_matching"] >= 1
+    assert any(c["code_cid"] == "LEGITEXT000006072050" for c in codes["codes"])
+
+    status_search, search = _http_json(f"{live_server}/api/search?q=L1234-9&limit=5")
+    assert status_search == 200
+    assert search["count"] >= 1
+    assert any(r["legi_id"] == "LEGIARTI000035644154" for r in search["results"])
+
+    status_bad_search, err_search = _http_json(f"{live_server}/api/search?q=")
+    assert status_bad_search == 400
+    assert "error" in err_search
+
+    status_tax, tax = _http_json(f"{live_server}/api/taxonomy")
+    assert status_tax == 200
+    assert tax["grand_total"] == 52567
+    assert set(tax["family_totals"]) == {"reference", "numbering", "wording", "logic", "outdated"}
+
+    status_thm, thm = _http_json(f"{live_server}/api/theorems?workspace=fr-law-corpus")
+    assert status_thm == 200
+    assert thm["summary"]["mutation_audit"]["survivors"] == 0
+    assert thm["count"] >= 15
+
+    status_lint, lint = _http_json(
+        f"{live_server}/api/lint-bill",
+        {"abrogate_ids": ["LEGIARTI000035644154", "LEGIARTI000019240655"], "label": "Pytest Bill"},
+    )
+    assert status_lint == 200
+    assert lint["broken_incoming_total"] >= 1
+    assert any(w["legi_id"] == "LEGIARTI000019240655" for w in lint["entrenchment_warnings"])
+
+    status_bad_lint, err_lint = _http_json(
+        f"{live_server}/api/lint-bill",
+        {"abrogate_ids": ["INVALID_ID"]},
+    )
+    assert status_bad_lint == 400
+    assert "error" in err_lint
+
+
+def test_ci_fallback_rest_endpoints(live_server: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    missing = Path("/tmp/nonexistent-codes-fr-db")
+    monkeypatch.setattr(corpus_api, "DUCKDB_PATH", missing)
+    monkeypatch.setattr(corpus_api, "SQLITE_PATH", missing)
+    monkeypatch.setattr(dash_server, "DUCKDB_PATH", missing)
+    monkeypatch.setattr(dash_server, "SQLITE_PATH", missing)
+
+    status_h, health = _http_json(f"{live_server}/api/health")
+    assert status_h == 200
+    assert health["data_mode"] == "fallback_json"
+
+    status_s, sr = _http_json(f"{live_server}/api/search?q=L1234-9")
+    assert status_s == 200
+    assert sr["count"] >= 1
+    assert sr["_meta_scope"]["data_mode"] == "fallback_json"
+
+    status_c, const = _http_json(f"{live_server}/api/article/LEGIARTI000019240655")
+    assert status_c == 200
+    assert const["source"] == "data.json"
+    assert "révision" in const["contenu_text"].lower()
+
+    status_l, lint = _http_json(
+        f"{live_server}/api/lint-bill",
+        {"abrogate_ids": ["LEGIARTI000006527528", "LEGIARTI000019240655"]},
+    )
+    assert status_l == 200
+    assert lint["broken_incoming_total"] == 3
+    assert len(lint["entrenchment_warnings"]) == 1

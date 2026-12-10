@@ -351,11 +351,31 @@ def _build_workspace_b(root: Path) -> dict:
     }
 
 
+def _build_corpus_alignment(root: Path) -> dict:
+    res_dir = root / "fr-law-corpus" / "results"
+    taxonomy_path = res_dir / "fault_taxonomy.json"
+    catalog_path = res_dir / "theorems_catalog.json"
+    summary_path = res_dir / "lean_corpus_summary.json"
+    return {
+        "fault_taxonomy": _load_json(taxonomy_path) if taxonomy_path.exists() else {},
+        "theorems_catalog": _load_json(catalog_path) if catalog_path.exists() else {},
+        "corpus_summary": _load_json(summary_path) if summary_path.exists() else {},
+    }
+
+
 def build_dashboard_data(root: Path, out_path: Path) -> dict:
+    alignment = _build_corpus_alignment(root)
     payload = {
         "project": "codes-fr",
         "workspace_a": _build_workspace_a(root),
         "workspace_b": _build_workspace_b(root),
+        "fault_taxonomy": alignment["fault_taxonomy"],
+        "theorems_catalog": alignment["theorems_catalog"],
+        "corpus_summary": {
+            k: v
+            for k, v in alignment["corpus_summary"].items()
+            if k != "codes"
+        },
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -89,12 +89,33 @@ def verify_datalog_parity(corpus_dir: Path, linker_results: Path) -> None:
     )
 
 
+def verify_cite_encodings(corpus_dir: Path) -> None:
+    """Verify every `StatutoryArticle` in `FrLawCorpus/Cite.lean` has exact base-256 `encoded` parity with `text`."""
+    sys.set_int_max_str_digits(50000)
+    src = (corpus_dir / "FrLawCorpus" / "Cite.lean").read_text(encoding="utf-8")
+    pattern = re.compile(
+        r'def\s+(art_\w+)\s*:\s*StatutoryArticle\s+where\s+'
+        r'.*?text\s*:=\s*"((?:[^"\\]|\\.)*)"\s+'
+        r'encoded\s*:=\s*⟨(\d+),\s*(\d+)⟩',
+        re.S,
+    )
+    matches = pattern.findall(src)
+    assert len(matches) == 10, f"Expected 10 canonical StatutoryArticle records in Cite.lean, got {len(matches)}"
+    for name, escaped_txt, blen_s, code_s in matches:
+        txt = escaped_txt.replace("\\n", "\n").replace('\\"', '"').replace("\\\\", "\\")
+        raw = txt.encode("utf-8")
+        assert len(raw) == int(blen_s), f"{name}: byteLen mismatch {len(raw)} vs {blen_s}"
+        assert int.from_bytes(raw, "little") == int(code_s), f"{name}: base-256 code mismatch vs text"
+    print(f"Cite base-256 parity PASSED ({len(matches)} canonical articles verified)")
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent.parent
     corpus_dir = root / "fr-law-corpus"
     linker_results = root / "fr-law-linker" / "results" / "datalog"
     verify_axioms(corpus_dir, corpus_dir / "results")
     verify_datalog_parity(corpus_dir, linker_results)
+    verify_cite_encodings(corpus_dir)
 
 
 if __name__ == "__main__":

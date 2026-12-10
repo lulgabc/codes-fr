@@ -16,12 +16,17 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import time
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from dashboard import corpus_api  # noqa: E402
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 LINKER_DATA_DIR = ROOT_DIR / "fr-law-linker" / "data"
 DUCKDB_PATH = LINKER_DATA_DIR / "snapshot.duckdb"
@@ -120,16 +125,20 @@ def lookup_article(legi_id: str) -> dict[str, Any] | None:
     if data_path.exists():
         data = json.loads(data_path.read_text(encoding="utf-8"))
         wb = data.get("workspace_b", {})
-        for art in [*wb.get("slice1_articles", []), *wb.get("slice2_articles", [])]:
+        for art in [
+            *wb.get("slice1_articles", []),
+            *wb.get("slice2_articles", []),
+            *corpus_api.FALLBACK_CONST_ANCHORS,
+        ]:
             if art.get("legi_id") == legi_id:
                 return {
                     "legi_id": legi_id,
-                    "code_titre": "Code du travail",
+                    "code_titre": art.get("code_titre", "Code du travail"),
                     "raw_num": art.get("raw_num", ""),
                     "etat": art.get("etat", "VIGUEUR"),
                     "date_debut": art.get("date_debut", ""),
                     "date_fin": "2999-01-01",
-                    "contenu_text": art.get("excerpt", ""),
+                    "contenu_text": art.get("excerpt") or art.get("contenu_text", ""),
                     "source": "data.json",
                     "legifrance_url": legifrance_url,
                 }
@@ -379,9 +388,54 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         return json.loads(raw.decode("utf-8"))
 
     def do_GET(self) -> None:
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
+        qs = parse_qs(parsed.query)
         if path == "/api/health":
-            self._send_json(HTTPStatus.OK, {"status": "ok", "engines": check_engines_available()})
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "status": "ok",
+                    "engines": check_engines_available(),
+                    "data_mode": corpus_api.data_mode(),
+                },
+            )
+            return
+        if path == "/api/codes":
+            try:
+                out = corpus_api.list_codes(
+                    query=qs.get("q", [""])[0],
+                    sort_by=qs.get("sort_by", ["internal_dangling"])[0],
+                    limit=int(qs.get("limit", ["77"])[0]),
+                )
+                self._send_json(HTTPStatus.OK, out)
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        if path == "/api/search":
+            try:
+                out = corpus_api.search_articles(
+                    query=qs.get("q", [""])[0],
+                    code_cid=qs.get("code", [""])[0],
+                    limit=int(qs.get("limit", ["20"])[0]),
+                )
+                self._send_json(HTTPStatus.OK, out)
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        if path == "/api/taxonomy":
+            try:
+                out = corpus_api.get_fault_taxonomy(family=qs.get("family", [""])[0])
+                self._send_json(HTTPStatus.OK, out)
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        if path == "/api/theorems":
+            out = corpus_api.list_theorems(
+                workspace=qs.get("workspace", [""])[0],
+                query=qs.get("q", [""])[0],
+            )
+            self._send_json(HTTPStatus.OK, out)
             return
         if path.startswith("/api/article/"):
             legi_id = path.removeprefix("/api/article/").strip("/")
@@ -403,11 +457,18 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
-        if path not in ("/api/eval-severance", "/api/eval-inaptitude"):
+        if path not in ("/api/eval-severance", "/api/eval-inaptitude", "/api/lint-bill"):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"})
             return
         try:
             payload = self._read_json_body()
+            if path == "/api/lint-bill":
+                out = corpus_api.lint_bill_abrogations(
+                    abrogate_ids=payload.get("abrogate_ids", []),
+                    label=str(payload.get("label", "")),
+                )
+                self._send_json(HTTPStatus.OK, out)
+                return
             if path == "/api/eval-severance":
                 vec = validate_case_payload(payload, include_abusive=False)
                 out = evaluate_three_way_severance(vec)

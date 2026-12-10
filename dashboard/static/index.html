@@ -168,6 +168,31 @@
               </table>
             </div>
           </section>
+
+          <section aria-labelledby="taxonomy-caption" class="section-block card">
+            <div class="card-head">
+              <div>
+                <h2 id="taxonomy-caption">5-Family Fault Taxonomy (Lexifina-aligned)</h2>
+                <p class="hint">Kernel-verified counts in <span class="mono">FrLawCorpus.Taxonomy</span> with explicit epistemic provenance tiers.</p>
+              </div>
+              <span class="tier-tag" id="taxonomy-grand-total">52,567 audited items</span>
+            </div>
+            <div class="taxonomy-grid" id="taxonomy-families-grid"></div>
+            <div tabindex="0" role="region" aria-labelledby="taxonomy-caption" class="table-wrapper compact-wrapper">
+              <table id="taxonomy-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Family</th>
+                    <th scope="col">Finding class</th>
+                    <th scope="col">Count</th>
+                    <th scope="col">Epistemic tier &amp; notes</th>
+                  </tr>
+                </thead>
+                <tbody id="taxonomy-tbody"></tbody>
+              </table>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -281,6 +306,37 @@
                   </tr>
                 </thead>
                 <tbody id="ci-l3-tbody"></tbody>
+          <section aria-labelledby="whatif-linter-caption" class="section-block card">
+            <div class="card-head">
+              <div>
+                <h2 id="whatif-linter-caption">Interactive Bill What-If Linter (<span class="mono">POST /api/lint-bill</span>)</h2>
+                <p class="hint">Inspired by <span class="mono">leanvidhan #lint</span>: test abrogating any active <span class="mono">LEGIARTI</span> IDs for broken incoming T0 citations and Constitution Art. 1 / Art. 89 entrenchment.</p>
+              </div>
+              <div class="preset-bar" role="group" aria-label="What-If bill presets">
+                <button type="button" class="preset-btn lint-preset" data-ids="LEGIARTI000035644154" data-label="Hypothetical repeal of L. 1234-9 (severance anchor)">L. 1234-9 repeal</button>
+                <button type="button" class="preset-btn lint-preset" data-ids="LEGIARTI000019240655" data-label="Constitutional Art. 89 eternity check">Const. Art. 89 check</button>
+                <button type="button" class="preset-btn lint-preset" data-ids="LEGIARTI000006527528" data-label="Constitutional Art. 28 incoming refs">Const. Art. 28 refs</button>
+              </div>
+            </div>
+            <form id="lint-bill-form" class="lint-form">
+              <div class="lint-input-row">
+                <label for="lint-ids-input" class="inline-label">Abrogate LEGIARTI ID(s)</label>
+                <input id="lint-ids-input" type="text" class="text-input mono lint-input" value="LEGIARTI000035644154" placeholder="Comma-separated e.g. LEGIARTI000035644154, LEGIARTI000019240655">
+                <button type="submit" id="lint-submit-btn" class="primary-btn">Run bill lint</button>
+              </div>
+            </form>
+            <div id="lint-status-banner" class="disclosure-note" hidden></div>
+            <div tabindex="0" role="region" aria-labelledby="whatif-linter-caption" class="table-wrapper compact-wrapper">
+              <table id="lint-results-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Citing code</th>
+                    <th scope="col">Citing article</th>
+                    <th scope="col">Abrogated target</th>
+                    <th scope="col">Link kind</th>
+                  </tr>
+                </thead>
+                <tbody id="lint-results-tbody"></tbody>
               </table>
             </div>
           </section>
@@ -444,15 +500,22 @@
 
           <section aria-labelledby="theorems-table-caption" class="section-block card">
             <div class="card-head">
-              <h2 id="theorems-table-caption">Universal theorems in Lean 4 (no Mathlib, exact QRat)</h2>
-              <span class="meta-count">Verified via lake env lean scripts/check_axioms.lean</span>
+              <div>
+                <h2 id="theorems-table-caption">Unified Lean 4 Proof Library (Workspace B Semantics + FrLawCorpus 77-Code Kernel)</h2>
+                <p class="hint" id="proof-mutation-badge">Kernel Mutation Audit (FrLawCorpus.Tests.Mutation): 41 mutants tested, 0 survivors, 0 sorryAx, 0 native_decide</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter theorem workspace">
+                <button type="button" class="seg-btn thm-filter active" data-ws="" aria-pressed="true">All (35)</button>
+                <button type="button" class="seg-btn thm-filter" data-ws="fr-law-semantics" aria-pressed="false">Semantics (14)</button>
+                <button type="button" class="seg-btn thm-filter" data-ws="fr-law-corpus" aria-pressed="false">Corpus &amp; Cite (21)</button>
+              </div>
             </div>
             <div tabindex="0" role="region" aria-labelledby="theorems-table-caption" class="table-wrapper">
               <table id="theorems-table" class="data-table theorems-table">
                 <thead>
                   <tr>
                     <th scope="col">ID</th>
-                    <th scope="col">Theorem symbol</th>
+                    <th scope="col">Theorem symbol &amp; scope</th>
                     <th scope="col">Axioms</th>
                     <th scope="col">Statutory anchors</th>
                     <th scope="col">Legal invariant &amp; proof summary</th>
@@ -460,6 +523,25 @@
                 </thead>
                 <tbody id="theorems-tbody"></tbody>
               </table>
+            </div>
+          </section>
+
+          <section aria-labelledby="ai-mcp-caption" class="section-block card">
+            <div class="card-head">
+              <h2 id="ai-mcp-caption">AI / MCP Connector &amp; Open Local REST API (<span class="mono">lexifina/global-law</span> style)</h2>
+              <span class="tier-tag">Read-only T0 = 2026-11-08</span>
+            </div>
+            <div class="split-metrics">
+              <div class="mini-stat">
+                <span class="mini-label">Stdio MCP Server (Claude Code / Cursor / VS Code / Codex)</span>
+                <code class="mono">claude mcp add --transport stdio codes-fr -- python3 mcp_server.py</code>
+                <span class="mini-sub">8 tools: list_codes, search_articles, get_article, get_article_citations, get_fault_taxonomy, list_theorems, lint_bill_abrogations, eval_labor_law</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-label">Local HTTP REST Endpoints</span>
+                <code class="mono">GET /api/codes · /api/search · /api/taxonomy · /api/theorems · /api/article/:id · POST /api/lint-bill</code>
+                <span class="mini-sub">Full database via DuckDB locally; automatic JSON fallback in CI/minimal clones.</span>
+              </div>
             </div>
           </section>
 

@@ -549,6 +549,10 @@ def generate_corpus(duckdb_path: Path, out_dir: Path) -> dict:
     const_slug = next(s["slug"] for s in shard_summaries if s["code_cid"] == "JORFTEXT000000571356")
     axiom_lines = [
         "import FrLawCorpus",
+        "import FrLawCorpus.Cite",
+        "import FrLawCorpus.Bill",
+        "import FrLawCorpus.Taxonomy",
+        "import FrLawCorpus.Tests.Mutation",
         "",
         "#print axioms FrLawCorpus.corpus_codes_77",
         "#print axioms FrLawCorpus.corpus_active_articles_165470",
@@ -560,6 +564,17 @@ def generate_corpus(duckdb_path: Path, out_dir: Path) -> dict:
         f"#print axioms FrLawCorpus.Gen.{trav_slug}.crossCodeCids_valid",
         f"#print axioms FrLawCorpus.Gen.{sante_slug}.abrogatedTargets_ok",
         f"#print axioms FrLawCorpus.Gen.{const_slug}.internalDangling_ok",
+        "#print axioms FrLawCorpus.Cite.says_L1234_9",
+        "#print axioms FrLawCorpus.Cite.says_Const1958_1",
+        "#print axioms FrLawCorpus.Cite.says_Const1958_34",
+        "#print axioms FrLawCorpus.Cite.says_Const1958_89",
+        "#print axioms FrLawCorpus.Cite.all_canonical_in_force_T0",
+        "#print axioms FrLawCorpus.Bill.demo_bill_catches_broken_refs",
+        "#print axioms FrLawCorpus.Bill.demo_bill_catches_art89_entrenchment",
+        "#print axioms FrLawCorpus.Taxonomy.taxonomy_grand_total_exact",
+        "#print axioms FrLawCorpus.Taxonomy.taxonomy_all_five_families_covered",
+        "#print axioms FrLawCorpus.Tests.Mutation.mutation_quotes_zero_survivors",
+        "#print axioms FrLawCorpus.Tests.Mutation.mutation_total_checked",
         "",
     ]
     (scripts_dir / "check_axioms.lean").write_text("\n".join(axiom_lines), encoding="utf-8")

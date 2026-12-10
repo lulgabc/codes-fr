@@ -24,6 +24,9 @@ jobs:
       - name: Run Workspace A offline unit tests (103 tests)
         run: uv --project fr-law-linker run pytest -q fr-law-linker/etl/test_normalize.py fr-law-linker/analyzers/test_analyzers.py
 
+      - name: Run MCP server protocol & tool tests
+        run: PYTHONPATH=. uv --project fr-law-linker run pytest -q tests/test_mcp_server.py
+
       - name: Verify dashboard prebuilt JSON & whitepaper LaTeX balance
         run: |
           PYTHONPATH=. uv --project fr-law-linker run pytest -q dashboard/test_dashboard.py -k test_prebuilt_data_snapshot_integrity
@@ -91,10 +94,13 @@ jobs:
           lake build
           lake env lean scripts/check_axioms.lean > ../results/semantics/lean_axioms_report.txt
 
-      - name: Verify fr-law-corpus core & representative shards in Lean 4
+      - name: Verify fr-law-corpus core, aligned Lean modules & representative shards
         working-directory: fr-law-corpus
         run: |
-          lake build FrLawCorpus.Basic FrLawCorpus.Index FrLawCorpus.Gen.C01_ConstitutionDu4Octobre1958 FrLawCorpus.Gen.C04_CodeDeLaConsommation
+          lake build FrLawCorpus.Basic FrLawCorpus.Index FrLawCorpus.Cite FrLawCorpus.Bill FrLawCorpus.Taxonomy FrLawCorpus.Tests.Mutation FrLawCorpus.Gen.C01_ConstitutionDu4Octobre1958 FrLawCorpus.Gen.C04_CodeDeLaConsommation
+
+      - name: Run zero-trust Lean 4 static & axiom audit across both workspaces
+        run: bash scripts/audit_all.sh --ci
 
       - name: Install uv
         uses: astral-sh/setup-uv@v4

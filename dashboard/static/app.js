@@ -490,6 +490,52 @@ function renderPanelMacro(wa) {
   document.getElementById("scc-cross-only").addEventListener("change", (e) => {
     renderSccs(e.target.checked);
   });
+
+  renderFaultTaxonomy(appData.fault_taxonomy);
+}
+
+function renderFaultTaxonomy(tax) {
+  const grid = document.getElementById("taxonomy-families-grid");
+  const tbody = document.getElementById("taxonomy-tbody");
+  if (!grid || !tbody || !tax || !tax.entries) return;
+  document.getElementById("taxonomy-grand-total").textContent = `${fmtInt(tax.grand_total)} audited items`;
+
+  const families = [
+    ["reference", "Reference"],
+    ["numbering", "Numbering"],
+    ["wording", "Wording"],
+    ["logic", "Logic"],
+    ["outdated", "Outdated"],
+  ];
+  grid.replaceChildren(
+    ...families.map(([key, label]) => {
+      const cnt = tax.family_totals?.[key] ?? 0;
+      const note = key === "wording" ? "not yet automated" : "audited";
+      return el("div", { className: "mini-stat" }, [
+        el("span", { className: "mini-label", text: label }),
+        el("strong", { className: "mini-val num", text: fmtInt(cnt) }),
+        el("span", { className: "mini-sub", text: note }),
+      ]);
+    })
+  );
+
+  tbody.replaceChildren(
+    ...tax.entries.map((entry) =>
+      el("tr", {}, [
+        el("th", { scope: "row", className: "mono", text: entry.id }),
+        el("td", { className: "mono", text: entry.family }),
+        el("td", { text: entry.kind }),
+        el("td", { className: "num", text: fmtInt(entry.count) }),
+        el("td", {}, [
+          el("span", {
+            className: `status-chip ${entry.tier === "not_yet_automated" ? "warn" : "ok"}`,
+            text: entry.tier,
+          }),
+          el("div", { className: "hint", text: entry.note }),
+        ]),
+      ])
+    )
+  );
 }
 
 /* ---------- Panel 2: Legislative CI (PJL 26-192) ---------- */
@@ -615,6 +661,82 @@ function setupPanelCI(wa) {
   });
 
   renderBillReport(wa.bills.full52);
+  setupWhatIfBillLinter();
+}
+
+async function runBillLint(abrogateIds, label) {
+  const banner = document.getElementById("lint-status-banner");
+  const tbody = document.getElementById("lint-results-tbody");
+  if (!banner || !tbody) return;
+  banner.hidden = false;
+  banner.textContent = "Running T0 incoming citation & constitutional entrenchment check...";
+  try {
+    const resp = await fetch("/api/lint-bill", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ abrogate_ids: abrogateIds, label }),
+    });
+    const out = await resp.json();
+    if (!resp.ok) {
+      banner.textContent = `Lint error: ${out.error || resp.status}`;
+      tbody.replaceChildren();
+      return;
+    }
+    const ent = (out.entrenchment_warnings || [])
+      .map((w) => `CRITICAL ENTRENCHMENT (${w.legi_id}): ${w.reason}`)
+      .join(" | ");
+    banner.textContent =
+      `${out.label}: ${fmtInt(out.broken_incoming_total)} active incoming reference(s) would break` +
+      ` (mode: ${out._meta_scope?.data_mode || "local"}).` +
+      (ent ? ` ${ent}` : "");
+
+    const rows = out.broken_incoming_sample || [];
+    if (rows.length === 0) {
+      tbody.replaceChildren(
+        el("tr", {}, [
+          el("td", {
+            colSpan: 4,
+            text: ent
+              ? "Constitutional entrenchment flag raised (see banner above); no broken sample links returned."
+              : "No broken incoming active citations found for these target(s).",
+          }),
+        ])
+      );
+      return;
+    }
+    tbody.replaceChildren(
+      ...rows.map((r) =>
+        el("tr", {}, [
+          el("td", { text: r.citing_code_titre || r.citing_code_cid }),
+          el("td", {}, [articleBtn(r.citing_legi_id, r.citing_raw_num ? `${r.citing_raw_num} (${r.citing_legi_id})` : r.citing_legi_id)]),
+          el("td", {}, [articleBtn(r.abrogated_target, r.abrogated_target)]),
+          el("td", { className: "mono", text: r.link_kind || "CITATION" }),
+        ])
+      )
+    );
+  } catch (err) {
+    banner.textContent = `Request failed: ${err.message}`;
+  }
+}
+
+function setupWhatIfBillLinter() {
+  const form = document.getElementById("lint-bill-form");
+  const input = document.getElementById("lint-ids-input");
+  if (!form || !input) return;
+
+  for (const btn of document.querySelectorAll(".lint-preset")) {
+    btn.addEventListener("click", () => {
+      input.value = btn.dataset.ids || "";
+      const ids = input.value.split(",").map((s) => s.trim()).filter(Boolean);
+      runBillLint(ids, btn.dataset.label || "");
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ids = input.value.split(",").map((s) => s.trim()).filter(Boolean);
+    runBillLint(ids, "Custom bill repeal check");
+  });
 }
 
 /* ---------- Panel 3: Live Lab & Deferred ARIA Validation ---------- */
@@ -905,7 +1027,19 @@ function setupPanelLab() {
 
 /* ---------- Panel 4: Theorems & 3-Way Diff ---------- */
 function renderPanelProofs(wb) {
-  document.getElementById("proof-kpi-theorems").textContent = `${wb.theorems.length} / ${wb.theorems.length}`;
+  const cat = appData?.theorems_catalog;
+  const allTheorems = cat?.theorems?.length ? cat.theorems : wb.theorems;
+  const semCount = allTheorems.filter((t) => (t.workspace || "fr-law-semantics") === "fr-law-semantics").length;
+  const corpCount = allTheorems.filter((t) => t.workspace === "fr-law-corpus").length;
+
+  document.getElementById("proof-kpi-theorems").textContent = `${allTheorems.length} / ${allTheorems.length}`;
+  const mut = cat?.summary?.mutation_audit;
+  if (mut) {
+    const mutEl = document.getElementById("proof-mutation-badge");
+    if (mutEl) {
+      mutEl.textContent = `Kernel Mutation Audit (${mut.module}): ${mut.checked} mutants checked, ${mut.survivors} survivors, 0 sorryAx, 0 native_decide`;
+    }
+  }
   const totalVecs = wb.slice1_diff.total_vectors + wb.slice2_diff.total_vectors;
   const totalMatches = wb.slice1_diff.prolog_lean_exact_matches + (wb.slice2_diff.total_vectors - wb.slice2_diff.internal_drift_count);
   document.getElementById("proof-kpi-parity").textContent = `${fmtInt(totalMatches)} / ${fmtInt(totalVecs)}`;
@@ -922,28 +1056,56 @@ function renderPanelProofs(wb) {
   }
   articleMetaMap.set("LEGIARTI000019071120", { raw_num: "L1234-9 (2008)" });
   articleMetaMap.set("LEGIARTI000019225838", { raw_num: "R1234-2 (2008)" });
+  articleMetaMap.set("LEGIARTI000019240997", { raw_num: "Const. Art. 1" });
+  articleMetaMap.set("LEGIARTI000049255019", { raw_num: "Const. Art. 34" });
+  articleMetaMap.set("LEGIARTI000019240655", { raw_num: "Const. Art. 89" });
+  articleMetaMap.set("LEGIARTI000006527528", { raw_num: "Const. Art. 28" });
 
-  document.getElementById("theorems-tbody").replaceChildren(
-    ...wb.theorems.map((t) => {
-      const anchors = t.anchors.map((id, i) => {
-        const meta = articleMetaMap.get(id) || { raw_num: id };
-        return el("span", {}, [
-          i > 0 ? ", " : "",
-          articleBtn(id, meta.raw_num),
+  function renderTheoremsTable(filterWs) {
+    const filtered = filterWs ? allTheorems.filter((t) => (t.workspace || "fr-law-semantics") === filterWs) : allTheorems;
+    document.getElementById("theorems-tbody").replaceChildren(
+      ...filtered.map((t) => {
+        const anchors = (t.anchors || []).map((id, i) => {
+          const meta = articleMetaMap.get(id) || { raw_num: id };
+          return el("span", {}, [
+            i > 0 ? ", " : "",
+            articleBtn(id, meta.raw_num),
+          ]);
+        });
+        const axLabel = Array.isArray(t.axioms)
+          ? (t.axioms.length ? `[${t.axioms.join(", ")}]` : "zero axioms")
+          : (t.axioms || "zero axioms");
+        return el("tr", {}, [
+          el("th", { scope: "row", className: "mono", text: t.id }),
+          el("td", {}, [
+            el("div", { className: "mono", text: t.name }),
+            el("div", { className: "hint", text: `${t.slice ? t.slice + " · " : ""}${t.statement}` }),
+          ]),
+          el("td", {}, [el("span", { className: "status-chip ok", text: axLabel })]),
+          el("td", {}, anchors.length ? anchors : [el("span", { className: "hint", text: t.workspace || "corpus" })]),
+          el("td", { text: t.summary }),
         ]);
+      })
+    );
+  }
+
+  renderTheoremsTable("");
+  const filterBtns = [...document.querySelectorAll(".thm-filter")];
+  if (filterBtns.length >= 3) {
+    filterBtns[0].textContent = `All (${allTheorems.length})`;
+    filterBtns[1].textContent = `Semantics (${semCount})`;
+    filterBtns[2].textContent = `Corpus & Cite (${corpCount})`;
+    for (const b of filterBtns) {
+      b.addEventListener("click", () => {
+        for (const x of filterBtns) {
+          const active = x === b;
+          x.classList.toggle("active", active);
+          x.setAttribute("aria-pressed", String(active));
+        }
+        renderTheoremsTable(b.dataset.ws || "");
       });
-      return el("tr", {}, [
-        el("th", { scope: "row", className: "mono", text: t.id }),
-        el("td", {}, [
-          el("div", { className: "mono", text: t.name }),
-          el("div", { className: "hint", text: t.statement }),
-        ]),
-        el("td", {}, [el("span", { className: "status-chip ok", text: t.axioms })]),
-        el("td", {}, anchors),
-        el("td", { text: t.summary }),
-      ]);
-    })
-  );
+    }
+  }
 
   document.getElementById("oracle-diffs-tbody").replaceChildren(
     ...wb.slice1_diff.sample_diffs.map((d) => {

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Codes-FR: Static Analysis and Formal Verification of French Codified Law"
+message: "If you use this software or its verified datasets, please cite it using these metadata."
+type: software
+authors:
+  - alias: Lulgabc
+repository-code: "https://github.com/lulgabc/codes-fr"
+url: "https://github.com/lulgabc/codes-fr"
+abstract: >-
+  Reproducible formal-verification and static-analysis suite for all 77 active French codified texts
+  (165,470 active articles locked at DILA LEGI snapshot T0 = 2026-11-08). Combines Soufflé Datalog
+  macro audits, article-level bill CI (Sénat PJL 26-192), a zero-sorry/zero-native_decide 77-shard
+  Lean 4.35 library (including base-256 verbatim quotation anti-drift, bill entrenchment linting,
+  5-family Lexifina-aligned fault taxonomy, and 41-mutant zero-survivor kernel mutation tests),
+  SWI-Prolog + Lean 4 QRat + Publicodes 15,000-vector differential testing, a zero-dependency MCP
+  server, and a live REST dashboard.
+keywords:
+  - Lean 4
+  - formal verification
+  - computational law
+  - French law
+  - DILA LEGI
+  - Souffle Datalog
+  - SWI-Prolog
+  - Model Context Protocol
+license: MIT
+date-released: "2026-12-10"

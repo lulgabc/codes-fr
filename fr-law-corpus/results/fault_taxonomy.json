@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "t0_date": "2026-11-08",
+  "corpus": "77 active French codified texts (165,470 active articles)",
+  "aligned_with": "lexifina/lean-us-law 5-family defect taxonomy",
+  "lean_module": "fr-law-corpus/FrLawCorpus/Taxonomy.lean",
+  "grand_total": 52567,
+  "family_totals": {
+    "reference": 46330,
+    "numbering": 3,
+    "wording": 0,
+    "logic": 933,
+    "outdated": 5301
+  },
+  "entries": [
+    {
+      "id": "REF_INTERNAL_DANGLING",
+      "family": "reference",
+      "kind": "Unresolved internal citations across 77 active texts",
+      "count": 45013,
+      "tier": "kernel_proved",
+      "source_artifact": "fr-law-linker/results/datalog/internal_dangling.csv + fr-law-corpus/FrLawCorpus.lean",
+      "note": "100% Soufflé <-> Lean 4 kernel parity (38,275 same-family + 6,738 cross-code)."
+    },
+    {
+      "id": "REF_EXTERNAL_MISSING",
+      "family": "reference",
+      "kind": "Unindexed external citations absent from LEGI consolidated corpus",
+      "count": 1185,
+      "tier": "kernel_proved",
+      "source_artifact": "fr-law-linker/results/datalog/external_missing.csv + fr-law-corpus/FrLawCorpus.lean",
+      "note": "100% Soufflé <-> Lean 4 parity (91.67% automated-silver precision across F2 sample)."
+    },
+    {
+      "id": "REF_DEF_SCOPE_FAULT",
+      "family": "reference",
+      "kind": "Cross-code statutory definition citations outside local code scope",
+      "count": 132,
+      "tier": "kernel_proved",
+      "source_artifact": "fr-law-corpus/results/def_refs_audit.csv",
+      "note": "376 defined statutory terms extracted across 26 codes (692 refs total; 132 outside local scope)."
+    },
+    {
+      "id": "NUM_DUPLICATE_GROUPS",
+      "family": "numbering",
+      "kind": "Duplicate canonical article number groups active at T0",
+      "count": 3,
+      "tier": "datalog_mechanical",
+      "source_artifact": "fr-law-linker/results/snapshot_stats.json",
+      "note": "All 3 duplicate groups accounted for in Phase A1 snapshot verification."
+    },
+    {
+      "id": "WORD_TYPO_AUDIT",
+      "family": "wording",
+      "kind": "Typographical, agreement, or numeric-in-words slips",
+      "count": 0,
+      "tier": "not_yet_automated",
+      "source_artifact": "fr-law-corpus/FrLawCorpus/Taxonomy.lean",
+      "note": "Honest epistemic boundary: systematic French wording/typo audit across all 165,470 active articles is not yet automated."
+    },
+    {
+      "id": "LOG_CITATION_SCCS",
+      "family": "logic",
+      "kind": "Mutual cross-reference cycles (SCCs >= 2 articles)",
+      "count": 75,
+      "tier": "datalog_mechanical",
+      "source_artifact": "fr-law-linker/results/datalog/citation_cycles.csv",
+      "note": "Deterministic Soufflé strongly-connected-component computation."
+    },
+    {
+      "id": "LOG_STATUTE_TO_REG_INV",
+      "family": "logic",
+      "kind": "Normative hierarchy inversions (statute -> lower regulatory tier)",
+      "count": 60,
+      "tier": "datalog_mechanical",
+      "source_artifact": "fr-law-linker/results/datalog/hierarchy_debt.csv",
+      "note": "60 statutory articles citing lower-tier regulatory articles out of 1,074 hierarchy debt items."
+    },
+    {
+      "id": "LOG_ORACLE_SLICE1_ROUND",
+      "family": "logic",
+      "kind": "IEEE-754 float half-cent rounding divergences in Publicodes oracle (Slice 1)",
+      "count": 23,
+      "tier": "differential_oracle",
+      "source_artifact": "fr-law-semantics/results/semantics/three_way_diff_report.json",
+      "note": "10,000-vector test: Prolog == Lean 4 exact rationals (10,000/10,000); Publicodes off by -1 cent on 23 half-cent witnesses."
+    },
+    {
+      "id": "LOG_ORACLE_SLICE2_PRE_ROUND",
+      "family": "logic",
+      "kind": "Pre-rounding / IEEE-754 compound doubling divergences in Publicodes oracle (Slice 2)",
+      "count": 775,
+      "tier": "differential_oracle",
+      "source_artifact": "fr-law-semantics/results/semantics/inaptitude_diff_report.json",
+      "note": "5,000-vector test: 766 pre-rounding-before-doubling + 9 compound float divergences vs L. 1226-14 exact double rule."
+    },
+    {
+      "id": "OUT_ABROGATED_TARGETS",
+      "family": "outdated",
+      "kind": "Active articles citing repealed (ABROGE / PERIME) articles",
+      "count": 4287,
+      "tier": "kernel_proved",
+      "source_artifact": "fr-law-linker/results/datalog/abrogated_targets.csv + fr-law-corpus/FrLawCorpus.lean",
+      "note": "100% Soufflé <-> Lean 4 parity (4,266 prose + 21 table)."
+    },
+    {
+      "id": "OUT_REG_TO_ABROGATED",
+      "family": "outdated",
+      "kind": "Regulatory articles still pointing at abrogated anchors",
+      "count": 1014,
+      "tier": "datalog_mechanical",
+      "source_artifact": "fr-law-linker/results/datalog/hierarchy_debt.csv",
+      "note": "Secondary regulations (R/D/A) pointing to abrogated provisions."
+    }
+  ]
+}

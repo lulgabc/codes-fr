@@ -1,6 +1,6 @@
 export PATH := $(HOME)/.elan/bin:$(PATH)
 
-.PHONY: check-env verify-a verify-b corpus-generate corpus-verify dashboard-build dashboard-test dashboard verify-all
+.PHONY: check-env verify-a verify-b corpus-generate corpus-verify catalogs audit-all mcp-test dashboard-build dashboard-test dashboard verify-all
 
 check-env:
 	@$(MAKE) -C fr-law-linker check-env
@@ -16,9 +16,20 @@ verify-b:
 corpus-generate:
 	@PYTHONPATH=fr-law-linker uv --project fr-law-linker run python -m lean_gen.generate_corpus
 
+catalogs:
+	@uv --project fr-law-linker run python scripts/build_catalogs.py
+
+audit-all:
+	@bash scripts/audit_all.sh
+
 corpus-verify:
-	@(cd fr-law-corpus && lake build)
+	@(cd fr-law-corpus && lake build && lake build FrLawCorpus.Cite FrLawCorpus.Bill FrLawCorpus.Taxonomy FrLawCorpus.Tests.Mutation)
 	@uv --project fr-law-linker run python fr-law-corpus/scripts/verify_corpus.py
+	@uv --project fr-law-linker run python scripts/build_catalogs.py
+	@bash scripts/audit_all.sh
+
+mcp-test:
+	@PYTHONPATH=. uv --project fr-law-linker run pytest -q tests/test_mcp_server.py
 
 dashboard-build:
 	@uv --project fr-law-linker run python dashboard/build_data.py
@@ -29,5 +40,5 @@ dashboard-test: dashboard-build
 dashboard: dashboard-build
 	@uv --project fr-law-linker run python dashboard/server.py --port 8765
 
-verify-all: verify-a verify-b corpus-verify dashboard-test
-	@echo "ALL WORKSPACES, CORPUS & DASHBOARD VERIFIED PASSED"
+verify-all: verify-a verify-b corpus-verify mcp-test dashboard-test
+	@echo "ALL WORKSPACES, CORPUS, MCP & DASHBOARD VERIFIED PASSED"
